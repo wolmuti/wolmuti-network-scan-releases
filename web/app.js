@@ -39,7 +39,7 @@ app.go = (id, arg) => {
 app.badge = (id, n) => { const b = nav.querySelector(`[data-id=${id}] .count`); b.textContent = n; b.hidden = !n; };
 
 app.redraw = () => {
-  if (app.state.settings.terms < app.state.termsVersion) return void fill(root, support.terms(async () => { await load(); app.redraw(); }));
+  if (app.state.settings.terms < app.state.termsVersion) return void fill(root, support.terms(async () => { await load(); app.redraw(); support.checkUpdate(); }));
   // Live sessions keep their nodes when language or theme change.
   const keep = app.views.sessions;
   app.views = {};

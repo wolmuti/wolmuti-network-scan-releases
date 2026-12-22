@@ -155,7 +155,7 @@ type Interface struct {
 
 // Interfaces lists the active IPv4 interfaces, the default one first.
 func Interfaces() []Interface {
-	var out []Interface
+	out := []Interface{} // not nil: the page needs a list also when offline
 	def := outboundIP()
 	ifs, _ := net.Interfaces()
 	for _, i := range ifs {

@@ -80,7 +80,9 @@ func (s *Server) supportRoutes(mux *http.ServeMux) {
 		reply(w, out)
 	})
 	mux.HandleFunc("GET /api/update", func(w http.ResponseWriter, r *http.Request) {
-		if !s.online() {
+		var terms int
+		s.settings.View(func(v Settings) { terms = v.Terms })
+		if terms < TermsVersion || !s.online() { // nothing is sent before the terms are accepted
 			reply(w, wolmuti.Update{})
 			return
 		}

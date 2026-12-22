@@ -1,0 +1,42 @@
+# Universal Network Scan (BETA) · by wolmuti
+
+Scanner di rete con strumenti integrati per Windows, macOS e Linux, in italiano e inglese.
+Network scanner with built-in tools for Windows, macOS and Linux, in Italian and English.
+
+- Scansione: IP, MAC, produttore, nome, sistema, servizi (ICMP, ARP, TCP, DNS, NetBIOS, mDNS, LLMNR, SSDP, WS-Discovery, SNMP)
+- Strumenti: terminale SSH e Telnet, file SFTP, schermo VNC, Wake-on-LAN, ping, traceroute, porte, DNS, TLS, SNMP, sottoreti
+- Apertura con PuTTY, WinSCP, FileZilla, VNC Viewer e desktop remoto, se installati
+- Versione portatile e installabile
+
+> **BETA**: versione di prova gratuita, senza garanzie. Non è ancora firmata digitalmente. Licenza in `LICENZA-LICENSE.txt`. Usare solo su reti proprie o autorizzate.
+
+Assistenza / Support: support@wolmuti.com · wolmuti.com
+
+## Sviluppo
+
+Un solo programma in Go con l'interfaccia web incorporata (`web/`, senza compilazione).
+
+```
+go run . -no-window                 # stampa l'indirizzo da aprire nel browser
+go test ./...
+node docs/manual/build.mjs VERSIONE # manuali PDF (Playwright, pdftotext)
+scripts/build.sh                    # tutti i pacchetti in dist/ (da Linux)
+```
+
+Le versioni che finiscono con `-dev` non contattano wolmuti.com. Con `WOLMUTI_API` si usa un altro indirizzo, per esempio `test/lab/mockapi.py`.
+
+| Cartella | Contenuto |
+|---|---|
+| `internal/scan` | ricerca dei dispositivi e riconoscimento dei servizi |
+| `internal/tools` | SSH, SFTP, VNC, ping, traceroute, Wake-on-LAN, programmi esterni |
+| `internal/server` | API locale, dati, esportazioni, assistenza |
+| `legal`, `licenses` | licenza d'uso e licenze dei componenti |
+| `docs/manual` | sorgenti dei manuali |
+| `test/lab` | rete di prova e test completi |
+
+## Pubblicare una versione
+
+1. Aggiorna `VERSION` e `CHANGELOG.md`, poi rigenera i manuali.
+2. In GitHub apri **Actions › Installer › Run workflow**, oppure pubblica un tag `v…`.
+3. Il workflow crea i pacchetti, li prova su Windows, macOS e Linux e prepara una release in bozza.
+4. Per l'avviso di aggiornamento aggiungi `universal-network-scan` in WordPress, **Bacheca › Software wolmuti › Impostazioni**.

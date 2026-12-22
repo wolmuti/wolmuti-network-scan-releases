@@ -209,6 +209,9 @@ func TestLoopback(t *testing.T) {
 	if len(hosts) != 1 || !hosts[0].has(port) || !hosts[0].Done {
 		t.Fatalf("%+v", hosts)
 	}
+	if Interfaces() == nil {
+		t.Error("nil interfaces would reach the page as null")
+	}
 	if len(Interfaces()) > 0 && Interfaces()[0].Range == "" {
 		t.Error("interface without range")
 	}

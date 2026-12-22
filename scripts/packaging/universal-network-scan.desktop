@@ -5,5 +5,5 @@ Comment=Network scanner with SSH, SFTP, VNC and Wake-on-LAN
 Comment[it]=Scanner di rete con SSH, SFTP, VNC e Wake-on-LAN
 Exec=universal-network-scan
 Icon=universal-network-scan
-Categories=Network;System;
+Categories=Network;Monitor;
 Terminal=false

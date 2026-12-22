@@ -1,0 +1,4 @@
+dist/
+*.syso
+node_modules/
+.*.tmp.html

@@ -1,0 +1,19 @@
+name: universal-network-scan
+arch: ${ARCH}
+version: ${VERSION}
+section: net
+priority: optional
+maintainer: wolmuti <support@wolmuti.com>
+vendor: wolmuti
+homepage: https://wolmuti.com
+license: Proprietary (free beta)
+description: |
+  Network scanner with integrated remote tools (BETA)
+  Finds IP and MAC addresses, names and services of the devices on the network
+  and opens SSH, SFTP, VNC, remote desktop and Wake-on-LAN.
+recommends: [xdg-utils]
+contents:
+  - {expand: true, src: "${WORK}/linux-${ARCH}/universal-network-scan", dst: /usr/bin/universal-network-scan, file_info: {mode: 0755}}
+  - {src: scripts/packaging/universal-network-scan.desktop, dst: /usr/share/applications/universal-network-scan.desktop}
+  - {src: assets/icon.png, dst: /usr/share/icons/hicolor/512x512/apps/universal-network-scan.png}
+  - {expand: true, src: "${WORK}/common/*", dst: /usr/share/doc/universal-network-scan/}

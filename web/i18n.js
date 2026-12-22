@@ -1,0 +1,50 @@
+// Texts are written next to where they are used, as t('italiano', 'english').
+let lang = 'en';
+export const getLang = () => lang;
+export function setLang(l) {
+  lang = l || ((navigator.language || 'en').toLowerCase().startsWith('it') ? 'it' : 'en');
+  document.documentElement.lang = lang;
+}
+export const t = (it, en) => (lang === 'it' ? it : en);
+
+const tables = {
+  type: {
+    router: ['Router', 'Router'], printer: ['Stampante', 'Printer'], camera: ['Telecamera', 'Camera'], nas: ['NAS', 'NAS'],
+    voip: ['Telefono VoIP', 'VoIP phone'], phone: ['Smartphone', 'Smartphone'], media: ['TV e multimedia', 'TV and media'],
+    network: ['Apparato di rete', 'Network device'], iot: ['Dispositivo smart', 'Smart device'], computer: ['Computer', 'Computer'],
+    server: ['Server', 'Server'], unknown: ['Sconosciuto', 'Unknown'],
+  },
+  profile: {
+    fast: ['Veloce', 'Fast'], standard: ['Standard', 'Standard'], deep: ['Approfondita', 'Deep'],
+  },
+};
+export const label = (table, key) => { const v = tables[table]?.[key]; return v ? t(...v) : key; };
+export const keys = (table) => Object.keys(tables[table]);
+
+// Messages of the backend, in English, shown in Italian.
+const errors = [
+  [/^empty range/, 'Scrivi un intervallo da scansionare'],
+  [/^invalid (address|network|range) (.*)/, 'Indirizzo non valido: $2'],
+  [/^invalid address/, 'Indirizzo non valido'],
+  [/range too large \(max (\d+).*/, 'Intervallo troppo grande (massimo $1 indirizzi)'],
+  [/range end precedes start/, 'La fine dell\'intervallo precede l\'inizio'],
+  [/^cannot resolve (.*)/, 'Nome non trovato: $1'], [/^invalid host/, 'Indirizzo o nome non valido'],
+  [/^invalid port.*/, 'Porta non valida'], [/^invalid MAC address/, 'Indirizzo MAC non valido:'],
+  [/^scan already running/, 'Una scansione è già in corso'], [/^device already saved/, 'Dispositivo già salvato'],
+  [/unable to authenticate.*/, 'accesso rifiutato, controlla utente e password'],
+  [/^(dial tcp|ssh: dial|read tcp).*(refused|timeout|no route|unreachable).*/s, 'Il dispositivo non risponde su questa porta'],
+  [/connection refused|actively refused/, 'connessione rifiutata'], [/i\/o timeout/, 'nessuna risposta in tempo'],
+  [/^no SNMP answer/, 'Nessuna risposta SNMP: servizio spento o community errata'],
+  [/no such host/, 'nome non trovato'], [/^session closed/, 'Sessione chiusa'], [/^file already exists/, 'Il file esiste già'],
+  [/permission denied/i, 'permesso negato'], [/is not installed/, 'non è installato'], [/^private key:/, 'Chiave privata:'],
+  [/^cannot reach wolmuti: .*/s, 'Impossibile raggiungere wolmuti'], [/^message too short/, 'Scrivi almeno qualche parola'],
+  [/^invalid mask/, 'Maschera non valida'],
+  [/^invalid IPv4 address/, 'Indirizzo IPv4 non valido'], [/^no active network interface/, 'Nessuna rete attiva'],
+  [/^SecureOn password.*/, 'La password SecureOn è composta da 6 byte esadecimali'], [/^invalid user name/, 'Nome utente non valido'],
+  [/The attempted logon is invalid.*/i, 'Accesso rifiutato: utente o password errati'],
+];
+export function errText(e) {
+  let s = String(e?.message ?? e);
+  if (lang === 'it') for (const [re, it] of errors) s = s.replace(re, it);
+  return s;
+}

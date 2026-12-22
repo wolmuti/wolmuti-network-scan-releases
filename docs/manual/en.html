@@ -1,0 +1,118 @@
+<h1>Introduction</h1>
+<div class="box warn"><b>BETA version</b> This is a free test version: it may contain bugs. The program is provided "as is", without warranty: wolmuti is not liable for problems or damage to your computer, network or data, within the limits set by law (see chapter 14).</div>
+<p>Universal Network Scan by wolmuti shows who is connected to your network and lets you reach every device without switching programs. It runs on Windows, macOS and Linux, in Italian and English.</p>
+<h2>What you can do</h2>
+<ul>
+<li><b>Network scan</b>: IP address, MAC address, vendor, name, system, active services and response time.</li>
+<li><b>Several protocols together</b>: ping (ICMP), ARP, TCP, DNS, NetBIOS, mDNS/Bonjour, LLMNR, UPnP/SSDP, WS-Discovery and SNMP.</li>
+<li><b>Built-in tools</b>: SSH and Telnet terminal, SFTP file transfer, VNC remote screen.</li>
+<li><b>External programs</b>: PuTTY, WinSCP, FileZilla, VNC Viewer and remote desktop, when installed.</li>
+<li><b>Remote power-on</b> with Wake-on-LAN.</li>
+<li><b>Diagnostics</b>: continuous ping, traceroute, port scan, DNS, TLS certificates, SNMP, subnet calculator, MAC vendor.</li>
+<li><b>Device list</b> with names, notes, tags, favourites and monitoring.</li>
+<li><b>Export</b> to CSV for Excel, HTML report and JSON.</li>
+</ul>
+<div class="box"><b>Use it only where you may</b> Scan only networks that you own or are authorised to test. Unauthorised access to other people's systems may be a criminal offence.</div>
+
+<h1>Installation</h1>
+<p>For each system you can choose the <b>installable</b> version or the <b>portable</b> one, which starts without installing anything, even from a USB stick.</p>
+<table><tr><th>System</th><th>Installable</th><th>Portable</th></tr>
+<tr><td>Windows 10 and 11 (64-bit)</td><td><code>…_x64-setup.exe</code></td><td><code>…_Windows_Portable.zip</code></td></tr>
+<tr><td>macOS 13 or later</td><td colspan="2"><code>…_macOS.zip</code>: contains the app, to drag to Applications or start where it is</td></tr>
+<tr><td>Linux</td><td><code>.deb</code> (Ubuntu, Debian, Mint)<br><code>.rpm</code> (Fedora, openSUSE)</td><td><code>…_Linux_Portable.tar.gz</code></td></tr></table>
+<h2>Windows</h2>
+<ol><li>Double-click <code>setup.exe</code>, accept the license and follow the steps.</li><li>If "Windows protected your PC" appears, choose <b>More info</b> and then <b>Run anyway</b>. The warning is there because the program is not digitally signed yet: signing will come with the official release.</li></ol>
+<p>For the portable version, extract the whole zip to a folder and start <code>UniversalNetworkScan.exe</code>. Data stays in the <code>dati-data</code> folder next to the program: if you delete it, data goes to the user profile.</p>
+<p>The program opens in a window that uses Microsoft Edge, already part of Windows, or Google Chrome.</p>
+<h2>macOS</h2>
+<ol><li>Open the zip and drag <b>Universal Network Scan</b> to Applications.</li><li>On first launch macOS warns that the developer is not verified. Open <b>System Settings › Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</li><li>When macOS asks to access devices on the local network, choose <b>Allow</b>: without it the scan finds nothing.</li></ol>
+<p>With Chrome, Edge or Brave the program has its own window. With Safari alone it opens as a normal tab.</p>
+<h2>Linux</h2>
+<pre>sudo apt install ./UniversalNetworkScan_…_amd64.deb      # Ubuntu, Debian, Mint
+sudo dnf install ./UniversalNetworkScan_…_x86_64.rpm     # Fedora
+tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
+<p>Its own window needs Chrome, Chromium, Edge or Brave; otherwise it opens in the default browser.</p>
+
+<h1>First launch</h1>
+<p>On first launch read the license and the beta terms, then tick the two acceptance boxes. The third one, about daily statistics, is optional. You are asked again only if the terms change.</p>
+<img src="terms">
+<p>The language is automatic: Italian on Italian computers, English elsewhere. Change it in <b>Settings</b>.</p>
+
+<h1>Scanning the network</h1>
+<ol><li>Check the range at the top. It is already filled in with your network.</li><li>Press <b>Scan</b>. Devices appear as soon as they are found.</li><li>Click a device to see its details on the right.</li></ol>
+<img src="scan">
+<h2>Accepted ranges</h2>
+<table><tr><th>Example</th><th>Meaning</th></tr><tr><td><code>192.168.1.1-254</code></td><td>From number 1 to 254 of the same network</td></tr><tr><td><code>192.168.1.0/24</code></td><td>The whole network, in CIDR form</td></tr><tr><td><code>10.0.0.5-10.0.1.20</code></td><td>Between any two addresses</td></tr><tr><td><code>192.168.1.10, nas.local</code></td><td>Several entries separated by commas, names included</td></tr></table>
+<p>The <b>Networks of this computer</b> menu fills in the range of another network card. The maximum is 65,536 addresses.</p>
+<h2>Depth</h2>
+<table><tr><th>Profile</th><th>What it does</th></tr><tr><td>Fast</td><td>Finds the devices and checks 5 main ports</td></tr><tr><td>Standard</td><td>Checks the most common ports, reads names, web pages and SNMP</td></tr><tr><td>Deep</td><td>Checks many more ports and waits longer: useful on slow and Wi-Fi networks</td></tr></table>
+<h2>Reading the results</h2>
+<ul><li><b>Green dot</b>: the device answered. Grey: it is known, but does not answer now.</li><li><b>new</b>: never seen in earlier scans. Check that you recognise it.</li><li><b>Services</b>: coloured buttons open with a click. SSH opens the terminal, HTTP the browser, VNC the screen.</li><li><b>Private MAC</b>: phones and virtual machines often use a random address that does not reveal the vendor.</li><li><b>System</b>: an estimate based on the answers received; it may be wrong.</li></ul>
+<p>Click a column title to sort. The filter searches name, IP, MAC, vendor, ports, notes and tags.</p>
+<h2>Exporting</h2>
+<p><b>Export</b> saves the last scan as CSV for Excel, as an HTML report to print, or as JSON.</p>
+
+<h1>Actions on a device</h1>
+<p>Right-click a device, or use the buttons in the detail panel.</p>
+<img src="menu">
+<p>With <b>Name, notes and tags</b> you give the device a recognisable name. The program finds it again by its MAC, even if its IP address changes.</p>
+<img src="edit">
+
+<h1>SSH and Telnet terminal</h1>
+<ol><li>Choose <b>SSH terminal</b> and enter user and password, or the private key.</li><li>On the first connection the program shows the server's <b>fingerprint</b>: compare it with the one of the device and accept it.</li></ol>
+<img src="connect"><img src="ssh">
+<div class="box warn"><b>If the server identity changes</b> the program warns you. Continue only if you know why, for example after a reinstallation: someone may be intercepting the connection.</div>
+<p>Copy with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and paste with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>. Passwords are never saved. If PuTTY is installed, <b>Open with PuTTY</b> appears too.</p>
+<p>Telnet works the same way but sends everything in clear: use it only for equipment that does not support SSH.</p>
+
+<h1>SFTP files</h1>
+<p>As in WinSCP, you see the files of the device and transfer them. It needs SSH access.</p>
+<img src="sftp">
+<ul><li><b>Download</b>: click the file name.</li><li><b>Upload</b>: use <b>Upload</b>, or drop files on the list. If a file already exists, you are asked whether to replace it.</li><li><b>Actions</b>: rename and delete. Folders are deleted only when empty.</li></ul>
+<p>An interrupted upload does not damage the previous file.</p>
+
+<h1>Remote screen</h1>
+<h2>VNC</h2>
+<p>See and control the screen of a computer with an active VNC server, such as TightVNC, RealVNC or Screen Sharing on a Mac.</p>
+<img src="vnc">
+<p><b>View only</b> avoids moving the mouse by mistake. <b>Send clipboard</b> passes the text you copied to the remote computer.</p>
+<h2>RDP remote desktop</h2>
+<p>On Windows it opens Remote Desktop Connection. On macOS it needs Microsoft's free <b>Windows App</b>, on Linux Remmina or FreeRDP.</p>
+
+<h1>Turning on a computer (Wake-on-LAN)</h1>
+<ol><li>Enable Wake-on-LAN in the BIOS of the computer to wake and in the properties of its network card.</li><li>Run a scan while it is on: its MAC is saved.</li><li>When it is off, find it in <b>Devices</b> and press the wake button.</li></ol>
+<p>In <b>Tools › Wake-on-LAN</b> you can type a MAC and set broadcast address, port and SecureOn password.</p>
+<img src="wol">
+
+<h1>Network tools</h1>
+<table><tr><th>Tool</th><th>What it is for</th></tr><tr><td>Ping</td><td>Response time and packet loss over time</td></tr><tr><td>Traceroute</td><td>The routers crossed to reach an address</td></tr><tr><td>Port scan</td><td>Open TCP ports and the service that answers</td></tr><tr><td>DNS</td><td>Addresses, mail servers and other data of a domain</td></tr><tr><td>TLS certificate</td><td>Expiry and validity of an HTTPS certificate</td></tr><tr><td>SNMP</td><td>Data from routers, switches, printers and NAS</td></tr><tr><td>Subnet calculator</td><td>Mask, broadcast and usable addresses</td></tr><tr><td>MAC vendor</td><td>Who made a network card</td></tr></table>
+<img src="ping"><img src="ports">
+
+<h1>Devices and monitoring</h1>
+<p>Every scan updates the list of known devices. With <b>Add</b> you enter one by hand.</p>
+<img src="devices">
+<p><b>Monitor</b> checks the favourites every 10 seconds, or all devices if you have none, and warns you when one stops answering or comes back. It works while the program is open.</p>
+
+<h1>Settings and statistics</h1>
+<img src="settings">
+<ul><li><b>Appearance</b>: language and light or dark theme.</li><li><b>Extra ports</b>: checked on every device at every scan.</li><li><b>External programs</b>: the path of PuTTY, WinSCP and others, if they are not found automatically.</li><li><b>Statistics</b>: the anonymous installation message and the optional daily one. They contain no data about your network and can be turned off here.</li></ul>
+
+<h1>Support and reports</h1>
+<p>In <b>Support</b>, or with <b>Report a problem</b> in the yellow bar, write about problems, opinions and ideas. They reach <b>support@wolmuti.com</b>.</p>
+<img src="support">
+<ul><li>Name and email are optional: without an email we cannot reply.</li><li>The error log helps us understand problems and contains no passwords. You can read it before sending.</li><li>If sending fails, use your email program or save the report to a file.</li></ul>
+
+<h1>Beta license and information</h1>
+<p>The full license is in <b>Settings › About</b> and in the file <code>LICENZA-LICENSE.txt</code>. In short: the program is free, also for professional use, it is a beta without warranty, and it must be used only on your own or authorised networks.</p>
+<p>During the beta the program is not digitally signed. Download it only from wolmuti.com.</p>
+
+<h1>Frequently asked questions</h1>
+<h3>The scan does not find some devices</h3><p>Try the <b>Deep</b> profile. Phones and tablets in standby may not answer. Some guest Wi-Fi networks stop devices from seeing each other.</p>
+<h3>The MAC is missing</h3><p>A MAC is visible only inside the same local network: it does not cross routers or VPNs.</p>
+<h3>Nothing shows up on a Mac</h3><p>Check <b>System Settings › Privacy &amp; Security › Local Network</b> and turn on Universal Network Scan.</p>
+<h3>Windows Firewall asks for permission</h3><p>The installed version sets it up for private networks. With the portable one choose <b>Allow</b>: it is needed to receive the devices' answers.</p>
+<h3>Wake-on-LAN does not work</h3><p>Use a network cable, check the BIOS and turn off Windows fast startup on the computer to wake.</p>
+<h3>Where is my data?</h3><p>The path is shown in <b>Settings</b>. Uninstalling does not delete it.</p>
+<h3>Can it be used from the command line?</h3><p>Yes. On Windows use <code>uns-cli.exe</code>, elsewhere <code>universal-network-scan</code>:</p>
+<pre>universal-network-scan scan 192.168.1.0/24 -format csv -lang en
+universal-network-scan wake AA:BB:CC:DD:EE:FF</pre>

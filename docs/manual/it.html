@@ -1,0 +1,118 @@
+<h1>Introduzione</h1>
+<div class="box warn"><b>Versione BETA</b> Questa è una versione di prova gratuita: può contenere errori. Il programma è fornito «così com'è», senza garanzie: wolmuti non è responsabile di problemi o danni al computer, alla rete o ai dati, nei limiti previsti dalla legge (vedi capitolo 14).</div>
+<p>Universal Network Scan di wolmuti mostra chi è collegato alla tua rete e ti permette di raggiungere ogni dispositivo senza cambiare programma. Funziona su Windows, macOS e Linux, in italiano e in inglese.</p>
+<h2>Cosa puoi fare</h2>
+<ul>
+<li><b>Scansione della rete</b>: indirizzo IP, indirizzo MAC, produttore, nome, sistema, servizi attivi e tempo di risposta.</li>
+<li><b>Più protocolli insieme</b>: ping (ICMP), ARP, TCP, DNS, NetBIOS, mDNS/Bonjour, LLMNR, UPnP/SSDP, WS-Discovery e SNMP.</li>
+<li><b>Strumenti integrati</b>: terminale SSH e Telnet, trasferimento file SFTP, schermo remoto VNC.</li>
+<li><b>Programmi esterni</b>: PuTTY, WinSCP, FileZilla, VNC Viewer e desktop remoto, se sono installati.</li>
+<li><b>Accensione a distanza</b> con Wake-on-LAN.</li>
+<li><b>Diagnosi</b>: ping continuo, traceroute, scansione porte, DNS, certificati TLS, SNMP, calcolo sottorete, produttore da MAC.</li>
+<li><b>Elenco dei dispositivi</b> con nomi, note, tag, preferiti e monitoraggio.</li>
+<li><b>Esportazione</b> in CSV per Excel, report HTML e JSON.</li>
+</ul>
+<div class="box"><b>Usalo solo dove puoi</b> Scansiona soltanto reti tue o per le quali hai l'autorizzazione. L'accesso non autorizzato a sistemi altrui può essere reato.</div>
+
+<h1>Installazione</h1>
+<p>Per ogni sistema puoi scegliere tra la versione <b>installabile</b> e quella <b>portatile</b>, che si avvia senza installare nulla, anche da una chiavetta USB.</p>
+<table><tr><th>Sistema</th><th>Installabile</th><th>Portatile</th></tr>
+<tr><td>Windows 10 e 11 (64 bit)</td><td><code>…_x64-setup.exe</code></td><td><code>…_Windows_Portable.zip</code></td></tr>
+<tr><td>macOS 13 o successivo</td><td colspan="2"><code>…_macOS.zip</code>: contiene l'app, da trascinare in Applicazioni o avviare dov'è</td></tr>
+<tr><td>Linux</td><td><code>.deb</code> (Ubuntu, Debian, Mint)<br><code>.rpm</code> (Fedora, openSUSE)</td><td><code>…_Linux_Portable.tar.gz</code></td></tr></table>
+<h2>Windows</h2>
+<ol><li>Fai doppio clic sul file <code>setup.exe</code>, accetta la licenza e segui i passaggi.</li><li>Se compare «Windows ha protetto il PC», scegli <b>Ulteriori informazioni</b> e poi <b>Esegui comunque</b>. L'avviso c'è perché il programma non è ancora firmato digitalmente: la firma arriverà con la versione ufficiale.</li></ol>
+<p>Per la versione portatile estrai tutto lo zip in una cartella e avvia <code>UniversalNetworkScan.exe</code>. I dati restano nella cartella <code>dati-data</code> accanto al programma: se la cancelli, i dati vanno nel profilo dell'utente.</p>
+<p>Il programma si apre in una finestra che usa Microsoft Edge, già presente in Windows, oppure Google Chrome.</p>
+<h2>macOS</h2>
+<ol><li>Apri lo zip e trascina <b>Universal Network Scan</b> in Applicazioni.</li><li>Al primo avvio macOS avvisa che lo sviluppatore non è verificato. Apri <b>Impostazioni di Sistema › Privacy e sicurezza</b> e scegli <b>Apri comunque</b>.</li><li>Quando macOS chiede di accedere ai dispositivi della rete locale, scegli <b>Consenti</b>: senza questo permesso la scansione non trova nulla.</li></ol>
+<p>Con Chrome, Edge o Brave il programma ha una finestra propria. Con il solo Safari si apre come una normale scheda.</p>
+<h2>Linux</h2>
+<pre>sudo apt install ./UniversalNetworkScan_…_amd64.deb      # Ubuntu, Debian, Mint
+sudo dnf install ./UniversalNetworkScan_…_x86_64.rpm     # Fedora
+tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
+<p>Per una finestra propria serve Chrome, Chromium, Edge o Brave; altrimenti si apre nel browser predefinito.</p>
+
+<h1>Primo avvio</h1>
+<p>Al primo avvio leggi la licenza e le condizioni della beta, poi spunta le due caselle di accettazione. La terza, sulle statistiche giornaliere, è facoltativa. La richiesta torna solo se le condizioni cambiano.</p>
+<img src="terms">
+<p>La lingua è automatica: italiano sui computer in italiano, inglese altrove. Si cambia in <b>Impostazioni</b>.</p>
+
+<h1>Scansione della rete</h1>
+<ol><li>Controlla l'intervallo in alto. È già compilato con la tua rete.</li><li>Premi <b>Scansiona</b>. I dispositivi compaiono appena trovati.</li><li>Fai clic su un dispositivo per vedere i dettagli a destra.</li></ol>
+<img src="scan">
+<h2>Intervalli accettati</h2>
+<table><tr><th>Esempio</th><th>Significato</th></tr><tr><td><code>192.168.1.1-254</code></td><td>Dal numero 1 al 254 della stessa rete</td></tr><tr><td><code>192.168.1.0/24</code></td><td>Tutta la rete, in forma CIDR</td></tr><tr><td><code>10.0.0.5-10.0.1.20</code></td><td>Tra due indirizzi qualunque</td></tr><tr><td><code>192.168.1.10, nas.local</code></td><td>Più voci separate da virgola, anche nomi</td></tr></table>
+<p>Il menu <b>Reti di questo computer</b> inserisce l'intervallo di un'altra scheda di rete. Il massimo è 65.536 indirizzi.</p>
+<h2>Profondità</h2>
+<table><tr><th>Profilo</th><th>Cosa fa</th></tr><tr><td>Veloce</td><td>Trova i dispositivi e controlla 5 porte principali</td></tr><tr><td>Standard</td><td>Controlla le porte più comuni, legge nomi, pagine web e SNMP</td></tr><tr><td>Approfondita</td><td>Controlla molte più porte e attende di più: utile per reti lente e Wi-Fi</td></tr></table>
+<h2>Leggere i risultati</h2>
+<ul><li><b>Pallino verde</b>: il dispositivo ha risposto. Grigio: è conosciuto, ma ora non risponde.</li><li><b>nuovo</b>: mai visto nelle scansioni precedenti. Controlla se lo riconosci.</li><li><b>Servizi</b>: i pulsanti colorati si aprono con un clic. SSH apre il terminale, HTTP il browser, VNC lo schermo.</li><li><b>MAC privato</b>: telefoni e macchine virtuali usano spesso un indirizzo casuale, che non rivela il produttore.</li><li><b>Sistema</b>: è una stima basata sulle risposte ricevute, può essere sbagliata.</li></ul>
+<p>Fai clic sul titolo di una colonna per ordinare. Il filtro cerca in nome, IP, MAC, produttore, porte, note e tag.</p>
+<h2>Esportare</h2>
+<p><b>Esporta</b> salva l'ultima scansione in CSV per Excel, in un report HTML da stampare o in JSON.</p>
+
+<h1>Azioni su un dispositivo</h1>
+<p>Fai clic con il tasto destro su un dispositivo, oppure usa i pulsanti del pannello dei dettagli.</p>
+<img src="menu">
+<p>Con <b>Nome, note e tag</b> dai un nome riconoscibile al dispositivo. Il programma lo ritrova dal suo MAC, anche se cambia indirizzo IP.</p>
+<img src="edit">
+
+<h1>Terminale SSH e Telnet</h1>
+<ol><li>Scegli <b>Terminale SSH</b> e inserisci utente e password, oppure la chiave privata.</li><li>Alla prima connessione il programma mostra l'<b>impronta</b> del server: confrontala con quella del dispositivo e accettala.</li></ol>
+<img src="connect"><img src="ssh">
+<div class="box warn"><b>Se l'identità del server cambia</b> il programma ti avvisa. Prosegui solo se sai perché, per esempio dopo una reinstallazione: potrebbe essere qualcuno che intercetta la connessione.</div>
+<p>Copia con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> e incolla con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>V</kbd>. Le password non vengono mai salvate. Se PuTTY è installato, compare anche <b>Apri con PuTTY</b>.</p>
+<p>Telnet funziona allo stesso modo, ma trasmette tutto in chiaro: usalo solo per apparati che non supportano SSH.</p>
+
+<h1>File SFTP</h1>
+<p>Come in WinSCP, vedi i file del dispositivo e li trasferisci. Serve un accesso SSH.</p>
+<img src="sftp">
+<ul><li><b>Scaricare</b>: fai clic sul nome del file.</li><li><b>Caricare</b>: usa <b>Carica</b>, oppure trascina i file nell'elenco. Se un file esiste già, ti viene chiesto se sostituirlo.</li><li><b>Azioni</b>: rinomina ed elimina. Le cartelle si eliminano solo se sono vuote.</li></ul>
+<p>Un caricamento interrotto non danneggia il file che c'era prima.</p>
+
+<h1>Schermo remoto</h1>
+<h2>VNC</h2>
+<p>Vedi e controlli lo schermo di un computer con un server VNC attivo, per esempio TightVNC, RealVNC o Condivisione schermo su Mac.</p>
+<img src="vnc">
+<p><b>Solo visione</b> evita di muovere il mouse per errore. <b>Invia appunti</b> passa al computer remoto il testo che hai copiato.</p>
+<h2>Desktop remoto RDP</h2>
+<p>Su Windows apre Connessione Desktop remoto. Su macOS serve l'app gratuita <b>Windows App</b> di Microsoft, su Linux Remmina o FreeRDP.</p>
+
+<h1>Accendere un computer (Wake-on-LAN)</h1>
+<ol><li>Attiva Wake-on-LAN nel BIOS del computer da accendere e nelle proprietà della sua scheda di rete.</li><li>Fai una scansione mentre è acceso: il MAC viene salvato.</li><li>Quando è spento, sceglilo in <b>Dispositivi</b> e premi il pulsante di accensione.</li></ol>
+<p>In <b>Strumenti › Wake-on-LAN</b> puoi scrivere un MAC a mano e indicare indirizzo broadcast, porta e password SecureOn.</p>
+<img src="wol">
+
+<h1>Strumenti di rete</h1>
+<table><tr><th>Strumento</th><th>A cosa serve</th></tr><tr><td>Ping</td><td>Tempo di risposta e pacchetti persi nel tempo</td></tr><tr><td>Traceroute</td><td>I router attraversati fino a un indirizzo</td></tr><tr><td>Scansione porte</td><td>Le porte TCP aperte e il servizio che risponde</td></tr><tr><td>DNS</td><td>Indirizzi, server di posta e altri dati di un dominio</td></tr><tr><td>Certificato TLS</td><td>Scadenza e validità di un certificato HTTPS</td></tr><tr><td>SNMP</td><td>Dati di router, switch, stampanti e NAS</td></tr><tr><td>Calcolo sottorete</td><td>Maschera, broadcast e indirizzi utilizzabili</td></tr><tr><td>Produttore da MAC</td><td>Chi ha costruito una scheda di rete</td></tr></table>
+<img src="ping"><img src="ports">
+
+<h1>Dispositivi e monitoraggio</h1>
+<p>Ogni scansione aggiorna l'elenco dei dispositivi conosciuti. Con <b>Aggiungi</b> ne inserisci uno a mano.</p>
+<img src="devices">
+<p><b>Monitora</b> controlla ogni 10 secondi i preferiti, oppure tutti se non ne hai, e avvisa quando uno smette di rispondere o torna attivo. Funziona finché il programma è aperto.</p>
+
+<h1>Impostazioni e statistiche</h1>
+<img src="settings">
+<ul><li><b>Aspetto</b>: lingua e tema chiaro o scuro.</li><li><b>Porte aggiuntive</b>: controllate su ogni dispositivo a ogni scansione.</li><li><b>Programmi esterni</b>: il percorso di PuTTY, WinSCP e altri, se non vengono trovati da soli.</li><li><b>Statistiche</b>: il messaggio anonimo di installazione e quello giornaliero facoltativo. Non contengono dati della tua rete e si disattivano qui.</li></ul>
+
+<h1>Assistenza e segnalazioni</h1>
+<p>In <b>Assistenza</b>, o con <b>Segnala un problema</b> nella striscia gialla, scrivi problemi, opinioni e idee. Arrivano a <b>support@wolmuti.com</b>.</p>
+<img src="support">
+<ul><li>Nome ed email sono facoltativi: senza email non possiamo risponderti.</li><li>Il registro degli errori aiuta a capire i problemi e non contiene password. Puoi leggerlo prima di inviarlo.</li><li>Se l'invio non riesce, usa il tuo programma di posta o salva la segnalazione su file.</li></ul>
+
+<h1>Licenza beta e informazioni</h1>
+<p>Il testo completo della licenza è in <b>Impostazioni › Informazioni</b> e nel file <code>LICENZA-LICENSE.txt</code>. In breve: il programma è gratuito anche per uso professionale, è una beta senza garanzie e va usato solo su reti proprie o autorizzate.</p>
+<p>Durante la beta il programma non è firmato digitalmente. Scaricalo solo da wolmuti.com.</p>
+
+<h1>Domande frequenti</h1>
+<h3>La scansione non trova alcuni dispositivi</h3><p>Prova il profilo <b>Approfondita</b>. Telefoni e tablet in standby possono non rispondere. Alcune reti Wi-Fi per ospiti impediscono ai dispositivi di vedersi tra loro.</p>
+<h3>Manca il MAC</h3><p>Il MAC è visibile solo nella stessa rete locale: oltre un router o una VPN non arriva.</p>
+<h3>Su Mac non compare nulla</h3><p>Controlla <b>Impostazioni di Sistema › Privacy e sicurezza › Rete locale</b> e attiva Universal Network Scan.</p>
+<h3>Windows Firewall chiede un'autorizzazione</h3><p>La versione installata la imposta da sola per le reti private. Con quella portatile scegli <b>Consenti</b>: serve a ricevere le risposte dei dispositivi.</p>
+<h3>Il Wake-on-LAN non funziona</h3><p>Usa il cavo di rete, controlla il BIOS e disattiva l'avvio rapido di Windows sul computer da accendere.</p>
+<h3>Dove sono i miei dati?</h3><p>Il percorso è scritto in <b>Impostazioni</b>. La disinstallazione non li cancella.</p>
+<h3>Si può usare da riga di comando?</h3><p>Sì. Su Windows usa <code>uns-cli.exe</code>, altrove <code>universal-network-scan</code>:</p>
+<pre>universal-network-scan scan 192.168.1.0/24 -format csv -lang it
+universal-network-scan wake AA:BB:CC:DD:EE:FF</pre>

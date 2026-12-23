@@ -17,9 +17,11 @@ type Program struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
 	Protocol string `json:"protocol"`
-	Path     string `json:"path"` // "" when it is not installed
+	Path     string `json:"path"`     // "" when it is not installed
+	Included bool   `json:"included"` // the copy shipped with this program
 	args     func(host, port, user string) []string
 	find     []string
+	ship     string // path in toolsDir
 }
 
 func target(host, user string) string {
@@ -52,8 +54,8 @@ func catalog() []Program {
 	switch runtime.GOOS {
 	case "windows":
 		return []Program{
-			{ID: "putty", Name: "PuTTY", Protocol: "ssh", args: putty, find: append([]string{"putty.exe"}, win(`PuTTY\putty.exe`)...)},
-			{ID: "winscp", Name: "WinSCP", Protocol: "sftp", args: link("sftp"), find: append([]string{"WinSCP.exe"}, win(`WinSCP\WinSCP.exe`)...)},
+			{ID: "putty", Name: "PuTTY", Protocol: "ssh", ship: `PuTTY\putty.exe`, args: putty, find: append([]string{"putty.exe"}, win(`PuTTY\putty.exe`)...)},
+			{ID: "winscp", Name: "WinSCP", Protocol: "sftp", ship: `WinSCP\WinSCP.exe`, args: link("sftp"), find: append([]string{"WinSCP.exe"}, win(`WinSCP\WinSCP.exe`)...)},
 			{ID: "filezilla", Name: "FileZilla", Protocol: "sftp", args: link("sftp"), find: win(`FileZilla FTP Client\filezilla.exe`)},
 			{ID: "vnc", Name: "VNC Viewer", Protocol: "vnc", args: vnc, find: win(`RealVNC\VNC Viewer\vncviewer.exe`, `TigerVNC\vncviewer.exe`, `TightVNC\tvnviewer.exe`, `uvnc bvba\UltraVNC\vncviewer.exe`)},
 			{ID: "rdp", Name: "Remote Desktop (mstsc)", Protocol: "rdp", find: []string{filepath.Join(os.Getenv("SystemRoot"), `System32\mstsc.exe`)},
@@ -95,6 +97,18 @@ func catalog() []Program {
 	}
 }
 
+// toolsDir, next to the executable, holds the programs shipped with the Windows
+// edition. One already installed is preferred: it has the settings of the user.
+const toolsDir = "strumenti-tools"
+
+func included(path string) string {
+	exe, err := os.Executable()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(filepath.Dir(exe), toolsDir, path)
+}
+
 // Programs lists the supported applications with the path found for each;
 // custom maps program ids to paths chosen by the user.
 func Programs(custom map[string]string) []Program {
@@ -103,12 +117,16 @@ func Programs(custom map[string]string) []Program {
 		if c := custom[l[i].ID]; c != "" {
 			l[i].find = []string{c}
 		}
+		if l[i].ship != "" {
+			l[i].find = append(l[i].find, included(l[i].ship))
+		}
 		for _, f := range l[i].find {
 			if filepath.IsAbs(f) {
 				if _, err := os.Stat(f); err != nil {
 					continue
 				}
 				l[i].Path = f
+				l[i].Included = l[i].ship != "" && f == included(l[i].ship)
 				break
 			}
 			if p, err := exec.LookPath(f); err == nil {

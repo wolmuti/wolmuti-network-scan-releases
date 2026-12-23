@@ -45,6 +45,12 @@ export function icon(name) {
   return s;
 }
 
+// deviceIcon shows the image with the given id, or the symbol of the type.
+export function deviceIcon(id, type) {
+  if (!id) return icon(type);
+  return h('img.devicon', { src: 'api/icon/' + id, alt: '', onerror: (e) => e.target.replaceWith(icon(type)) });
+}
+
 export async function api(method, url, body) {
   const o = { method, headers: { 'X-UNS': '1' } };
   if (body !== undefined) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }

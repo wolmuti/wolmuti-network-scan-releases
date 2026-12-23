@@ -1,6 +1,6 @@
 import { t, label, keys, getLang } from './i18n.js';
-import { h, fill, icon, api, guard, menu, select, ipKey, date, download, num, toast } from './util.js';
-import { app, settings, hostID, deviceOf, displayName } from './state.js';
+import { h, fill, icon, deviceIcon, api, guard, menu, select, ipKey, date, download, num, toast } from './util.js';
+import { app, settings, hostID, deviceOf, displayName, iconOf } from './state.js';
 import { actionsFor, portAction } from './actions.js';
 import { editDevice } from './devices.js';
 
@@ -33,6 +33,7 @@ export function onEvent(event, d) {
   }
   refresh();
 }
+export const update = () => { refresh(); panel(); };
 export const refresh = () => { timer ||= setTimeout(() => { timer = 0; if (el.body) draw(); }, 120); };
 
 const start = guard(async () => {
@@ -115,7 +116,7 @@ function row(x) {
   const extra = [x.self && t('Questo computer', 'This computer'), x.gateway && 'Gateway', x.model, d?.customName && x.name !== d.customName && x.name, x.group].filter(Boolean).join(' · ');
   return h(`tr${x.offline ? '.off' : ''}${selected === x.ip ? '.sel' : ''}`, { tabIndex: selected === x.ip ? 0 : -1, 'data-ip': x.ip,
     onclick: () => pick(x.ip), oncontextmenu: (e) => { e.preventDefault(); pick(x.ip); menu(e.clientX, e.clientY, actionsFor(x, () => editDevice(d || x))); } },
-    h('td', { title: label('type', x.type) + (x.offline ? t(', spento', ', offline') : '') }, h('span.typei', {}, icon(x.type), h('b'))),
+    h('td', { title: label('type', x.type) + (x.offline ? t(', spento', ', offline') : '') }, h('span.typei', {}, deviceIcon(iconOf(x), x.type), h('b'))),
     h('td.nm', {}, name || h('span.muted', {}, x.ports.find((p) => p.url && p.banner)?.banner.split(' · ')[0] || '–'), fresh.has(id) && [' ', h('span.tag.new', {}, t('nuovo', 'new'))], (d?.tags || []).map((g) => [' ', h('span.tag', {}, g)]), extra && h('small', {}, extra)),
     h('td.mono.nowrap', {}, x.ip), h('td.mono.nowrap', {}, x.mac || '–'),
     h('td', {}, x.vendor ? h('span.vendor', { title: x.vendor }, x.vendor) : (x.randomMac ? h('span.muted', {}, t('MAC privato', 'Private MAC')) : '–')),
@@ -142,7 +143,7 @@ function panel() {
   el.aside.hidden = !x;
   if (!x) return;
   const d = deviceOf(x), acts = actionsFor(x).filter((a) => a !== '-' && a.hot), line = (k, v) => v && [h('dt', {}, k), h('dd', {}, v)];
-  fill(el.aside, h('div.row.nowrap', {}, icon(x.type), h('h1.grow', { style: { overflowWrap: 'anywhere' } }, displayName(x) || x.ip),
+  fill(el.aside, h('div.row.nowrap', {}, deviceIcon(iconOf(x), x.type), h('h1.grow', { style: { overflowWrap: 'anywhere' } }, displayName(x) || x.ip),
     h('button.plain', { title: t('Chiudi', 'Close'), onclick: () => { selected = null; draw(); panel(); } }, icon('close'))),
   h('div.acts', {}, acts.map((a) => h('button', { onclick: a.run }, icon(a.icon), a.text)),
     d && h('button', { onclick: () => editDevice(d) }, icon('edit'), t('Modifica', 'Edit'))),

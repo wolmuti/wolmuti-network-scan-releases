@@ -124,3 +124,4 @@ dialog form{padding:20px;display:flex;flex-direction:column;gap:14px}dialog .foo
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;height:32px}.seg button[aria-pressed=true]{background:var(--soft);color:var(--accent);font-weight:600}
 @media(max-width:900px){nav{width:58px}nav span,nav .brand div,nav .by{display:none}nav button{padding:0 9px}.toolgrid{grid-template-columns:1fr}.toollist{flex-direction:row;flex-wrap:wrap}aside{position:absolute;right:0;top:0;bottom:0;z-index:5;box-shadow:var(--shadow)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.devicon{width:20px;height:20px;object-fit:contain;border-radius:4px;background:#fff}tr.off .devicon{filter:grayscale(1);opacity:.6}aside .devicon{width:28px;height:28px}

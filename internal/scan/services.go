@@ -40,6 +40,8 @@ type Port struct {
 	Service string `json:"service"`
 	Banner  string `json:"banner,omitempty"`
 	URL     string `json:"url,omitempty"`
+
+	icons []string
 }
 
 // ParsePorts expands "22,80,8000-8100".
@@ -115,8 +117,8 @@ func Identify(ctx context.Context, ip netip.Addr, port int) Port {
 			if port == 80 && s == "http" || port == 443 && s == "https" {
 				u = s + "://" + ip.String() + "/"
 			}
-			if b, ok := httpBanner(ctx, u); ok {
-				p.Banner, p.URL = b, u
+			if b, icons, ok := httpBanner(ctx, u); ok {
+				p.Banner, p.URL, p.icons = b, u, icons
 				if p.Service == "" {
 					p.Service = strings.ToUpper(s)
 				}
@@ -131,20 +133,21 @@ func Identify(ctx context.Context, ip netip.Addr, port int) Port {
 	return p
 }
 
-func httpBanner(ctx context.Context, u string) (string, bool) {
+// httpBanner returns the title and server of a page and the links of its icon.
+func httpBanner(ctx context.Context, u string) (string, []string, bool) {
 	req, err := http.NewRequestWithContext(ctx, "GET", u, nil)
 	if err != nil {
-		return "", false
+		return "", nil, false
 	}
 	req.Header.Set("User-Agent", "UniversalNetworkScan")
 	res, err := probeClient.Do(req)
 	if err != nil {
-		return "", false
+		return "", nil, false
 	}
 	defer res.Body.Close()
 	// Go answers "400 ... HTTPS server" pages too: a TLS port spoken to in clear.
 	if res.StatusCode == 400 && req.URL.Scheme == "http" {
-		return "", false
+		return "", nil, false
 	}
 	body, _ := io.ReadAll(io.LimitReader(res.Body, 64<<10))
 	parts := []string{}
@@ -156,7 +159,7 @@ func httpBanner(ctx context.Context, u string) (string, bool) {
 	if s := clean(res.Header.Get("Server"), 60); s != "" {
 		parts = append(parts, s)
 	}
-	return strings.Join(parts, " · "), true
+	return strings.Join(parts, " · "), iconLinks(res.Request.URL, body), true
 }
 
 func readBanner(ctx context.Context, ip netip.Addr, port int) string {

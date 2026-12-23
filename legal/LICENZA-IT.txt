@@ -35,7 +35,7 @@ c) Il Software controlla periodicamente sul sito wolmuti.com se è disponibile u
 d) Se invii una segnalazione dalla sezione "Assistenza", wolmuti riceve il testo che scrivi, il nome e l'email che indichi (facoltativi), versione e sistema operativo e, solo se lo scegli, il registro degli errori (log) del programma. Usiamo questi dati solo per rispondere e migliorare il Software. Per informazioni o per chiederne la cancellazione scrivi a support@wolmuti.com.
 
 10. COMPONENTI DI TERZE PARTI
-Il Software include componenti open source (tra cui noVNC, xterm.js, le librerie del linguaggio Go e il registro pubblico IEEE dei produttori) distribuiti con le rispettive licenze, che restano valide per tali componenti.
+Il Software include componenti open source (tra cui noVNC, xterm.js, le librerie del linguaggio Go e il registro pubblico IEEE dei produttori) distribuiti con le rispettive licenze, che restano valide per tali componenti. Nella versione per Windows sono allegati, senza modifiche, PuTTY (licenza MIT) e WinSCP (licenza GNU GPL versione 3): sono programmi separati dei rispettivi autori, con licenza propria nella cartella "strumenti-tools". Le icone dei dispositivi sono lette dai dispositivi stessi o scelte da te: i marchi appartengono ai rispettivi titolari, con i quali wolmuti non è collegata.
 
 11. MODIFICHE, AGGIORNAMENTI E FINE DELLA BETA
 wolmuti può modificare, aggiornare, sospendere o interrompere il Software o la versione beta in qualsiasi momento, anche senza preavviso, e può aggiornare queste condizioni: le nuove condizioni ti verranno mostrate nel programma e andranno accettate per continuare a usarlo. Il Software è gratuito: wolmuti non è obbligata a fornire assistenza, correzioni o aggiornamenti.

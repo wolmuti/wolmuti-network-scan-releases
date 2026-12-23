@@ -1,10 +1,16 @@
 """Simulated devices for the lab. usage: services.py ROLE"""
-import socket,threading,sys,http.server,ssl,struct,time
+import socket,threading,sys,http.server,ssl,struct,time,os
+r=sys.argv[1]
+try:icon=open(f'{os.path.dirname(os.path.abspath(__file__))}/icons/{r}.png','rb').read()
+except OSError:icon=b''
 def web(port,title,server,tls=False):
     class H(http.server.BaseHTTPRequestHandler):
         server_version=server;sys_version=''
         def do_GET(s):
-            b=(f'<html><head><title>{title}</title></head><body>{title}</body></html>').encode()
+            if s.path in('/favicon.ico','/img/logo.png') and icon:
+                s.send_response(200);s.end_headers();s.wfile.write(icon);return
+            link='<link rel="icon" href="/img/logo.png">' if r=='cam' else ''
+            b=(f'<html><head><title>{title}</title>{link}</head><body>{title}</body></html>').encode()
             s.send_response(200);s.send_header('Content-Length',str(len(b)));s.end_headers();s.wfile.write(b)
         def log_message(*a):pass
     h=http.server.ThreadingHTTPServer(('',port),H)
@@ -47,7 +53,8 @@ def nbns(n,g,mac):
 def ssdp(ip,fn,mf,md):
     class H(http.server.BaseHTTPRequestHandler):
         def do_GET(s):
-            b=f'<?xml version="1.0"?><root xmlns="urn:schemas-upnp-org:device-1-0"><device><friendlyName>{fn}</friendlyName><manufacturer>{mf}</manufacturer><modelName>{md}</modelName></device></root>'.encode()
+            if s.path=='/i.png':s.send_response(200);s.end_headers();s.wfile.write(icon);return
+            b=f'<?xml version="1.0"?><root xmlns="urn:schemas-upnp-org:device-1-0"><device><friendlyName>{fn}</friendlyName><manufacturer>{mf}</manufacturer><modelName>{md}</modelName><iconList><icon><url>/i.png</url></icon></iconList></device></root>'.encode()
             s.send_response(200);s.send_header('Content-Length',str(len(b)));s.end_headers();s.wfile.write(b)
         def log_message(*a):pass
     h=http.server.ThreadingHTTPServer(('',49152),H);threading.Thread(target=h.serve_forever,daemon=True).start()
@@ -58,7 +65,6 @@ def ssdp(ip,fn,mf,md):
             q,a=s.recvfrom(2048)
             if b'M-SEARCH' in q:s.sendto(f'HTTP/1.1 200 OK\r\nST: urn:schemas-upnp-org:device:MediaRenderer:1\r\nLOCATION: http://{ip}:49152/d.xml\r\nSERVER: Linux UPnP/1.0\r\n\r\n'.encode(),a)
     threading.Thread(target=run,daemon=True).start()
-r=sys.argv[1]
 if r=='nas':
     web(80,'Synology DiskStation','nginx');web(5000,'DiskStation Manager','nginx');web(443,'DiskStation Manager','nginx',True);mdns('archivio','10.77.0.10',['_http._tcp','_smb._tcp','_afpovertcp._tcp'])
 if r=='pc': nbns('UFFICIO-PC1','STUDIO','b4:2e:99:12:34:20');tcp(135);tcp(3389)

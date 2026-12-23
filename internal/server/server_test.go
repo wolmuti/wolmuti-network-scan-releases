@@ -78,6 +78,49 @@ func TestGuard(t *testing.T) {
 	}
 }
 
+func TestIcons(t *testing.T) {
+	a := newApp(t, "1.0.0-dev")
+	a.call(t, "POST", "/api/devices", `{"ip":"10.0.0.7","mac":"74:AC:B9:00:00:01"}`, nil)
+	const path = "/api/devices/74:AC:B9:00:00:01/icon"
+	if c, _ := a.call(t, "PUT", path, `{"data":"PGh0bWw+"}`, nil); c != 400 { // <html>
+		t.Error("a page was accepted as an icon:", c)
+	}
+	const svg = `PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=`
+	var r struct {
+		Device   Device
+		Settings Settings
+	}
+	put := func(body string) {
+		r.Settings = Settings{}
+		_, b := a.call(t, "PUT", path, body, nil)
+		if err := json.Unmarshal([]byte(b), &r); err != nil {
+			t.Fatal(b, err)
+		}
+	}
+	put(`{"data":"` + svg + `"}`)
+	id := r.Device.CustomIcon
+	if !iconID.MatchString(id) || len(r.Settings.VendorIcons) != 0 {
+		t.Fatalf("%+v", r)
+	}
+	r.Device = Device{}
+	put(`{"data":"` + svg + `","vendor":true}`)
+	if v := r.Device.Vendor; v == "" || r.Settings.VendorIcons[v] != id || r.Device.CustomIcon != "" {
+		t.Errorf("%+v", r)
+	}
+	a.call(t, "PUT", "/api/settings", `{"theme":"dark"}`, nil) // the form does not lose them
+	a.settings.View(func(v Settings) {
+		if len(v.VendorIcons) != 1 {
+			t.Error("vendor icons lost")
+		}
+	})
+	if c, b := a.call(t, "GET", "/api/icon/"+id, "", nil); c != 200 || !strings.HasPrefix(b, "<svg") {
+		t.Error(c, b)
+	}
+	if c, _ := a.call(t, "GET", "/api/icon/..%2f..%2fsettings.json", "", nil); c != 404 {
+		t.Error("path traversal", c)
+	}
+}
+
 func TestTermsStatisticsAndFeedback(t *testing.T) {
 	type req struct{ path, body string }
 	got := make(chan req, 10)

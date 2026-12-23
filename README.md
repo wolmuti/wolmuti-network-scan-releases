@@ -5,7 +5,7 @@ Network scanner with built-in tools for Windows, macOS and Linux, in Italian and
 
 - Scansione: IP, MAC, produttore, nome, sistema, servizi (ICMP, ARP, TCP, DNS, NetBIOS, mDNS, LLMNR, SSDP, WS-Discovery, SNMP)
 - Strumenti: terminale SSH e Telnet, file SFTP, schermo VNC, Wake-on-LAN, ping, traceroute, porte, DNS, TLS, SNMP, sottoreti
-- Apertura con PuTTY, WinSCP, FileZilla, VNC Viewer e desktop remoto, se installati
+- PuTTY e WinSCP inclusi su Windows; apertura con FileZilla, VNC Viewer e desktop remoto, se installati
 - Versione portatile e installabile
 
 > **BETA**: versione di prova gratuita, senza garanzie. Non è ancora firmata digitalmente. Licenza in `LICENZA-LICENSE.txt`. Usare solo su reti proprie o autorizzate.

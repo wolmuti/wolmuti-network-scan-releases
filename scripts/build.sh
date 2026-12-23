@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds every package into dist/. usage: scripts/build.sh [VERSION]
-# Runs on Linux. Needs: go, zip, makensis, go-winres, nfpm, makefat, rcodesign.
+# Runs on Linux. Needs: go, curl, zip, unzip, makensis, go-winres, nfpm, makefat, rcodesign.
 # The manuals must already be in docs/pdf (docs/manual/build.mjs).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -36,10 +36,31 @@ for a in amd64 arm64; do
 done
 for p in $(jobs -p); do wait "$p"; done
 
+
+# Programs shipped with the Windows edition, unmodified and with their licences.
+# WinSCP is under the GPL: its source is published next to our packages.
+PUTTY=0.85 WINSCP=6.7.2
+CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/uns-build"; mkdir -p "$CACHE"
+get() { # FILE SHA256 URL
+  [ -f "$CACHE/$1" ] || curl -fsSL --retry 3 -o "$CACHE/$1" "$3"
+  echo "$2  $CACHE/$1" | sha256sum -c --quiet || { rm -f "$CACHE/$1"; exit 1; }
+}
+SF="https://sourceforge.net/projects/winscp/files/WinSCP/$WINSCP"
+get "putty-$PUTTY.exe" d01fdb5aae8f112526040a39b0bfb9e27d813003178645e65f8d1cfdb2a26c87 "https://the.earth.li/~sgtatham/putty/$PUTTY/w64/putty.exe"
+get "putty-$PUTTY.tar.gz" 13fd4db2936d03b73812a7bcc2a658e4dd29cc776a56c3670a7fc6f1a0ee8af8 "https://the.earth.li/~sgtatham/putty/$PUTTY/putty-$PUTTY.tar.gz"
+get "WinSCP-$WINSCP-Portable.zip" 003abeb70e01674b3b817e0df748f5d431950cdc05c69f93908fa6ad5a716fd9 "$SF/WinSCP-$WINSCP-Portable.zip/download"
+get "WinSCP-$WINSCP-Source.zip" 96a071e85e5d26fa9d66f250dd883eb6c6012c2996620f33194df92407bd8f3b "$SF/WinSCP-$WINSCP-Source.zip/download"
+S="$W/strumenti-tools"; mkdir -p "$S/PuTTY" "$S/WinSCP"
+cp "$CACHE/putty-$PUTTY.exe" "$S/PuTTY/putty.exe"
+tar -xzf "$CACHE/putty-$PUTTY.tar.gz" -O "putty-$PUTTY/LICENCE" | sed 's/$/\r/' > "$S/PuTTY/LICENCE.txt"
+unzip -q "$CACHE/WinSCP-$WINSCP-Portable.zip" -d "$S/WinSCP"
+sed -e "s/@PUTTY@/$PUTTY/g; s/@WINSCP@/$WINSCP/g; s/$/\r/" scripts/packaging/strumenti-tools.txt > "$S/LEGGIMI-README.txt"
+cp "$CACHE/WinSCP-$WINSCP-Source.zip" dist/
+
 makensis -V2 -INPUTCHARSET UTF8 -DVERSION="$VERSION" -DVERSION4="$SHORT.0" -DSRC="$PWD/$W" -DOUT="$PWD/dist/${BASE}_x64-setup.exe" scripts/packaging/installer.nsi
 IT="Estrai tutto lo zip in una cartella e avvia UniversalNetworkScan.exe.\n   Se compare \"Windows ha protetto il PC\": \"Ulteriori informazioni\" > \"Esegui comunque\".\n   I dati restano nella cartella dati-data accanto al programma."
 EN="Extract the whole zip to a folder and start UniversalNetworkScan.exe.\n   If \"Windows protected your PC\" appears: \"More info\" > \"Run anyway\".\n   Data stays in the dati-data folder next to the program."
-P="$WORK/portable/UniversalNetworkScan"; mkdir -p "$P/dati-data"; cp "$W"/* "$P/"; readme "$P"
+P="$WORK/portable/UniversalNetworkScan"; mkdir -p "$P/dati-data"; cp -r "$W"/* "$P/"; readme "$P"
 echo "Dati del programma / Program data" > "$P/dati-data/LEGGIMI-README.txt"
 (cd "$WORK/portable" && zip -q -r "../../${BASE}_Windows_Portable.zip" .)
 

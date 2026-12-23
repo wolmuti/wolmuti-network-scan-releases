@@ -117,6 +117,8 @@ func (s *Server) Handler(addr net.Addr) http.Handler {
 	mux.HandleFunc("POST /api/devices", s.postDevice)
 	mux.HandleFunc("PUT /api/devices/{id}", s.putDevice)
 	mux.HandleFunc("DELETE /api/devices/{id}", s.deleteDevice)
+	mux.HandleFunc("PUT /api/devices/{id}/icon", s.putIcon)
+	mux.HandleFunc("GET /api/icon/{id}", s.getIcon)
 	mux.HandleFunc("POST /api/quit", func(w http.ResponseWriter, r *http.Request) { reply(w, true); s.stop() })
 	mux.HandleFunc("GET /ws/events", s.events)
 	s.toolRoutes(mux)
@@ -232,6 +234,9 @@ func (s *Server) postScan(w http.ResponseWriter, r *http.Request) {
 	var extra string
 	s.settings.View(func(v Settings) {
 		extra = v.Ports
+		if !v.NoIcons {
+			o.SaveIcon = s.saveIcon
+		}
 		if o.Community != "" && v.SNMPCommunity != "" {
 			o.Community = v.SNMPCommunity
 		}
@@ -317,6 +322,7 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 	if err := s.settings.Update(func(v *Settings) error {
 		in.Terms, in.InstallStats, in.DailyStats = v.Terms, v.InstallStats, v.DailyStats
 		in.InstallID, in.LastVersion, in.LastPing = v.InstallID, v.LastVersion, v.LastPing
+		in.VendorIcons = v.VendorIcons
 		*v = in
 		return nil
 	}); err != nil {

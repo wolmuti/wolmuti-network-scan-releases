@@ -17,6 +17,7 @@ type Settings struct {
 	Ports         string            `json:"ports"` // extra ports, e.g. "8100,9000-9010"
 	SNMPCommunity string            `json:"snmpCommunity"`
 	Programs      map[string]string `json:"programs"` // paths of external programs
+	NoIcons       bool              `json:"noIcons"`  // do not read the icons of the devices
 
 	// Managed by the application, not by the settings form.
 	Terms        int    `json:"terms"`        // version of the licence accepted, 0 = none
@@ -25,6 +26,8 @@ type Settings struct {
 	InstallID    string `json:"installId"`    // random, sent only with DailyStats
 	LastVersion  string `json:"lastVersion"`
 	LastPing     string `json:"lastPing"`
+
+	VendorIcons map[string]string `json:"vendorIcons,omitempty"` // icons chosen by the user, by vendor
 }
 
 // Device is a known device: scans keep it up to date, the user annotates it.
@@ -39,6 +42,8 @@ type Device struct {
 	Notes      string    `json:"notes"`
 	Tags       []string  `json:"tags"`
 	Favorite   bool      `json:"favorite"`
+	Icon       string    `json:"icon,omitempty"`       // published by the device
+	CustomIcon string    `json:"customIcon,omitempty"` // chosen by the user
 	FirstSeen  time.Time `json:"firstSeen"`
 	LastSeen   time.Time `json:"lastSeen"`
 }
@@ -91,6 +96,9 @@ func mergeScan(devs map[string]*Device, rec *ScanRecord, targets []netip.Addr) {
 		d.IP, d.MAC, d.Vendor, d.Type, d.LastSeen = h.IP, h.MAC, h.Vendor, h.Type, rec.Finished
 		if h.Name != "" {
 			d.Name = h.Name
+		}
+		if h.Icon != "" {
+			d.Icon = h.Icon
 		}
 	}
 	if rec.Stopped {

@@ -1,12 +1,13 @@
 <h1>Introduzione</h1>
-<div class="box warn"><b>Versione BETA</b> Questa è una versione di prova gratuita: può contenere errori. Il programma è fornito «così com'è», senza garanzie: wolmuti non è responsabile di problemi o danni al computer, alla rete o ai dati, nei limiti previsti dalla legge (vedi capitolo 14).</div>
+<div class="box warn"><b>Versione BETA</b> Questa è una versione di prova gratuita: può contenere errori. Il programma è fornito «così com'è», senza garanzie: wolmuti non è responsabile di problemi o danni al computer, alla rete o ai dati, nei limiti previsti dalla legge (vedi capitolo 15).</div>
 <p>Universal Network Scan di wolmuti mostra chi è collegato alla tua rete e ti permette di raggiungere ogni dispositivo senza cambiare programma. Funziona su Windows, macOS e Linux, in italiano e in inglese.</p>
 <h2>Cosa puoi fare</h2>
 <ul>
 <li><b>Scansione della rete</b>: indirizzo IP, indirizzo MAC, produttore, nome, sistema, servizi attivi e tempo di risposta.</li>
 <li><b>Più protocolli insieme</b>: ping (ICMP), ARP, TCP, DNS, NetBIOS, mDNS/Bonjour, LLMNR, UPnP/SSDP, WS-Discovery e SNMP.</li>
 <li><b>Strumenti integrati</b>: terminale SSH e Telnet, trasferimento file SFTP, schermo remoto VNC.</li>
-<li><b>Programmi esterni</b>: PuTTY, WinSCP, FileZilla, VNC Viewer e desktop remoto, se sono installati.</li>
+<li><b>Programmi esterni</b>: PuTTY e WinSCP, già inclusi nella versione Windows, e anche FileZilla, VNC Viewer e desktop remoto se sono installati (capitolo 9).</li>
+<li><b>Icona di ogni dispositivo</b>: quella che il dispositivo pubblica, oppure una scelta da te.</li>
 <li><b>Accensione a distanza</b> con Wake-on-LAN.</li>
 <li><b>Diagnosi</b>: ping continuo, traceroute, scansione porte, DNS, certificati TLS, SNMP, calcolo sottorete, produttore da MAC.</li>
 <li><b>Elenco dei dispositivi</b> con nomi, note, tag, preferiti e monitoraggio.</li>
@@ -47,7 +48,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <h2>Profondità</h2>
 <table><tr><th>Profilo</th><th>Cosa fa</th></tr><tr><td>Veloce</td><td>Trova i dispositivi e controlla 5 porte principali</td></tr><tr><td>Standard</td><td>Controlla le porte più comuni, legge nomi, pagine web e SNMP</td></tr><tr><td>Approfondita</td><td>Controlla molte più porte e attende di più: utile per reti lente e Wi-Fi</td></tr></table>
 <h2>Leggere i risultati</h2>
-<ul><li><b>Pallino verde</b>: il dispositivo ha risposto. Grigio: è conosciuto, ma ora non risponde.</li><li><b>nuovo</b>: mai visto nelle scansioni precedenti. Controlla se lo riconosci.</li><li><b>Servizi</b>: i pulsanti colorati si aprono con un clic. SSH apre il terminale, HTTP il browser, VNC lo schermo.</li><li><b>MAC privato</b>: telefoni e macchine virtuali usano spesso un indirizzo casuale, che non rivela il produttore.</li><li><b>Sistema</b>: è una stima basata sulle risposte ricevute, può essere sbagliata.</li></ul>
+<ul><li><b>Pallino verde</b>: il dispositivo ha risposto. Grigio: è conosciuto, ma ora non risponde.</li><li><b>nuovo</b>: mai visto nelle scansioni precedenti. Controlla se lo riconosci.</li><li><b>Servizi</b>: i pulsanti colorati si aprono con un clic. SSH apre il terminale, HTTP il browser, VNC lo schermo.</li><li><b>MAC privato</b>: telefoni e macchine virtuali usano spesso un indirizzo casuale, che non rivela il produttore.</li><li><b>Icona</b>: è quella che il dispositivo mostra nella propria pagina web, come nella scheda di un browser. Se non ne ha una, vedi il simbolo del tipo di dispositivo.</li><li><b>Sistema</b>: è una stima basata sulle risposte ricevute, può essere sbagliata.</li></ul>
 <p>Fai clic sul titolo di una colonna per ordinare. Il filtro cerca in nome, IP, MAC, produttore, porte, note e tag.</p>
 <h2>Esportare</h2>
 <p><b>Esporta</b> salva l'ultima scansione in CSV per Excel, in un report HTML da stampare o in JSON.</p>
@@ -57,12 +58,16 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <img src="menu">
 <p>Con <b>Nome, note e tag</b> dai un nome riconoscibile al dispositivo. Il programma lo ritrova dal suo MAC, anche se cambia indirizzo IP.</p>
 <img src="edit">
+<h2>Scegliere l'icona</h2>
+<p>pfSense, la console UniFi, i NAS e molti router pubblicano la loro icona e la vedi da sola dopo la scansione. Alcuni apparati, come gli access point e gli switch UniFi, non hanno una pagina web: per questi scegli tu l'immagine.</p>
+<ol><li>Apri <b>Nome, note e tag</b> e premi <b>Scegli immagine…</b>.</li><li>Spunta <b>Usa l'icona per tutti i dispositivi</b> per assegnarla a tutti quelli dello stesso produttore.</li><li>Premi <b>Salva</b>. Con <b>Automatica</b> torni all'icona del dispositivo.</li></ol>
+<p>Il programma non contiene loghi di altre aziende: i marchi appartengono ai rispettivi titolari.</p>
 
 <h1>Terminale SSH e Telnet</h1>
 <ol><li>Scegli <b>Terminale SSH</b> e inserisci utente e password, oppure la chiave privata.</li><li>Alla prima connessione il programma mostra l'<b>impronta</b> del server: confrontala con quella del dispositivo e accettala.</li></ol>
 <img src="connect"><img src="ssh">
 <div class="box warn"><b>Se l'identità del server cambia</b> il programma ti avvisa. Prosegui solo se sai perché, per esempio dopo una reinstallazione: potrebbe essere qualcuno che intercetta la connessione.</div>
-<p>Copia con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> e incolla con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>V</kbd>. Le password non vengono mai salvate. Se PuTTY è installato, compare anche <b>Apri con PuTTY</b>.</p>
+<p>Copia con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> e incolla con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>V</kbd>. Le password non vengono mai salvate. Per usare PuTTY premi <b>Apri con PuTTY</b> (capitolo 9).</p>
 <p>Telnet funziona allo stesso modo, ma trasmette tutto in chiaro: usalo solo per apparati che non supportano SSH.</p>
 
 <h1>File SFTP</h1>
@@ -78,6 +83,16 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <p><b>Solo visione</b> evita di muovere il mouse per errore. <b>Invia appunti</b> passa al computer remoto il testo che hai copiato.</p>
 <h2>Desktop remoto RDP</h2>
 <p>Su Windows apre Connessione Desktop remoto. Su macOS serve l'app gratuita <b>Windows App</b> di Microsoft, su Linux Remmina o FreeRDP.</p>
+
+<h1>Programmi esterni</h1>
+<p>Terminale, file e VNC sono già nel programma, su tutti i sistemi. Se preferisci un programma esterno, compare <b>Apri con…</b> nella finestra di collegamento.</p>
+<table><tr><th>Programma</th><th>Windows</th><th>Linux</th><th>macOS</th></tr>
+<tr><td>PuTTY (SSH)</td><td>Incluso</td><td>Installato insieme al pacchetto <code>.deb</code> o <code>.rpm</code></td><td>Non disponibile: si apre Terminale</td></tr>
+<tr><td>WinSCP (file)</td><td>Incluso</td><td>Non disponibile</td><td>Non disponibile</td></tr>
+<tr><td>FileZilla (file)</td><td>Se installato</td><td>Se installato</td><td>Se installato, come Cyberduck</td></tr>
+<tr><td>VNC</td><td>RealVNC, TightVNC, TigerVNC o UltraVNC, se installato</td><td>TigerVNC o TightVNC, se installato</td><td>Condivisione schermo, già presente</td></tr>
+<tr><td>Desktop remoto</td><td>Già presente</td><td>Remmina o FreeRDP, se installato</td><td>Windows App, se installata</td></tr></table>
+<ul><li>Se PuTTY o WinSCP sono già installati, si apre la tua copia, con le tue impostazioni.</li><li>Le copie incluse sono originali e stanno nella cartella <code>strumenti-tools</code>, con le loro licenze. Puoi cancellarla: SSH e SFTP integrati continuano a funzionare.</li><li>FileZilla e RealVNC non sono inclusi per rispettare le regole dei loro autori.</li><li>Le password non vengono passate ai programmi esterni: te le chiedono loro.</li></ul>
 
 <h1>Accendere un computer (Wake-on-LAN)</h1>
 <ol><li>Attiva Wake-on-LAN nel BIOS del computer da accendere e nelle proprietà della sua scheda di rete.</li><li>Fai una scansione mentre è acceso: il MAC viene salvato.</li><li>Quando è spento, sceglilo in <b>Dispositivi</b> e premi il pulsante di accensione.</li></ol>
@@ -95,7 +110,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 
 <h1>Impostazioni e statistiche</h1>
 <img src="settings">
-<ul><li><b>Aspetto</b>: lingua e tema chiaro o scuro.</li><li><b>Porte aggiuntive</b>: controllate su ogni dispositivo a ogni scansione.</li><li><b>Programmi esterni</b>: il percorso di PuTTY, WinSCP e altri, se non vengono trovati da soli.</li><li><b>Statistiche</b>: il messaggio anonimo di installazione e quello giornaliero facoltativo. Non contengono dati della tua rete e si disattivano qui.</li></ul>
+<ul><li><b>Aspetto</b>: lingua e tema chiaro o scuro.</li><li><b>Porte aggiuntive</b>: controllate su ogni dispositivo a ogni scansione.</li><li><b>Icone</b>: puoi disattivare la lettura delle icone dai dispositivi.</li><li><b>Programmi esterni</b>: il percorso di PuTTY, WinSCP e altri, se non vengono trovati da soli.</li><li><b>Statistiche</b>: il messaggio anonimo di installazione e quello giornaliero facoltativo. Non contengono dati della tua rete e si disattivano qui.</li></ul>
 
 <h1>Assistenza e segnalazioni</h1>
 <p>In <b>Assistenza</b>, o con <b>Segnala un problema</b> nella striscia gialla, scrivi problemi, opinioni e idee. Arrivano a <b>support@wolmuti.com</b>.</p>

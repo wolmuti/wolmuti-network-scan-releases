@@ -32,7 +32,10 @@ type Host struct {
 	Methods   []string `json:"methods"`
 	Self      bool     `json:"self,omitempty"`
 	Gateway   bool     `json:"gateway,omitempty"`
+	Icon      string   `json:"icon,omitempty"` // as returned by Options.SaveIcon
 	Done      bool     `json:"done"`
+
+	iconRank int
 }
 
 // Name is a host name together with the protocol that supplied it.
@@ -47,9 +50,10 @@ type Options struct {
 	Ports     []int
 	Timeout   time.Duration // per probe
 	Workers   int
-	Community string // SNMP v2c community, "" disables SNMP
-	Names     bool   // resolve names and query discovery protocols
-	Banners   bool   // identify services on open ports
+	Community string              // SNMP v2c community, "" disables SNMP
+	Names     bool                // resolve names and query discovery protocols
+	Banners   bool                // identify services on open ports
+	SaveIcon  func([]byte) string // stores the icon of a device, nil to skip icons
 }
 
 // Profile returns the options of a named preset: fast, standard or deep.
@@ -88,6 +92,7 @@ type scanner struct {
 	enriched sync.WaitGroup
 	gateway  netip.Addr
 	before   map[netip.Addr]neighbor
+	upnpIcon map[netip.Addr]bool // already asked
 }
 
 // Run scans the targets. onHost is called, one call at a time, whenever a host
@@ -95,7 +100,7 @@ type scanner struct {
 func Run(ctx context.Context, o Options, onHost func(Host), onProgress func(Progress)) []Host {
 	s := &scanner{Options: o, pinger: NewPinger(), ifs: Interfaces(), onHost: onHost,
 		portSem: make(chan struct{}, 400), targets: map[netip.Addr]bool{}, hosts: map[netip.Addr]*Host{},
-		gateway: defaultGateway(), before: neighbors()}
+		gateway: defaultGateway(), before: neighbors(), upnpIcon: map[netip.Addr]bool{}}
 	defer s.pinger.Close()
 	for _, t := range o.Targets {
 		s.targets[t] = true
@@ -343,11 +348,39 @@ func (s *scanner) enrich(ip netip.Addr) {
 			if s.Banners {
 				port = Identify(ctx, ip, p)
 				s.update(ip, func(h *Host) { h.setPort(port) })
+				s.icon(ctx, ip, iconRank(p), port.icons)
 			}
 		})
 	}
 	wg.Wait()
 	s.update(ip, func(h *Host) { h.Done = true })
+}
+
+// iconRank prefers the main page of a device to the services it hosts and to
+// the icon in its UPnP description.
+func iconRank(port int) int {
+	switch port {
+	case 443, 80:
+		return 3
+	case 8443, 8006, 8123, 5000, 5001, 8080:
+		return 2
+	}
+	return 1
+}
+
+func (s *scanner) icon(ctx context.Context, ip netip.Addr, rank int, links []string) {
+	if s.SaveIcon == nil || len(links) == 0 {
+		return
+	}
+	if b := fetchIcon(ctx, links); b != nil {
+		if id := s.SaveIcon(b); id != "" {
+			s.update(ip, func(h *Host) {
+				if rank > h.iconRank {
+					h.Icon, h.iconRank = id, rank
+				}
+			})
+		}
+	}
 }
 
 // announce merges multicast answers. A device that announces itself is alive
@@ -370,6 +403,15 @@ func (s *scanner) announce(ip netip.Addr, a announcement) {
 			}
 		}
 	})
+	if len(a.Icons) > 0 {
+		s.mu.Lock()
+		asked := s.upnpIcon[ip]
+		s.upnpIcon[ip] = true
+		s.mu.Unlock()
+		if !asked { // devices answer several times
+			s.icon(context.Background(), ip, 1, a.Icons)
+		}
+	}
 }
 
 // sweepNeighbors adds hosts that dropped every probe but answered ARP, which a

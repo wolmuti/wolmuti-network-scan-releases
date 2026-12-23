@@ -35,7 +35,7 @@ c) The Software periodically checks wolmuti.com for a new version, without sendi
 d) If you send a report from the "Support" section, wolmuti receives the text you write, the name and email you provide (optional), version and operating system and, only if you choose so, the program's error log. We use this data only to reply and improve the Software. For information or deletion requests write to support@wolmuti.com.
 
 10. THIRD-PARTY COMPONENTS
-The Software includes open source components (including noVNC, xterm.js, the Go language libraries and the public IEEE vendor registry) distributed under their own licenses, which remain in force for those components.
+The Software includes open source components (including noVNC, xterm.js, the Go language libraries and the public IEEE vendor registry) distributed under their own licenses, which remain in force for those components. The Windows version comes with unmodified copies of PuTTY (MIT license) and WinSCP (GNU GPL version 3): they are separate programs by their respective authors, with their own license in the "strumenti-tools" folder. Device icons are read from the devices themselves or chosen by you: trademarks belong to their owners, with whom wolmuti is not affiliated.
 
 11. CHANGES, UPDATES AND END OF BETA
 wolmuti may change, update, suspend or discontinue the Software or the beta at any time, even without notice, and may update these terms: the new terms will be shown in the program and must be accepted to keep using it. The Software is free: wolmuti has no obligation to provide support, fixes or updates.

@@ -10,18 +10,21 @@ export function view() {
   const save = guard(async () => {
     const v = { ...settings(), programs: { ...s.programs } };
     for (const [k, i] of Object.entries(inputs)) v[k] = i.value.trim();
+    v.noIcons = !icons.checked;
     for (const [id, i] of Object.entries(progs)) if (i.value.trim()) v.programs[id] = i.value.trim(); else delete v.programs[id];
     const r = await api('PUT', '/api/settings', v);
     app.state.settings = r.settings; app.state.programs = r.programs;
     toast(t('Impostazioni salvate', 'Settings saved'));
     app.redraw();
   });
+  const icons = h('input', { type: 'checkbox', checked: !s.noIcons });
   const now = (k, v) => { settings()[k] = v; api('PUT', '/api/settings', settings()).catch(() => {}); if (k === 'language') setLang(v); applyTheme(); app.redraw(); };
-  const progs = Object.fromEntries(app.state.programs.map((p) => [p.id, h('input.mono', { value: s.programs?.[p.id] || '', placeholder: p.path || t('non trovato', 'not found'), spellcheck: false })]));
+  const progs = Object.fromEntries(app.state.programs.map((p) => [p.id, h('input.mono', { value: s.programs?.[p.id] || '', placeholder: (p.included ? t('incluso nel programma', 'included with the program') : p.path) || t('non trovato', 'not found'), spellcheck: false })]));
   return h('section.page', {}, h('div.pagehead', {}, h('h1', {}, t('Impostazioni', 'Settings'))),
     h('div.panel', {}, h('h2', {}, t('Aspetto', 'Appearance')), h('div.grid', {}, field(t('Lingua', 'Language'), select([['', t('Come il sistema', 'Same as system')], ['it', 'Italiano'], ['en', 'English']], s.language, (v) => now('language', v))),
       field(t('Tema', 'Theme'), select([['', t('Come il sistema', 'Same as system')], ['light', t('Chiaro', 'Light')], ['dark', t('Scuro', 'Dark')]], s.theme, (v) => now('theme', v))))),
-    h('div.panel', {}, h('h2', {}, t('Scansione', 'Scanning')), h('div.grid', {}, field(t('Porte aggiuntive', 'Extra ports'), text('ports', { placeholder: '8100, 9000-9010' }), t('Controllate su ogni dispositivo, oltre a quelle previste.', 'Checked on every device, on top of the built-in ones.')), field(t('Community SNMP', 'SNMP community'), text('snmpCommunity'), t('Di solito è "public".', 'Usually "public".')))),
+    h('div.panel', {}, h('h2', {}, t('Scansione', 'Scanning')), h('div.grid', {}, field(t('Porte aggiuntive', 'Extra ports'), text('ports', { placeholder: '8100, 9000-9010' }), t('Controllate su ogni dispositivo, oltre a quelle previste.', 'Checked on every device, on top of the built-in ones.')), field(t('Community SNMP', 'SNMP community'), text('snmpCommunity'), t('Di solito è "public".', 'Usually "public".'))),
+      h('label.check', {}, icons, t('Mostra l\'icona pubblicata da ogni dispositivo sulla sua pagina web', 'Show the icon that each device publishes on its web page'))),
     h('div.panel', {}, h('h2', {}, t('Programmi esterni', 'External programs')), h('p.muted', {}, t('SSH, SFTP, Telnet e VNC sono già integrati. Se preferisci un altro programma e non viene trovato da solo, indica qui il suo percorso.', 'SSH, SFTP, Telnet and VNC are built in. If you prefer another program and it is not found automatically, set its path here.')),
       h('div.grid', {}, app.state.programs.map((p) => field(p.name, progs[p.id])))),
     h('div.row', { style: { marginBottom: '16px' } }, h('button.primary', { onclick: save }, t('Salva impostazioni', 'Save settings')), h('span.muted.mono', { style: { fontSize: '12px' } }, t('Dati salvati in ', 'Data stored in ') + app.state.dataDir)), statistics(), about());

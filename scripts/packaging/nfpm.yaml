@@ -11,7 +11,8 @@ description: |
   Network scanner with integrated remote tools (BETA)
   Finds IP and MAC addresses, names and services of the devices on the network
   and opens SSH, SFTP, VNC, remote desktop and Wake-on-LAN.
-recommends: [xdg-utils]
+recommends: [xdg-utils, putty]
+suggests: [filezilla, remmina]
 contents:
   - {expand: true, src: "${WORK}/linux-${ARCH}/universal-network-scan", dst: /usr/bin/universal-network-scan, file_info: {mode: 0755}}
   - {src: scripts/packaging/universal-network-scan.desktop, dst: /usr/share/applications/universal-network-scan.desktop}

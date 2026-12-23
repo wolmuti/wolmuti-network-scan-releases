@@ -24,6 +24,7 @@ type announcement struct {
 	Model    string
 	Vendor   string
 	Services []string
+	Icons    []string // addresses on the device
 }
 
 var mdnsServices = []string{
@@ -204,13 +205,21 @@ func ssdpDescription(ctx context.Context, loc string, a *announcement) {
 				FriendlyName string `xml:"friendlyName"`
 				Manufacturer string `xml:"manufacturer"`
 				ModelName    string `xml:"modelName"`
+				Icons        []struct {
+					URL string `xml:"url"`
+				} `xml:"iconList>icon"`
 			} `xml:"device"`
 		}
 		if xml.NewDecoder(io.LimitReader(res.Body, 256<<10)).Decode(&d) == nil {
 			e.a.Name, e.a.Vendor, e.a.Model = clean(d.Device.FriendlyName, 80), clean(d.Device.Manufacturer, 80), clean(d.Device.ModelName, 80)
+			for _, i := range d.Device.Icons {
+				if u, ok := sameHost(req.URL, i.URL); ok && len(e.a.Icons) < 3 {
+					e.a.Icons = append(e.a.Icons, u)
+				}
+			}
 		}
 	})
-	a.Name, a.Vendor, a.Model = e.a.Name, e.a.Vendor, e.a.Model
+	a.Name, a.Vendor, a.Model, a.Icons = e.a.Name, e.a.Vendor, e.a.Model, e.a.Icons
 }
 
 var wsdTypes = regexp.MustCompile(`(?s)<(?:\w+:)?Types[^>]*>(.*?)</`)

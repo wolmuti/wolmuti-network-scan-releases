@@ -124,6 +124,7 @@ Section Uninstall
   Delete "$INSTDIR\THIRD-PARTY.txt"
   Delete "$INSTDIR\*.pdf"
   Delete "$INSTDIR\uninstall.exe"
+  RMDir /r "$INSTDIR\strumenti-tools" ; PuTTY and WinSCP
   RMDir "$INSTDIR"
   DeleteRegKey HKLM "${UNINST}"
   nsExec::Exec 'netsh advfirewall firewall delete rule name="${APP}"'

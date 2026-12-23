@@ -52,6 +52,7 @@ jobs:
           if ($v -ne (Get-Content VERSION)) { throw "version: $v" }
           & "$dir\uns-cli.exe" scan 127.0.0.1
           if ($LASTEXITCODE) { throw 'scan' }
+          foreach ($f in 'PuTTY\putty.exe', 'WinSCP\WinSCP.exe') { if (!(Test-Path "$dir\strumenti-tools\$f")) { throw $f } }
           Get-NetFirewallRule -DisplayName 'Universal Network Scan' | Out-Null
           Start-Process "$dir\uninstall.exe" -ArgumentList '/S' -Wait
           Start-Sleep 5

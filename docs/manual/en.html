@@ -1,12 +1,13 @@
 <h1>Introduction</h1>
-<div class="box warn"><b>BETA version</b> This is a free test version: it may contain bugs. The program is provided "as is", without warranty: wolmuti is not liable for problems or damage to your computer, network or data, within the limits set by law (see chapter 14).</div>
+<div class="box warn"><b>BETA version</b> This is a free test version: it may contain bugs. The program is provided "as is", without warranty: wolmuti is not liable for problems or damage to your computer, network or data, within the limits set by law (see chapter 15).</div>
 <p>Universal Network Scan by wolmuti shows who is connected to your network and lets you reach every device without switching programs. It runs on Windows, macOS and Linux, in Italian and English.</p>
 <h2>What you can do</h2>
 <ul>
 <li><b>Network scan</b>: IP address, MAC address, vendor, name, system, active services and response time.</li>
 <li><b>Several protocols together</b>: ping (ICMP), ARP, TCP, DNS, NetBIOS, mDNS/Bonjour, LLMNR, UPnP/SSDP, WS-Discovery and SNMP.</li>
 <li><b>Built-in tools</b>: SSH and Telnet terminal, SFTP file transfer, VNC remote screen.</li>
-<li><b>External programs</b>: PuTTY, WinSCP, FileZilla, VNC Viewer and remote desktop, when installed.</li>
+<li><b>External programs</b>: PuTTY and WinSCP, already included in the Windows version, plus FileZilla, VNC Viewer and remote desktop when installed (chapter 9).</li>
+<li><b>An icon for each device</b>: the one that the device publishes, or one you choose.</li>
 <li><b>Remote power-on</b> with Wake-on-LAN.</li>
 <li><b>Diagnostics</b>: continuous ping, traceroute, port scan, DNS, TLS certificates, SNMP, subnet calculator, MAC vendor.</li>
 <li><b>Device list</b> with names, notes, tags, favourites and monitoring.</li>
@@ -47,7 +48,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <h2>Depth</h2>
 <table><tr><th>Profile</th><th>What it does</th></tr><tr><td>Fast</td><td>Finds the devices and checks 5 main ports</td></tr><tr><td>Standard</td><td>Checks the most common ports, reads names, web pages and SNMP</td></tr><tr><td>Deep</td><td>Checks many more ports and waits longer: useful on slow and Wi-Fi networks</td></tr></table>
 <h2>Reading the results</h2>
-<ul><li><b>Green dot</b>: the device answered. Grey: it is known, but does not answer now.</li><li><b>new</b>: never seen in earlier scans. Check that you recognise it.</li><li><b>Services</b>: coloured buttons open with a click. SSH opens the terminal, HTTP the browser, VNC the screen.</li><li><b>Private MAC</b>: phones and virtual machines often use a random address that does not reveal the vendor.</li><li><b>System</b>: an estimate based on the answers received; it may be wrong.</li></ul>
+<ul><li><b>Green dot</b>: the device answered. Grey: it is known, but does not answer now.</li><li><b>new</b>: never seen in earlier scans. Check that you recognise it.</li><li><b>Services</b>: coloured buttons open with a click. SSH opens the terminal, HTTP the browser, VNC the screen.</li><li><b>Private MAC</b>: phones and virtual machines often use a random address that does not reveal the vendor.</li><li><b>Icon</b>: the one that the device shows on its own web page, as on a browser tab. If it has none, you see the symbol of the device type.</li><li><b>System</b>: an estimate based on the answers received; it may be wrong.</li></ul>
 <p>Click a column title to sort. The filter searches name, IP, MAC, vendor, ports, notes and tags.</p>
 <h2>Exporting</h2>
 <p><b>Export</b> saves the last scan as CSV for Excel, as an HTML report to print, or as JSON.</p>
@@ -57,12 +58,16 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <img src="menu">
 <p>With <b>Name, notes and tags</b> you give the device a recognisable name. The program finds it again by its MAC, even if its IP address changes.</p>
 <img src="edit">
+<h2>Choosing the icon</h2>
+<p>pfSense, the UniFi console, NAS units and many routers publish their icon and you see it after the scan. Some equipment, such as UniFi access points and switches, has no web page: choose the image yourself.</p>
+<ol><li>Open <b>Name, notes and tags</b> and press <b>Choose image…</b>.</li><li>Tick <b>Use the icon for all devices by</b> to assign it to all those of the same vendor.</li><li>Press <b>Save</b>. <b>Automatic</b> returns to the icon of the device.</li></ol>
+<p>The program contains no logos of other companies: trademarks belong to their owners.</p>
 
 <h1>SSH and Telnet terminal</h1>
 <ol><li>Choose <b>SSH terminal</b> and enter user and password, or the private key.</li><li>On the first connection the program shows the server's <b>fingerprint</b>: compare it with the one of the device and accept it.</li></ol>
 <img src="connect"><img src="ssh">
 <div class="box warn"><b>If the server identity changes</b> the program warns you. Continue only if you know why, for example after a reinstallation: someone may be intercepting the connection.</div>
-<p>Copy with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and paste with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>. Passwords are never saved. If PuTTY is installed, <b>Open with PuTTY</b> appears too.</p>
+<p>Copy with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and paste with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>. Passwords are never saved. To use PuTTY press <b>Open with PuTTY</b> (chapter 9).</p>
 <p>Telnet works the same way but sends everything in clear: use it only for equipment that does not support SSH.</p>
 
 <h1>SFTP files</h1>
@@ -78,6 +83,16 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <p><b>View only</b> avoids moving the mouse by mistake. <b>Send clipboard</b> passes the text you copied to the remote computer.</p>
 <h2>RDP remote desktop</h2>
 <p>On Windows it opens Remote Desktop Connection. On macOS it needs Microsoft's free <b>Windows App</b>, on Linux Remmina or FreeRDP.</p>
+
+<h1>External programs</h1>
+<p>Terminal, files and VNC are already in the program, on every system. If you prefer an external program, <b>Open with…</b> appears in the connection window.</p>
+<table><tr><th>Program</th><th>Windows</th><th>Linux</th><th>macOS</th></tr>
+<tr><td>PuTTY (SSH)</td><td>Included</td><td>Installed together with the <code>.deb</code> or <code>.rpm</code> package</td><td>Not available: Terminal opens</td></tr>
+<tr><td>WinSCP (files)</td><td>Included</td><td>Not available</td><td>Not available</td></tr>
+<tr><td>FileZilla (files)</td><td>If installed</td><td>If installed</td><td>If installed, like Cyberduck</td></tr>
+<tr><td>VNC</td><td>RealVNC, TightVNC, TigerVNC or UltraVNC, if installed</td><td>TigerVNC or TightVNC, if installed</td><td>Screen Sharing, already present</td></tr>
+<tr><td>Remote desktop</td><td>Already present</td><td>Remmina or FreeRDP, if installed</td><td>Windows App, if installed</td></tr></table>
+<ul><li>If PuTTY or WinSCP is already installed, your own copy opens, with your settings.</li><li>The included copies are the original ones, in the <code>strumenti-tools</code> folder with their licenses. You can delete it: the built-in SSH and SFTP keep working.</li><li>FileZilla and RealVNC are not included, to respect their authors' rules.</li><li>Passwords are not passed to external programs: they ask you for them.</li></ul>
 
 <h1>Turning on a computer (Wake-on-LAN)</h1>
 <ol><li>Enable Wake-on-LAN in the BIOS of the computer to wake and in the properties of its network card.</li><li>Run a scan while it is on: its MAC is saved.</li><li>When it is off, find it in <b>Devices</b> and press the wake button.</li></ol>
@@ -95,7 +110,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 
 <h1>Settings and statistics</h1>
 <img src="settings">
-<ul><li><b>Appearance</b>: language and light or dark theme.</li><li><b>Extra ports</b>: checked on every device at every scan.</li><li><b>External programs</b>: the path of PuTTY, WinSCP and others, if they are not found automatically.</li><li><b>Statistics</b>: the anonymous installation message and the optional daily one. They contain no data about your network and can be turned off here.</li></ul>
+<ul><li><b>Appearance</b>: language and light or dark theme.</li><li><b>Extra ports</b>: checked on every device at every scan.</li><li><b>Icons</b>: you can turn off reading icons from the devices.</li><li><b>External programs</b>: the path of PuTTY, WinSCP and others, if they are not found automatically.</li><li><b>Statistics</b>: the anonymous installation message and the optional daily one. They contain no data about your network and can be turned off here.</li></ul>
 
 <h1>Support and reports</h1>
 <p>In <b>Support</b>, or with <b>Report a problem</b> in the yellow bar, write about problems, opinions and ideas. They reach <b>support@wolmuti.com</b>.</p>

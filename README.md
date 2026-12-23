@@ -5,7 +5,7 @@ Packages of **Universal Network Scan**, the free network scanner with built-in t
 
 **Scarica dal sito / Download from: https://wolmuti.com/it/universal-network-scan/**
 
-I file di ogni versione sono nella cartella con il suo numero, per esempio `v0.1.0-beta.4`. / Each version's files are in the folder with its number, for example `v0.1.0-beta.4`.
+I file di ogni versione sono nella cartella con il suo numero, per esempio `v0.1.0-beta.5`. / Each version's files are in the folder with its number, for example `v0.1.0-beta.5`.
 
 > **BETA**: versione di prova gratuita, fornita senza garanzie; può contenere errori. Il programma non è ancora firmato digitalmente: la firma arriverà con la versione ufficiale. Usalo solo su reti tue o che sei autorizzato a controllare. Licenza e condizioni nel file `LICENZA-LICENSE.txt` di ogni versione e al primo avvio.
 >

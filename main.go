@@ -24,6 +24,7 @@ import (
 
 	"unscan/internal/listen"
 	"unscan/internal/scan"
+	"unscan/internal/selfupdate"
 	"unscan/internal/server"
 	"unscan/internal/store"
 	"unscan/internal/tools"
@@ -125,8 +126,20 @@ func runApp(args []string) error {
 		return err
 	}
 	// The data files belong to one process: a second start only shows the
-	// window of the first.
+	// window of the first. After an update, instead, the old version is about
+	// to end and this one takes over its window.
 	runFile := filepath.Join(dir, "running")
+	resume, updated := server.TakeResume(dir)
+	if updated {
+		for end := time.Now().Add(20 * time.Second); time.Now().Before(end); time.Sleep(200 * time.Millisecond) {
+			if b, err := os.ReadFile(runFile); err != nil || !responds(string(b)) {
+				break
+			}
+		}
+		if *port == 0 {
+			*port = resume.Port
+		}
+	}
 	if b, err := os.ReadFile(runFile); err == nil && responds(string(b)) {
 		if !*noWindow {
 			return openWindow(string(b), dir)
@@ -137,15 +150,24 @@ func runApp(args []string) error {
 		return err
 	}
 	log.Printf("start %s %s/%s", version, runtime.GOOS, runtime.GOARCH)
+	selfupdate.Clean(dir)
 	web, _ := fs.Sub(webFiles, "web")
 	docs, _ := fs.Sub(manuals, "docs/pdf")
 	s, err := server.New(server.Config{Version: version, Dir: dir, Web: webRoot{web, docs},
+		Token:    resume.Token,
 		Defaults: server.Settings{Profile: "standard", SNMPCommunity: "public", InstallStats: true},
 		Terms:    map[string]string{"it": termsIT, "en": termsEN}})
 	if err != nil {
 		return err
 	}
 	l, err := net.Listen("tcp4", fmt.Sprintf("127.0.0.1:%d", *port))
+	for i := 0; err != nil && updated && i < 20; i++ { // the old version is releasing it
+		time.Sleep(200 * time.Millisecond)
+		l, err = net.Listen("tcp4", fmt.Sprintf("127.0.0.1:%d", *port))
+	}
+	if err != nil && updated { // the port has been taken: open a new window
+		l, err = net.Listen("tcp4", "127.0.0.1:0")
+	}
 	if err != nil {
 		return err
 	}
@@ -167,8 +189,10 @@ func runApp(args []string) error {
 		}
 		return nil
 	}
-	if err := openWindow(link, dir); err != nil {
-		return err
+	if !updated || !returns(s) {
+		if err := openWindow(link, dir); err != nil {
+			return err
+		}
 	}
 	// Leave when the last window has been closed for a while. Reloading the
 	// page or resuming from sleep reconnects well within that time.
@@ -189,6 +213,17 @@ func runApp(args []string) error {
 			}
 		}
 	}
+}
+
+// returns waits for the window left open by the previous version.
+func returns(s *server.Server) bool {
+	for range 40 {
+		if s.Clients() > 0 {
+			return true
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	return false
 }
 
 func responds(link string) bool {

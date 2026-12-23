@@ -18,6 +18,7 @@ import (
 	"sync"
 	"time"
 
+	"unscan/internal/admin"
 	"unscan/internal/scan"
 )
 
@@ -27,8 +28,6 @@ import (
 
 // HelperCommand is the command line word that starts the helper.
 const HelperCommand = "capture-helper"
-
-var errDenied = errors.New("administrator permission denied")
 
 const maxTime = 2 * time.Hour
 
@@ -160,7 +159,7 @@ func full(ctx context.Context, name, ranges string, ready func(), emit func([]by
 	b := make([]byte, 24)
 	rand.Read(b)
 	token := hex.EncodeToString(b)
-	wait, err := elevate(exe, []string{HelperCommand, "-port", fmt.Sprint(l.Addr().(*net.TCPAddr).Port), "-token", token, "-interface", name, "-ranges", ranges})
+	wait, err := admin.Elevate(exe, []string{HelperCommand, "-port", fmt.Sprint(l.Addr().(*net.TCPAddr).Port), "-token", token, "-interface", name, "-ranges", ranges})
 	if err != nil {
 		return err
 	}
@@ -174,12 +173,12 @@ func full(ctx context.Context, name, ranges string, ready func(), emit func([]by
 			case <-connected:
 			default:
 				if err != nil {
-					cancel(errDenied)
+					cancel(admin.ErrDenied)
 				}
 			}
 		}()
 	}
-	timer := time.AfterFunc(2*time.Minute, func() { cancel(errDenied) })
+	timer := time.AfterFunc(2*time.Minute, func() { cancel(admin.ErrDenied) })
 	defer timer.Stop()
 	defer context.AfterFunc(ctx, func() { l.Close() })()
 	c, r, err := accept(l, token)

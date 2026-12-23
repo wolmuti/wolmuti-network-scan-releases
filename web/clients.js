@@ -55,7 +55,7 @@ export const edit = (c, prepare) => dialog(c ? t('Modifica cliente', 'Edit clien
     draw();
     return box;
   };
-  const draw = () => fill(sites, v.sites.map((s, i) => h('fieldset.site', {}, h('div.row.nowrap.end', {}, field(t('Nome della sede', 'Site name'), bind(s, 'name', { placeholder: t('Municipio', 'Town hall') })),
+  const draw = () => fill(sites, v.sites.map((s, i) => h('fieldset.site', {}, h('div.row.nowrap.end', {}, field(t('Nome della sede', 'Site name'), bind(s, 'name', { placeholder: t('Sede principale', 'Main office') })),
     v.sites.length > 1 && h('button', { type: 'button', disabled: s.id && s.id === app.state.site, title: s.id === app.state.site && s.id ? t('Sede aperta: chiudila prima di eliminarla', 'Open site: close it before deleting it') : null, onclick: guard(async () => {
       if (s.devices && !await confirm(t('Eliminare la sede?', 'Delete the site?'), t(`Quando salvi verranno cancellati anche i suoi ${num(s.devices)} dispositivi.`, `When you save, its ${num(s.devices)} devices will be deleted too.`), t('Elimina', 'Delete'))) return;
       v.sites.splice(i, 1); draw();
@@ -73,7 +73,7 @@ export const edit = (c, prepare) => dialog(c ? t('Modifica cliente', 'Edit clien
       app.clientsChanged(); close(r);
     } catch (e) { fill(err, h('div.note.bad', {}, errText(e))); }
   };
-  return [h('div.grid', {}, field(t('Cliente', 'Client'), bind(v, 'name', { autofocus: true, placeholder: t('Comune di…', 'Town of…') })), field(t('Referente, telefono, email', 'Contact, phone, email'), bind(v, 'contact'))),
+  return [h('div.grid', {}, field(t('Cliente', 'Client'), bind(v, 'name', { autofocus: true, placeholder: t('Nome del cliente', 'Client name') })), field(t('Referente, telefono, email', 'Contact, phone, email'), bind(v, 'contact'))),
     field(t('Note', 'Notes'), bind(v, 'notes', { rows: 2 }, 'textarea')), h('p.muted', {}, t('Non scrivere password nelle note.', 'Do not write passwords in the notes.')), sites,
     h('button', { type: 'button', onclick: () => { v.sites.push(emptySite('')); draw(); sites.lastChild.querySelector('input').focus(); } }, icon('plus'), t('Aggiungi sede', 'Add site')), err,
     h('div.foot', {}, h('button', { type: 'button', onclick: () => close() }, t('Annulla', 'Cancel')), h('button.primary', { onclick: save }, t('Salva', 'Save')))];

@@ -5,6 +5,7 @@ SetCompressor /SOLID lzma
 !include MUI2.nsh
 !include x64.nsh
 !include LogicLib.nsh
+!include FileFunc.nsh
 
 !define APP "Universal Network Scan"
 !define EXE "UniversalNetworkScan.exe"
@@ -45,16 +46,30 @@ LangString running ${LANG_ITALIAN} "${APP} è in esecuzione. Chiudi la sua fines
 LangString only64 ${LANG_ENGLISH} "${APP} needs 64-bit Windows 10 or 11."
 LangString only64 ${LANG_ITALIAN} "${APP} richiede Windows 10 o 11 a 64 bit."
 
+; With /UPDATE the program itself has started this setup: wait for its end and
+; start it again, whatever happens.
+Var update
+
 ; A running program cannot be replaced or removed.
 !macro CLOSED un
 Function ${un}closed
+  StrCpy $1 0
   again:
   ${If} ${FileExists} "$INSTDIR\${EXE}"
     ClearErrors
     FileOpen $0 "$INSTDIR\${EXE}" a
     ${If} ${Errors}
+      IntOp $1 $1 + 1
+      ${If} $update == 1
+      ${AndIf} $1 < 120
+        Sleep 500
+        Goto again
+      ${EndIf}
       MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(running)" /SD IDCANCEL IDRETRY again
       SetErrorLevel 2
+      ${If} $update == 1
+        Exec '"$WINDIR\explorer.exe" "$INSTDIR\${EXE}"'
+      ${EndIf}
       Quit
     ${EndIf}
     FileClose $0
@@ -68,6 +83,12 @@ Function .onInit
   ${IfNot} ${RunningX64}
     MessageBox MB_ICONSTOP "$(only64)" /SD IDOK
     Quit
+  ${EndIf}
+  ${GetParameters} $0
+  ClearErrors
+  ${GetOptions} $0 "/UPDATE" $1
+  ${IfNot} ${Errors}
+    StrCpy $update 1
   ${EndIf}
   SetRegView 64
   ReadRegStr $0 HKLM "${UNINST}" InstallLocation ; updates stay where they are
@@ -85,11 +106,37 @@ Function launch
   Exec '"$WINDIR\explorer.exe" "$INSTDIR\${EXE}"'
 FunctionEnd
 
+Function relaunch
+  ${If} $update == 1
+    Call launch
+  ${EndIf}
+FunctionEnd
+Function .onInstSuccess
+  Call relaunch
+FunctionEnd
+Function .onInstFailed
+  Call relaunch
+FunctionEnd
+
+; Programs that may be open can be renamed, not overwritten.
+!macro ASIDE file
+  Delete "$INSTDIR\${file}.uns-old"
+  ${If} ${FileExists} "$INSTDIR\${file}"
+    Rename "$INSTDIR\${file}" "$INSTDIR\${file}.uns-old"
+  ${EndIf}
+!macroend
+
 Section
   Call closed
+  !insertmacro ASIDE "uns-cli.exe"
+  !insertmacro ASIDE "strumenti-tools\PuTTY\putty.exe"
+  !insertmacro ASIDE "strumenti-tools\WinSCP\WinSCP.exe"
   SetShellVarContext all
   SetOutPath "$INSTDIR"
   File /r "${SRC}\*.*"
+  Delete "$INSTDIR\uns-cli.exe.uns-old"
+  Delete "$INSTDIR\strumenti-tools\PuTTY\putty.exe.uns-old"
+  Delete "$INSTDIR\strumenti-tools\WinSCP\WinSCP.exe.uns-old"
   WriteUninstaller "$INSTDIR\uninstall.exe"
   CreateShortcut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\${EXE}"
   CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\${EXE}"
@@ -121,6 +168,7 @@ Section Uninstall
   Delete "$DESKTOP\${APP}.lnk"
   Delete "$INSTDIR\${EXE}"
   Delete "$INSTDIR\uns-cli.exe"
+  Delete "$INSTDIR\*.uns-old"
   Delete "$INSTDIR\LICENZA-LICENSE.txt"
   Delete "$INSTDIR\THIRD-PARTY.txt"
   Delete "$INSTDIR\*.pdf"

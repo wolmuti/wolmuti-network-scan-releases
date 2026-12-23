@@ -51,6 +51,7 @@ nav .space{flex:1}nav .by{font-size:12px;color:#8fa3aa;padding:8px 10px 0;border
 .beta.dark{background:#1c2330;color:#f6c945}
 .beta-bar{background:#f6c945;color:#1c2330;font-size:12.5px;padding:5px 16px;display:flex;gap:10px;align-items:center;flex:none}
 .beta-bar.update{background:#125e51;color:#fff}
+.beta-bar button.small{background:#fff;color:#125e51;border-color:#fff;font-weight:600;height:24px}
 button.link{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;font-weight:600}.beta-bar button.link{color:inherit}button.link:focus-visible{outline:2px solid currentColor}
 .col{flex:1;min-width:0;display:flex;flex-direction:column}
 .gate{margin:auto;padding:20px;max-width:860px;max-height:100%;overflow:auto}.gate p{max-width:none}.gate .panel{display:grid;gap:10px;margin:0}.gate label.check{align-items:flex-start}.gate label.check input{margin-top:3px;flex:none}

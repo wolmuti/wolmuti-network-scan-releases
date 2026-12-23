@@ -35,6 +35,11 @@
 sudo dnf install ./UniversalNetworkScan_…_x86_64.rpm     # Fedora
 tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <p>Per una finestra propria serve Chrome, Chromium, Edge o Brave; altrimenti si apre nel browser predefinito.</p>
+<h2>Aggiornare il programma</h2>
+<p>Quando esce una nuova versione, all'avvio compare una striscia verde. Premi <b>Aggiorna ora</b>: il programma scarica la versione da wolmuti.com, la installa e si riapre nella stessa finestra. Clienti, dispositivi e impostazioni restano. Lo stesso pulsante è in <b>Impostazioni › Aggiornamenti</b>, insieme a <b>Cerca aggiornamenti</b>.</p>
+<img src="update">
+<ul><li><b>Windows installato e pacchetti Linux</b>: il sistema chiede l'autorizzazione di amministratore. Se la neghi, resta la versione che hai.</li><li><b>Versioni portatili</b>: si aggiorna la cartella del programma, senza autorizzazioni. La cartella <code>dati-data</code> non viene toccata.</li><li><b>macOS</b>: l'app deve essere in Applicazioni o in un'altra cartella in cui puoi scrivere. Dopo l'aggiornamento macOS può chiedere di nuovo l'accesso alla rete locale.</li></ul>
+<p>Le sessioni aperte vengono chiuse e la scansione libera non salvata va persa: il programma ti avvisa prima. Vengono installati solo i pacchetti con la firma elettronica di wolmuti. Dalle versioni fino alla beta.4, che non hanno il pulsante, scarica la nuova versione da wolmuti.com e installala sopra.</p>
 
 <h1>Primo avvio</h1>
 <p>Al primo avvio leggi la licenza e le condizioni della beta, poi spunta le due caselle di accettazione. La terza, sulle statistiche giornaliere, è facoltativa. La richiesta torna solo se le condizioni cambiano.</p>
@@ -48,7 +53,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <table><tr><th>Esempio</th><th>Significato</th></tr><tr><td><code>192.168.1.1-254</code></td><td>Dal numero 1 al 254 della stessa rete</td></tr><tr><td><code>192.168.1.0/24</code></td><td>Tutta la rete, in forma CIDR</td></tr><tr><td><code>10.0.0.5-10.0.1.20</code></td><td>Tra due indirizzi qualunque</td></tr><tr><td><code>192.168.1.10, nas.local</code></td><td>Più voci separate da virgola, anche nomi</td></tr></table>
 <p>Il menu <b>Reti di questo computer</b> inserisce l'intervallo di un'altra scheda di rete. Il massimo è 65.536 indirizzi.</p>
 <h2>Profondità</h2>
-<table><tr><th>Profilo</th><th>Cosa fa</th></tr><tr><td>Veloce</td><td>Trova i dispositivi e controlla 5 porte principali</td></tr><tr><td>Standard</td><td>Controlla le porte più comuni, legge nomi, pagine web e SNMP</td></tr><tr><td>Approfondita</td><td>Controlla molte più porte e attende di più: utile per reti lente e Wi-Fi</td></tr></table>
+<table><tr><th>Profilo</th><th>Cosa fa</th></tr><tr><td>Veloce</td><td>Trova i dispositivi e controlla 5 porte principali</td></tr><tr><td>Standard</td><td>Controlla le porte più usate, legge nomi, pagine web e SNMP</td></tr><tr><td>Approfondita</td><td>Controlla molte più porte e attende di più: utile per reti lente e Wi-Fi</td></tr></table>
 <h2>Leggere i risultati</h2>
 <ul><li><b>Pallino verde</b>: il dispositivo ha risposto. Grigio: è conosciuto, ma ora non risponde.</li><li><b>nuovo</b>: mai visto nelle scansioni precedenti. Controlla se lo riconosci.</li><li><b>Servizi</b>: i pulsanti colorati si aprono con un clic. SSH apre il terminale, HTTP il browser, VNC lo schermo.</li><li><b>MAC privato</b>: telefoni e macchine virtuali usano spesso un indirizzo casuale, che non rivela il produttore.</li><li><b>Icona</b>: è quella che il dispositivo mostra nella propria pagina web, come nella scheda di un browser. Se non ne ha una, vedi il simbolo del tipo di dispositivo.</li><li><b>Sistema</b>: è una stima basata sulle risposte ricevute, può essere sbagliata.</li></ul>
 <p>Fai clic sul titolo di una colonna per ordinare. Il filtro cerca in nome, IP, MAC, produttore, porte, note e tag.</p>
@@ -66,7 +71,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <tr><td>Annunci</td><td>Chi si presenta alla rete: mDNS/Bonjour, UPnP, WS-Discovery, LLMNR, MikroTik, Ubiquiti, Tuya</td><td>Nessuna</td></tr>
 <tr><td>Cattura completa</td><td>Come Wireshark legge i pacchetti che arrivano alla scheda. Aggiunge ARP, DHCP, NetBIOS, LLDP e CDP degli switch, VLAN e ogni altro traffico IP</td><td>Amministratore, richiesta a ogni avvio</td></tr></table>
 <h2>Differenze tra i sistemi</h2>
-<table><tr><th>Sistema</th><th>Cattura completa</th><th>Domanda ARP alle reti più comuni</th></tr>
+<table><tr><th>Sistema</th><th>Cattura completa</th><th>Domanda ARP alle reti più usate</th></tr>
 <tr><td>Windows</td><td>Usa <code>pktmon</code>, già presente da Windows 10 versione 2004. I risultati arrivano ogni 6-10 secondi</td><td>Non disponibile</td></tr>
 <tr><td>macOS</td><td>Usa <code>tcpdump</code>, già presente. macOS chiede la password</td><td>Sì</td></tr>
 <tr><td>Linux</td><td>Integrata. Il sistema chiede la password con <code>pkexec</code>; se manca, avvia il programma con <code>sudo</code></td><td>Sì</td></tr></table>
@@ -76,11 +81,11 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <div class="box"><b>Limiti</b> Si trovano i dispositivi sullo stesso cavo, switch o Wi-Fi. Non si vedono quelli dietro un router o in una VLAN separata. Con uno switch la cattura mostra il traffico diretto a tutti e quello del tuo computer, non quello tra altri due dispositivi. I pacchetti restano sul computer: il programma ne ricava solo l'elenco e non li salva.</div>
 
 <h1>Clienti e sedi</h1>
-<p>Se lavori su molte reti, per esempio quelle di diversi Comuni, salva ogni cliente con le sue sedi. Ogni sede ha le proprie reti, i propri dispositivi, le note e l'ultima scansione. Due sedi possono usare gli stessi indirizzi, come <code>192.168.1.x</code>, senza mescolarsi.</p>
+<p>Se lavori su molte reti, per esempio quelle di clienti diversi, salva ogni cliente con le sue sedi. Ogni sede ha le proprie reti, i propri dispositivi, le note e l'ultima scansione. Due sedi possono usare gli stessi indirizzi, come <code>192.168.1.x</code>, senza mescolarsi.</p>
 <h2>La scansione libera</h2>
 <p>Il programma si apre sempre con una <b>scansione libera</b>, vuota. Serve per un controllo veloce: i risultati restano solo in memoria e spariscono quando chiudi il programma. Per conservarli premi <b>Salva in un cliente</b> e scegli una sede, oppure creane una nuova.</p>
 <h2>Aggiungere un cliente</h2>
-<ol><li>Apri <b>Clienti</b> e premi <b>Nuovo cliente</b>.</li><li>Scrivi il nome del cliente e della prima sede, poi le reti da scansionare. I pulsanti con <b>+</b> aggiungono la rete a cui è collegato il computer.</li><li>Con <b>Aggiungi sede</b> inserisci le altre sedi: municipio, biblioteca, scuola.</li><li>In <b>Altri dati della sede</b> puoi indicare community SNMP, porte, note e l'indirizzo da dare al computer dove non c'è il DHCP. È un promemoria: il programma non cambia le impostazioni del computer.</li></ol>
+<ol><li>Apri <b>Clienti</b> e premi <b>Nuovo cliente</b>.</li><li>Scrivi il nome del cliente e della prima sede, poi le reti da scansionare. I pulsanti con <b>+</b> aggiungono la rete a cui è collegato il computer.</li><li>Con <b>Aggiungi sede</b> inserisci le altre sedi: ufficio, magazzino, negozio.</li><li>In <b>Altri dati della sede</b> puoi indicare community SNMP, porte, note e l'indirizzo da dare al computer dove non c'è il DHCP. È un promemoria: il programma non cambia le impostazioni del computer.</li></ol>
 <img src="client">
 <h2>Lavorare in una sede</h2>
 <p>Premi <b>Apri</b> accanto alla sede, oppure il pulsante sotto il logo, che mostra le sedi usate di recente. L'intervallo è già compilato: premi <b>Scansiona</b>. Il nome del cliente aperto è sempre visibile in alto e compare anche nel report HTML.</p>
@@ -148,7 +153,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 
 <h1>Impostazioni e statistiche</h1>
 <img src="settings">
-<ul><li><b>Aspetto</b>: lingua e tema chiaro o scuro.</li><li><b>Porte aggiuntive</b>: controllate su ogni dispositivo a ogni scansione.</li><li><b>Icone</b>: puoi disattivare la lettura delle icone dai dispositivi.</li><li><b>Programmi esterni</b>: il percorso di PuTTY, WinSCP e altri, se non vengono trovati da soli.</li><li><b>Protezione dei clienti</b>: la password che cifra i dati dei clienti (capitolo 6).</li><li><b>Statistiche</b>: il messaggio anonimo di installazione e quello giornaliero facoltativo. Non contengono dati della tua rete e si disattivano qui.</li></ul>
+<ul><li><b>Aspetto</b>: lingua e tema chiaro o scuro.</li><li><b>Porte aggiuntive</b>: controllate su ogni dispositivo a ogni scansione.</li><li><b>Icone</b>: puoi disattivare la lettura delle icone dai dispositivi.</li><li><b>Programmi esterni</b>: il percorso di PuTTY, WinSCP e altri, se non vengono trovati da soli.</li><li><b>Protezione dei clienti</b>: la password che cifra i dati dei clienti (capitolo 6).</li><li><b>Aggiornamenti</b>: cerca e installa la nuova versione (capitolo 2).</li><li><b>Statistiche</b>: il messaggio anonimo di installazione e quello giornaliero facoltativo. Non contengono dati della tua rete e si disattivano qui.</li></ul>
 
 <h1>Assistenza e segnalazioni</h1>
 <p>In <b>Assistenza</b>, o con <b>Segnala un problema</b> nella striscia gialla, scrivi problemi, opinioni e idee. Arrivano a <b>support@wolmuti.com</b>.</p>
@@ -166,6 +171,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <h3>Su Mac non compare nulla</h3><p>Controlla <b>Impostazioni di Sistema › Privacy e sicurezza › Rete locale</b> e attiva Universal Network Scan.</p>
 <h3>Windows Firewall chiede un'autorizzazione</h3><p>La versione installata la imposta da sola per le reti private. Con quella portatile scegli <b>Consenti</b>: serve a ricevere le risposte dei dispositivi.</p>
 <h3>Il Wake-on-LAN non funziona</h3><p>Usa il cavo di rete, controlla il BIOS e disattiva l'avvio rapido di Windows sul computer da accendere.</p>
+<h3>L'aggiornamento automatico non riesce</h3><p>Il messaggio indica il motivo. Puoi sempre scaricare la nuova versione da wolmuti.com e installarla sopra: i dati restano.</p>
 <h3>Dove sono i miei dati?</h3><p>Il percorso è scritto in <b>Impostazioni</b>. La disinstallazione non li cancella. I dispositivi salvati con le versioni fino alla beta.3 sono nel cliente «Archivio precedente».</p>
 <h3>All'avvio non vedo più i dispositivi</h3><p>Il programma parte sempre con una scansione libera vuota. Apri la sede in <b>Clienti</b>.</p>
 <h3>Si può usare da riga di comando?</h3><p>Sì. Su Windows usa <code>uns-cli.exe</code>, altrove <code>universal-network-scan</code>:</p>

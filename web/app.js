@@ -7,6 +7,7 @@ import * as devices from './devices.js';
 import * as tools from './tools.js';
 import * as sessions from './sessions.js';
 import * as support from './support.js';
+import * as updates from './update.js';
 import * as settingsView from './settings.js';
 
 const root = document.getElementById('app');
@@ -44,7 +45,7 @@ app.clientsChanged = () => { fill(place, clients.switcher()); clients.draw(); sc
 app.scanning = scanner.running;
 
 app.redraw = () => {
-  if (app.state.settings.terms < app.state.termsVersion) return void fill(root, support.terms(async () => { await load(); app.redraw(); support.checkUpdate(); }));
+  if (app.state.settings.terms < app.state.termsVersion) return void fill(root, support.terms(async () => { await load(); app.redraw(); updates.check(); }));
   // Live sessions keep their nodes when language or theme change.
   const keep = app.views.sessions;
   app.views = {};
@@ -56,6 +57,7 @@ app.redraw = () => {
   main = h('main');
   fill(root, nav, h('div.col', {}, support.betaBar(), main));
   if (keep) { app.views.sessions = keep; main.append(keep); }
+  updates.attach();
   app.go(current);
   sessions.count();
 };
@@ -80,14 +82,16 @@ function connect() {
   ws.onmessage = (m) => {
     const { event, data } = JSON.parse(m.data);
     if (event === 'site') { leaving = true; location.reload(); return; } // another client is open
+    if (event.startsWith('update.')) { if (event === 'update.restart') leaving = true; updates.onEvent(event, data); return; }
     if (event === 'error') fail(data); else scanner.onEvent(event, data);
   };
   ws.onclose = () => setTimeout(async () => {
+    if (leaving) return;
     try { await load(); connect(); scanner.refresh(); } catch { /* the application was closed */ }
   }, 1500);
 }
 
-load().then(() => { app.redraw(); connect(); api('POST', '/api/session', support.locale()); support.checkUpdate(); }).catch((e) => fill(root, h('div.empty', {}, String(e.message))));
+load().then(() => { app.redraw(); connect(); api('POST', '/api/session', support.locale()); updates.finished(); updates.check(); }).catch((e) => fill(root, h('div.empty', {}, String(e.message))));
 addEventListener('beforeunload', (e) => { if (sessions.count() && !leaving) e.preventDefault(); });
 const report = (m) => fetch('/api/log', { method: 'POST', headers: { 'X-UNS': '1' }, body: JSON.stringify({ message: String(m) }) }).catch(() => {});
 addEventListener('error', (e) => report(`${e.message} ${e.filename}:${e.lineno}`));

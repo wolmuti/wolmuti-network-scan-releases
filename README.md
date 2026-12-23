@@ -31,6 +31,7 @@ Le versioni che finiscono con `-dev` non contattano wolmuti.com. Con `WOLMUTI_AP
 |---|---|
 | `internal/scan` | ricerca dei dispositivi e riconoscimento dei servizi |
 | `internal/listen` | ascolto della rete e cattura dei pacchetti |
+| `internal/selfupdate` | aggiornamento automatico firmato |
 | `internal/tools` | SSH, SFTP, VNC, ping, traceroute, Wake-on-LAN, programmi esterni |
 | `internal/server` | API locale, dati, esportazioni, assistenza |
 | `legal`, `licenses` | licenza d'uso e licenze dei componenti |
@@ -41,5 +42,6 @@ Le versioni che finiscono con `-dev` non contattano wolmuti.com. Con `WOLMUTI_AP
 
 1. Aggiorna `VERSION` e `CHANGELOG.md`, poi rigenera i manuali.
 2. In GitHub apri **Actions › Installer › Run workflow**, oppure pubblica un tag `v…`.
-3. Il workflow crea i pacchetti, li prova su Windows, macOS e Linux e prepara una release in bozza.
-4. Per l'avviso di aggiornamento aggiungi `universal-network-scan` in WordPress, **Bacheca › Software wolmuti › Impostazioni**.
+3. I pacchetti per il pulsante "Aggiorna ora" vanno creati con `UPDATE_KEY=chiave.pem scripts/build.sh`: firma l'elenco `…_update.json`, da pubblicare con gli altri file.
+4. Il workflow crea i pacchetti, li prova su Windows, macOS e Linux e prepara una release in bozza.
+5. In WordPress, **Bacheca › Software wolmuti › Impostazioni**, aggiorna la voce `universal-network-scan`; il file `…_update.json` ha `"os": "aggiornamento"`, così non compare nella pagina.

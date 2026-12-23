@@ -1,5 +1,10 @@
 # Novità / Changelog
 
+## 0.1.0-beta.5
+- Pulsante "Aggiorna ora": scarica la nuova versione, controlla la firma di wolmuti, la installa e riapre il programma. / "Update now" button: downloads the new version, checks the wolmuti signature, installs it and opens the program again.
+- Impostazioni > Aggiornamenti, con ricerca manuale. / Settings > Updates, with a manual check.
+- Esempi più generali nei testi e nei manuali. / More general examples in texts and manuals.
+
 ## 0.1.0-beta.4
 - Menù Clienti: ogni cliente ha una o più sedi, con reti, dispositivi, note e ultima scansione separati. / Clients menu: each client has one or more sites, with separate networks, devices, notes and last scan.
 - All'avvio si apre una scansione libera e vuota, che si può salvare in un cliente. / The program starts with an empty free scan, which can be saved to a client.

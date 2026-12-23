@@ -4,6 +4,7 @@ import { app, settings } from './state.js';
 import { applyTheme } from './app.js';
 import { protection } from './clients.js';
 import { statistics, about } from './support.js';
+import { panel as updates } from './update.js';
 
 export function view() {
   const s = settings(), inputs = {};
@@ -21,7 +22,7 @@ export function view() {
   const icons = h('input', { type: 'checkbox', checked: !s.noIcons });
   const now = (k, v) => { settings()[k] = v; api('PUT', '/api/settings', settings()).catch(() => {}); if (k === 'language') setLang(v); applyTheme(); app.redraw(); };
   const progs = Object.fromEntries(app.state.programs.map((p) => [p.id, h('input.mono', { value: s.programs?.[p.id] || '', placeholder: (p.included ? t('incluso nel programma', 'included with the program') : p.path) || t('non trovato', 'not found'), spellcheck: false })]));
-  return h('section.page', {}, h('div.pagehead', {}, h('h1', {}, t('Impostazioni', 'Settings'))),
+  return h('section.page', {}, h('div.pagehead', {}, h('h1', {}, t('Impostazioni', 'Settings'))), updates(),
     h('div.panel', {}, h('h2', {}, t('Aspetto', 'Appearance')), h('div.grid', {}, field(t('Lingua', 'Language'), select([['', t('Come il sistema', 'Same as system')], ['it', 'Italiano'], ['en', 'English']], s.language, (v) => now('language', v))),
       field(t('Tema', 'Theme'), select([['', t('Come il sistema', 'Same as system')], ['light', t('Chiaro', 'Light')], ['dark', t('Scuro', 'Dark')]], s.theme, (v) => now('theme', v))))),
     h('div.panel', {}, h('h2', {}, t('Scansione', 'Scanning')), h('div.grid', {}, field(t('Porte aggiuntive', 'Extra ports'), text('ports', { placeholder: '8100, 9000-9010' }), t('Controllate su ogni dispositivo, oltre a quelle previste.', 'Checked on every device, on top of the built-in ones.')), field(t('Community SNMP', 'SNMP community'), text('snmpCommunity'), t('Di solito è "public".', 'Usually "public".'))),

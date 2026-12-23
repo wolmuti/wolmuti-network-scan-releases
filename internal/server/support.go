@@ -79,20 +79,8 @@ func (s *Server) supportRoutes(mux *http.ServeMux) {
 		}
 		reply(w, out)
 	})
-	mux.HandleFunc("GET /api/update", func(w http.ResponseWriter, r *http.Request) {
-		var terms int
-		s.settings.View(func(v Settings) { terms = v.Terms })
-		if terms < TermsVersion || !s.online() { // nothing is sent before the terms are accepted
-			reply(w, wolmuti.Update{})
-			return
-		}
-		u, err := wolmuti.Latest(r.Context(), s.cfg.Version)
-		if err != nil {
-			fail(w, http.StatusBadGateway, err)
-			return
-		}
-		reply(w, u)
-	})
+	mux.HandleFunc("GET /api/update", s.getUpdate)
+	mux.HandleFunc("POST /api/update", s.postUpdate)
 	mux.HandleFunc("POST /api/feedback/{op}", func(w http.ResponseWriter, r *http.Request) {
 		var f wolmuti.Feedback
 		if !read(w, r, &f) {

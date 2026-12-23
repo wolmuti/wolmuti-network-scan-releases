@@ -1,10 +1,10 @@
-package listen
+package admin
 
 import "os/exec"
 
-// elevate runs this program as administrator, after macOS has asked for the
+// Elevate runs exe as administrator, after macOS has asked for the
 // password. The returned function waits for its end.
-func elevate(exe string, args []string) (func() error, error) {
+func Elevate(exe string, args []string) (func() error, error) {
 	script := []string{
 		"-e", "on run argv",
 		"-e", `set c to ""`,

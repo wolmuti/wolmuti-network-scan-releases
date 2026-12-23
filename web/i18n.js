@@ -23,6 +23,7 @@ export const keys = (table) => Object.keys(tables[table]);
 
 // Messages of the backend, in English, shown in Italian.
 const errors = [
+  [/^administrator permission denied/, 'autorizzazione di amministratore non concessa'],
   [/^empty range/, 'Scrivi un intervallo da scansionare'],
   [/^invalid (address|network|range) (.*)/, 'Indirizzo non valido: $2'],
   [/^invalid address/, 'Indirizzo non valido'],
@@ -44,10 +45,13 @@ const errors = [
   [/^client name missing/, 'Scrivi il nome del cliente'], [/^site name missing/, 'Scrivi il nome di ogni sede'], [/^a client needs at least one site/, 'Serve almeno una sede'],
   [/^wrong password/, 'Password errata'], [/^password too short/, 'La password deve avere almeno 8 caratteri'], [/^archive locked/, 'I clienti sono protetti: scrivi prima la password'],
   [/^site in use/, 'La sede è aperta: chiudila prima di eliminarla'], [/^unknown client/, 'Cliente non trovato'],
-  [/^administrator permission denied/, 'autorizzazione di amministratore non concessa'],
-  [/^pkexec is missing: .*/, 'manca pkexec: per la cattura completa avvia il programma con sudo'],
+  [/^pkexec is missing: .*/, 'manca pkexec: avvia il programma con sudo'],
   [/^pktmon is missing: .*/, 'manca pktmon: la cattura completa richiede Windows 10 versione 2004 o successiva'],
   [/^capture stopped:?/, 'la cattura si è interrotta:'], [/^unsupported capture format/, 'formato della cattura non riconosciuto'],
+  [/^the update is not signed by wolmuti/, 'L\'aggiornamento non è firmato da wolmuti: non è stato installato'], [/^download interrupted:?.*/s, 'Scaricamento interrotto: riprova'],
+  [/^no automatic update for this system/, 'Aggiornamento automatico non disponibile per questa copia'], [/^already up to date/, 'Il programma è già aggiornato'],
+  [/^update already running/, 'Un aggiornamento è già in corso'], [/^the program folder is read-only: /, 'La cartella del programma è in sola lettura: '],
+  [/^move the app to Applications first/, 'Sposta prima l\'app in Applicazioni'], [/^installation failed: /, 'Installazione non riuscita: '], [/^damaged app: /, 'App danneggiata: '],
   [/The attempted logon is invalid.*/i, 'Accesso rifiutato: utente o password errati'],
 ];
 export function errText(e) {

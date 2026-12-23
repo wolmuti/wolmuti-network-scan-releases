@@ -52,9 +52,9 @@ func onDisk(t *testing.T, dir, text string) (found bool) {
 	return found
 }
 
-const comune = `{"name":" Comune di Prova ","contact":"Ufficio CED","sites":[
-	{"name":"Municipio","networks":[{"name":"Uffici","range":"192.168.1.0/24"},{"range":""}],"snmp":"segreta-snmp"},
-	{"name":"Biblioteca","networks":[{"range":"192.168.1.1-254, nas.biblioteca"}]}]}`
+const sample = `{"name":" Cliente di prova ","contact":"Ufficio tecnico","sites":[
+	{"name":"Sede principale","networks":[{"name":"Uffici","range":"192.168.1.0/24"},{"range":""}],"snmp":"segreta-snmp"},
+	{"name":"Magazzino","networks":[{"range":"192.168.1.1-254, nas.magazzino"}]}]}`
 
 func TestClients(t *testing.T) {
 	a := newApp(t, "1.0.0-dev")
@@ -64,8 +64,8 @@ func TestClients(t *testing.T) {
 		}
 	}
 	var c Client
-	json.Unmarshal([]byte(a.must(t, "POST", "/api/clients", comune)), &c)
-	if c.Name != "Comune di Prova" || len(c.Sites) != 2 || len(c.Sites[0].Networks) != 1 || c.Sites[0].ID == "" {
+	json.Unmarshal([]byte(a.must(t, "POST", "/api/clients", sample)), &c)
+	if c.Name != "Cliente di prova" || len(c.Sites) != 2 || len(c.Sites[0].Networks) != 1 || c.Sites[0].ID == "" {
 		t.Fatalf("%+v", c)
 	}
 
@@ -78,10 +78,10 @@ func TestClients(t *testing.T) {
 		*v = ScanRecord{Targets: "192.168.1.0/24", Finished: time.Now(), Hosts: []scan.Host{{IP: "192.168.1.1", MAC: "02:AA:00:00:00:01", Gateway: true}}}
 		return nil
 	})
-	town, library := c.Sites[0].ID, c.Sites[1].ID
-	a.must(t, "POST", "/api/site", `{"id":"`+town+`","keep":true}`)
+	office, store := c.Sites[0].ID, c.Sites[1].ID
+	a.must(t, "POST", "/api/site", `{"id":"`+office+`","keep":true}`)
 	st := a.state(t)
-	if st.Site != town || len(st.Devices) != 2 || st.Clients[0].Sites[0].Devices != 2 || len(st.Clients[0].Sites[0].Gateways) != 1 || len(st.Last.Hosts) != 1 {
+	if st.Site != office || len(st.Devices) != 2 || st.Clients[0].Sites[0].Devices != 2 || len(st.Clients[0].Sites[0].Gateways) != 1 || len(st.Last.Hosts) != 1 {
 		t.Errorf("%+v", st)
 	}
 	if !onDisk(t, a.cfg.Dir, "apparato-libero") {
@@ -89,12 +89,12 @@ func TestClients(t *testing.T) {
 	}
 
 	// Same address, another site: nothing in common.
-	a.must(t, "POST", "/api/site", `{"id":"`+library+`"}`)
+	a.must(t, "POST", "/api/site", `{"id":"`+store+`"}`)
 	if st = a.state(t); len(st.Devices) != 0 || len(st.Last.Hosts) != 0 {
 		t.Errorf("sites are mixed: %+v", st)
 	}
 	a.must(t, "POST", "/api/devices", `{"ip":"192.168.1.9","customName":"altro"}`)
-	if _, b := a.call(t, "GET", "/api/export?format=html&lang=it", "", nil); !strings.Contains(b, "Comune di Prova - Biblioteca") {
+	if _, b := a.call(t, "GET", "/api/export?format=html&lang=it", "", nil); !strings.Contains(b, "Cliente di prova - Magazzino") {
 		t.Error("client missing in the report")
 	}
 
@@ -108,16 +108,16 @@ func TestClients(t *testing.T) {
 	}
 
 	// Editing keeps the data; a removed site is deleted, unless open.
-	a.must(t, "POST", "/api/site", `{"id":"`+library+`"}`)
+	a.must(t, "POST", "/api/site", `{"id":"`+store+`"}`)
 	c.Sites = c.Sites[:1]
-	c.Name = "Comune nuovo"
+	c.Name = "Cliente nuovo"
 	b, _ := json.Marshal(c)
 	if code, _ := a.call(t, "PUT", "/api/clients/"+c.ID, string(b), nil); code != 409 {
 		t.Error("open site removed", code)
 	}
-	a.must(t, "POST", "/api/site", `{"id":"`+town+`"}`)
+	a.must(t, "POST", "/api/site", `{"id":"`+office+`"}`)
 	a.must(t, "PUT", "/api/clients/"+c.ID, string(b))
-	if st = a.state(t); st.Clients[0].Name != "Comune nuovo" || st.Clients[0].Sites[0].Devices != 2 || onDisk(t, a.cfg.Dir, "altro") {
+	if st = a.state(t); st.Clients[0].Name != "Cliente nuovo" || st.Clients[0].Sites[0].Devices != 2 || onDisk(t, a.cfg.Dir, "altro") {
 		t.Errorf("%+v", st.Clients)
 	}
 	a.must(t, "DELETE", "/api/clients/"+c.ID, "")
@@ -129,7 +129,7 @@ func TestClients(t *testing.T) {
 func TestPassword(t *testing.T) {
 	a := newApp(t, "1.0.0-dev")
 	var c Client
-	json.Unmarshal([]byte(a.must(t, "POST", "/api/clients", comune)), &c)
+	json.Unmarshal([]byte(a.must(t, "POST", "/api/clients", sample)), &c)
 	a.must(t, "POST", "/api/site", `{"id":"`+c.Sites[0].ID+`"}`)
 	a.must(t, "POST", "/api/devices", `{"ip":"192.168.1.9","customName":"server-anagrafe"}`)
 	if code, _ := a.call(t, "PUT", "/api/password", `{"new":"corta"}`, nil); code != 400 {
@@ -137,7 +137,7 @@ func TestPassword(t *testing.T) {
 	}
 	a.must(t, "PUT", "/api/password", `{"new":"password lunga"}`)
 	a.must(t, "POST", "/api/devices", `{"ip":"192.168.1.10","customName":"server-tributi"}`)
-	for _, s := range []string{"server-anagrafe", "server-tributi", "Comune di Prova", "segreta-snmp"} {
+	for _, s := range []string{"server-anagrafe", "server-tributi", "Cliente di prova", "segreta-snmp"} {
 		if onDisk(t, a.cfg.Dir, s) {
 			t.Error("readable on disk:", s)
 		}
@@ -153,7 +153,7 @@ func TestPassword(t *testing.T) {
 	if st := a.state(t); !st.Locked || !st.Protected || len(st.Clients) != 0 {
 		t.Fatalf("%+v", st)
 	}
-	if code, _ := a.call(t, "POST", "/api/clients", comune, nil); code != 423 {
+	if code, _ := a.call(t, "POST", "/api/clients", sample, nil); code != 423 {
 		t.Error("client added while locked", code)
 	}
 	a.must(t, "POST", "/api/devices", `{"ip":"10.0.0.1"}`) // the free scan works

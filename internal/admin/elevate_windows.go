@@ -1,4 +1,4 @@
-package listen
+package admin
 
 import (
 	"errors"
@@ -8,8 +8,8 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-// elevate runs this program as administrator, after the Windows prompt.
-func elevate(exe string, args []string) (func() error, error) {
+// Elevate runs exe as administrator, after the Windows prompt.
+func Elevate(exe string, args []string) (func() error, error) {
 	for i, a := range args {
 		args[i] = syscall.EscapeArg(a)
 	}
@@ -24,7 +24,7 @@ func elevate(exe string, args []string) (func() error, error) {
 	}
 	if err := windows.ShellExecute(0, verb, file, line, nil, windows.SW_HIDE); err != nil {
 		if errors.Is(err, windows.ERROR_CANCELLED) || errors.Is(err, windows.ERROR_ACCESS_DENIED) {
-			return nil, errDenied
+			return nil, ErrDenied
 		}
 		return nil, err
 	}

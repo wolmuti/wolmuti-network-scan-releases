@@ -91,21 +91,3 @@ export function about() {
       'Free BETA version provided without warranty: wolmuti is not liable for problems or damage to your computer, network or data, within the limits set by law. The program is not digitally signed yet: signing will come with the official release.')),
     h('details', {}, h('summary', {}, t('Leggi licenza e condizioni beta', 'Read license and beta terms')), h('div.eula', { tabIndex: 0, style: { marginTop: '10px' } }, st.terms[getLang()])));
 }
-
-// newer compares versions such as 0.5.0 and 0.4.0-beta.1; at equal numbers the
-// final version wins over the beta.
-export function newer(a, b) {
-  const p = (v) => { const [m, pre = ''] = v.trim().replace(/^v/, '').split('-', 2); return [m.split('.').map((n) => parseInt(n, 10) || 0), pre]; };
-  const [x, xp] = p(a), [y, yp] = p(b);
-  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
-  if (xp === yp || !xp || !yp) return !xp && !!yp;
-  return xp.localeCompare(yp, undefined, { numeric: true }) > 0;
-}
-export async function checkUpdate() {
-  try {
-    const u = await api('GET', '/api/update');
-    if (!u.versione || !newer(u.versione, app.state.version)) return;
-    const bar = h('div.beta-bar.update', {}, h('span', {}, t('È disponibile la versione ', 'New version available: '), h('b', {}, u.versione), '.'), /^https:/.test(u.pagina) && h('button.link', { onclick: () => openURL(u.pagina) }, t('Scaricala da wolmuti.com', 'Download it from wolmuti.com')), h('div.grow'), h('button.link', { onclick: () => bar.remove() }, t('Chiudi', 'Close')));
-    document.querySelector('.beta-bar')?.after(bar);
-  } catch { /* offline: try again at the next start */ }
-}

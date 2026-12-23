@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Builds every package into dist/. usage: scripts/build.sh [VERSION]
-# Runs on Linux. Needs: go, curl, zip, unzip, makensis, go-winres, nfpm, makefat, rcodesign.
+# Runs on Linux. Needs: go, curl, python3, openssl, zip, unzip, makensis, go-winres, nfpm, makefat, rcodesign.
+# UPDATE_KEY=FILE is the private Ed25519 key (PEM) that signs the automatic
+# updates; without it this version cannot be offered by the update button.
+# UPDATE_PUBKEY replaces the public key in the program, for test builds only.
 # The manuals must already be in docs/pdf (docs/manual/build.mjs).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -11,7 +14,7 @@ export WORK=dist/work
 rm -rf dist; mkdir -p "$WORK/common" dist
 [ "$(ls docs/pdf/*.pdf | wc -l)" = 2 ] || { echo "manuals missing in docs/pdf"; exit 1; }
 
-LD="-s -w -X main.version=${VERSION}"
+LD="-s -w -X main.version=${VERSION} ${UPDATE_PUBKEY:+-X unscan/internal/selfupdate.publicKey=$UPDATE_PUBKEY}"
 gobuild() { CGO_ENABLED=0 GOOS=$1 GOARCH=$2 go build -trimpath -ldflags "$LD ${4:-}" -o "$3" .; }
 
 cp legal/LICENZA-LICENSE.txt docs/pdf/*.pdf "$WORK/common/"
@@ -92,5 +95,29 @@ readme "$WORK/mac"
 (cd "$WORK/mac" && zip -q -r -y "../../${BASE}_macOS.zip" .)
 
 rm -rf "$WORK"
+
+# ---- Signed list of the packages for the update button
+if [ -n "${UPDATE_KEY:-}" ]; then
+  python3 - "$VERSION" "$BASE" dist > "$CACHE/payload" <<'PY'
+import hashlib, json, os, sys
+version, base, dist = sys.argv[1:]
+kinds = {"windows-setup": "x64-setup.exe", "windows-portable": "Windows_Portable.zip", "macos": "macOS.zip",
+         "linux-deb-amd64": "amd64.deb", "linux-deb-arm64": "arm64.deb", "linux-rpm-amd64": "x86_64.rpm", "linux-rpm-arm64": "aarch64.rpm",
+         "linux-portable-amd64": "x86_64_Linux_Portable.tar.gz", "linux-portable-arm64": "aarch64_Linux_Portable.tar.gz"}
+files = {}
+for kind, end in kinds.items():
+    name = f"{base}_{end}"
+    with open(os.path.join(dist, name), "rb") as f:
+        b = f.read()
+    files[kind] = {"name": name, "size": len(b), "sha256": hashlib.sha256(b).hexdigest()}
+print(json.dumps({"version": version, "files": files}), end="")
+PY
+  openssl pkeyutl -sign -rawin -inkey "$UPDATE_KEY" -in "$CACHE/payload" -out "$CACHE/signature"
+  python3 -c 'import base64,json,sys; print(json.dumps({"payload": open(sys.argv[1]).read(), "signature": base64.b64encode(open(sys.argv[2],"rb").read()).decode()}))' \
+    "$CACHE/payload" "$CACHE/signature" > "dist/${BASE}_update.json"
+  rm -f "$CACHE/payload" "$CACHE/signature"
+else
+  echo "UPDATE_KEY not set: no signed list, the update button will not offer this version"
+fi
 (cd dist && sha256sum -- * > SHA256SUMS.txt)
 ls -la dist

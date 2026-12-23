@@ -39,12 +39,14 @@ type Config struct {
 	Dir      string
 	Web      fs.FS
 	Defaults Settings
+	Token    string // of the window to serve after an update, usually empty
 }
 
 // Server is the application backend.
 type Server struct {
 	cfg      Config
 	token    string
+	port     int
 	hosts    map[string]bool // accepted Host headers
 	settings *store.File[Settings]
 	sftp     *tools.SFTPPool
@@ -57,6 +59,7 @@ type Server struct {
 	list   *store.File[map[string]*Client] // nil while the archive is locked
 	icons  map[string][]byte               // of the free scan, not written on disk
 	cancel context.CancelFunc
+	update sync.Mutex // held while an update is being installed
 	quit   chan struct{}
 	once   sync.Once
 }
@@ -65,7 +68,10 @@ type Server struct {
 func New(cfg Config) (*Server, error) {
 	b := make([]byte, 24)
 	rand.Read(b)
-	s := &Server{cfg: cfg, token: hex.EncodeToString(b), hosts: map[string]bool{}, icons: map[string][]byte{}, quit: make(chan struct{})}
+	if cfg.Token == "" {
+		cfg.Token = hex.EncodeToString(b)
+	}
+	s := &Server{cfg: cfg, token: cfg.Token, hosts: map[string]bool{}, icons: map[string][]byte{}, quit: make(chan struct{})}
 	if cfg.Defaults.Programs == nil {
 		cfg.Defaults.Programs = map[string]string{}
 	}
@@ -107,7 +113,8 @@ const cookieName = "uns_session"
 
 // Handler returns the HTTP handler for the listener at addr.
 func (s *Server) Handler(addr net.Addr) http.Handler {
-	port := fmt.Sprint(addr.(*net.TCPAddr).Port)
+	s.port = addr.(*net.TCPAddr).Port
+	port := fmt.Sprint(s.port)
 	s.hosts["127.0.0.1:"+port], s.hosts["localhost:"+port] = true, true
 
 	mux := http.NewServeMux()

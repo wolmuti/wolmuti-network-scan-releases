@@ -26,12 +26,12 @@ func TestPassword(t *testing.T) {
 		}
 		return v, err
 	}
-	write(nil, "municipio")
+	write(nil, "sede")
 	k, err := Protect(dir, nil, "prima password")
 	if err != nil || !Protected(dir) {
 		t.Fatal(err)
 	}
-	if v, err := read(k); v != "municipio" { // interrupted before the conversion
+	if v, err := read(k); v != "sede" { // interrupted before the conversion
 		t.Fatal(v, err)
 	}
 	for range 2 {
@@ -39,7 +39,7 @@ func TestPassword(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if b, _ := os.ReadFile(path); bytes.Contains(b, []byte("municipio")) {
+	if b, _ := os.ReadFile(path); bytes.Contains(b, []byte("sede")) {
 		t.Fatal("still readable")
 	}
 	if _, err := read(nil); err == nil {
@@ -62,7 +62,7 @@ func TestPassword(t *testing.T) {
 		t.Fatal("old password still valid")
 	}
 	k, _ = Unlock(dir, "seconda password")
-	if v, err := read(k); v != "municipio" {
+	if v, err := read(k); v != "sede" {
 		t.Fatal(v, err)
 	}
 	write(k, "scuola")

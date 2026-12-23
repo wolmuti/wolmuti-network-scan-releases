@@ -124,7 +124,7 @@ const makers = {
   },
   ports(host) {
     const i = hostInput(host), p = h('input.mono', { value: '1-1024', style: { width: '190px' } }), body = h('tbody'), end = h('div');
-    const sets = select([['1-1024', t('Comuni (1-1024)', 'Common (1-1024)')], ['1-65535', t('Tutte (1-65535)', 'All (1-65535)')], ['80,443,8000-8100,8443,9000', 'Web'], ['1433,1521,3306,5432,6379,9200,27017', 'Database']], '1-1024', (v) => { p.value = v; });
+    const sets = select([['1-1024', t('Principali (1-1024)', 'Main (1-1024)')], ['1-65535', t('Tutte (1-65535)', 'All (1-65535)')], ['80,443,8000-8100,8443,9000', 'Web'], ['1433,1521,3306,5432,6379,9200,27017', 'Database']], '1-1024', (v) => { p.value = v; });
     return [explain('Cerca le porte TCP aperte e identifica il servizio. Usalo solo su dispositivi tuoi o con autorizzazione.', 'Finds open TCP ports and identifies the service. Use it only on devices you own or are authorised to test.'),
       h('div.row.end', {}, field(t('Indirizzo o nome', 'Address or name'), i), field(t('Gruppo', 'Preset'), sets), field(t('Porte', 'Ports'), p), stream(() => ({ url: wsURL('/ws/tool/ports', { host: i.value.trim(), ports: p.value }), begin: () => { fill(body); fill(end); },
         line: (x) => { if (x.port) body.append(h('tr', {}, h('td.mono', {}, x.port.port), h('td', {}, x.port.service || '–'), h('td', {}, x.port.banner || ''))); else fill(end, h('p.muted', { style: { marginTop: '12px' } }, `${num(x.done)} / ${num(x.total)} · ${x.open} ${t('aperte', 'open')}`)); },

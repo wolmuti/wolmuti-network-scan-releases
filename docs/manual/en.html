@@ -1,5 +1,5 @@
 <h1>Introduction</h1>
-<div class="box warn"><b>BETA version</b> This is a free test version: it may contain bugs. The program is provided "as is", without warranty: wolmuti is not liable for problems or damage to your computer, network or data, within the limits set by law (see chapter 16).</div>
+<div class="box warn"><b>BETA version</b> This is a free test version: it may contain bugs. The program is provided "as is", without warranty: wolmuti is not liable for problems or damage to your computer, network or data, within the limits set by law (see chapter 17).</div>
 <p>Universal Network Scan by wolmuti shows who is connected to your network and lets you reach every device without switching programs. It runs on Windows, macOS and Linux, in Italian and English.</p>
 <h2>What you can do</h2>
 <ul>
@@ -7,10 +7,11 @@
 <li><b>Several protocols together</b>: ping (ICMP), ARP, TCP, DNS, NetBIOS, mDNS/Bonjour, LLMNR, UPnP/SSDP, WS-Discovery and SNMP.</li>
 <li><b>Other IP classes</b>: network listening, like Wireshark, to find devices whose address belongs to another network (chapter 5).</li>
 <li><b>Built-in tools</b>: SSH and Telnet terminal, SFTP file transfer, VNC remote screen.</li>
-<li><b>External programs</b>: PuTTY and WinSCP, already included in the Windows version, plus FileZilla, VNC Viewer and remote desktop when installed (chapter 10).</li>
+<li><b>External programs</b>: PuTTY and WinSCP, already included in the Windows version, plus FileZilla, VNC Viewer and remote desktop when installed (chapter 11).</li>
 <li><b>An icon for each device</b>: the one that the device publishes, or one you choose.</li>
 <li><b>Remote power-on</b> with Wake-on-LAN.</li>
 <li><b>Diagnostics</b>: continuous ping, traceroute, port scan, DNS, TLS certificates, SNMP, subnet calculator, MAC vendor.</li>
+<li><b>Clients and sites</b>: separate networks and devices for each client, protected by a password (chapter 6).</li>
 <li><b>Device list</b> with names, notes, tags, favourites and monitoring.</li>
 <li><b>Export</b> to CSV for Excel, HTML report and JSON.</li>
 </ul>
@@ -74,6 +75,22 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <ol><li>Note the address found, such as <code>192.168.1.108</code>.</li><li>In the network settings of the computer, temporarily set a free address of the same class, such as <code>192.168.1.250</code> with mask <code>255.255.255.0</code>.</li><li>Press the <b>Scan</b> button of that network and open the device.</li><li>Give it an address of your own network, then set the computer back to automatic (DHCP).</li></ol>
 <div class="box"><b>Limits</b> It finds devices on the same cable, switch or Wi-Fi. It does not see those behind a router or on a separate VLAN. With a switch, the capture shows traffic sent to everybody and that of your computer, not the traffic between two other devices. Packets stay on the computer: the program only derives the list from them and does not save them.</div>
 
+<h1>Clients and sites</h1>
+<p>If you work on many networks, such as those of several towns, save each client with its sites. Each site has its own networks, devices, notes and last scan. Two sites can use the same addresses, such as <code>192.168.1.x</code>, without mixing.</p>
+<h2>The free scan</h2>
+<p>The program always opens with an empty <b>free scan</b>. It is meant for a quick check: results stay in memory only and disappear when you close the program. To keep them press <b>Save to a client</b> and choose a site, or create a new one.</p>
+<h2>Adding a client</h2>
+<ol><li>Open <b>Clients</b> and press <b>New client</b>.</li><li>Type the name of the client and of its first site, then the networks to scan. The buttons with <b>+</b> add the network this computer is connected to.</li><li>With <b>Add site</b> enter the other sites: town hall, library, school.</li><li>In <b>More about the site</b> you can set the SNMP community, ports, notes and the address to give this computer where there is no DHCP. It is a reminder: the program does not change the settings of the computer.</li></ol>
+<img src="client">
+<h2>Working at a site</h2>
+<p>Press <b>Open</b> next to the site, or the button under the logo, which lists the sites used recently. The range is already filled in: press <b>Scan</b>. The name of the open client is always visible at the top and also appears in the HTML report.</p>
+<img src="clients">
+<div class="box"><b>Network recognition</b> After the first scan that includes the router, the program recognises the site by the MAC of the router and offers to open it. If it is about to save devices to the wrong client, it warns you first.</div>
+<h2>Protecting the data</h2>
+<p>In <b>Settings › Client protection</b> set a password: the client list, devices, notes, scans and SSH server identities are encrypted (AES-256) on this computer. The password is asked when you open the clients; the free scan works without it.</p>
+<div class="box warn"><b>Keep the password safe</b> If you forget it the data cannot be recovered. The files you export and the device icons are not encrypted. On a laptop also turn on disk encryption: BitLocker, FileVault or LUKS.</div>
+<p>Deleting a client or a site also deletes its devices. Passwords for the equipment are never saved: do not write them in the notes.</p>
+
 <h1>Actions on a device</h1>
 <p>Right-click a device, or use the buttons in the detail panel.</p>
 <img src="menu">
@@ -88,7 +105,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <ol><li>Choose <b>SSH terminal</b> and enter user and password, or the private key.</li><li>On the first connection the program shows the server's <b>fingerprint</b>: compare it with the one of the device and accept it.</li></ol>
 <img src="connect"><img src="ssh">
 <div class="box warn"><b>If the server identity changes</b> the program warns you. Continue only if you know why, for example after a reinstallation: someone may be intercepting the connection.</div>
-<p>Copy with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and paste with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>. Passwords are never saved. To use PuTTY press <b>Open with PuTTY</b> (chapter 10).</p>
+<p>Copy with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and paste with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>. Passwords are never saved. To use PuTTY press <b>Open with PuTTY</b> (chapter 11).</p>
 <p>Telnet works the same way but sends everything in clear: use it only for equipment that does not support SSH.</p>
 
 <h1>SFTP files</h1>
@@ -125,13 +142,13 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <img src="ping"><img src="ports">
 
 <h1>Devices and monitoring</h1>
-<p>Every scan updates the list of known devices. With <b>Add</b> you enter one by hand.</p>
+<p>Every scan updates the device list of the open site. In a free scan the list is emptied on closing. With <b>Add</b> you enter one by hand.</p>
 <img src="devices">
 <p><b>Monitor</b> checks the favourites every 10 seconds, or all devices if you have none, and warns you when one stops answering or comes back. It works while the program is open.</p>
 
 <h1>Settings and statistics</h1>
 <img src="settings">
-<ul><li><b>Appearance</b>: language and light or dark theme.</li><li><b>Extra ports</b>: checked on every device at every scan.</li><li><b>Icons</b>: you can turn off reading icons from the devices.</li><li><b>External programs</b>: the path of PuTTY, WinSCP and others, if they are not found automatically.</li><li><b>Statistics</b>: the anonymous installation message and the optional daily one. They contain no data about your network and can be turned off here.</li></ul>
+<ul><li><b>Appearance</b>: language and light or dark theme.</li><li><b>Extra ports</b>: checked on every device at every scan.</li><li><b>Icons</b>: you can turn off reading icons from the devices.</li><li><b>External programs</b>: the path of PuTTY, WinSCP and others, if they are not found automatically.</li><li><b>Client protection</b>: the password that encrypts client data (chapter 6).</li><li><b>Statistics</b>: the anonymous installation message and the optional daily one. They contain no data about your network and can be turned off here.</li></ul>
 
 <h1>Support and reports</h1>
 <p>In <b>Support</b>, or with <b>Report a problem</b> in the yellow bar, write about problems, opinions and ideas. They reach <b>support@wolmuti.com</b>.</p>
@@ -149,7 +166,8 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <h3>Nothing shows up on a Mac</h3><p>Check <b>System Settings › Privacy &amp; Security › Local Network</b> and turn on Universal Network Scan.</p>
 <h3>Windows Firewall asks for permission</h3><p>The installed version sets it up for private networks. With the portable one choose <b>Allow</b>: it is needed to receive the devices' answers.</p>
 <h3>Wake-on-LAN does not work</h3><p>Use a network cable, check the BIOS and turn off Windows fast startup on the computer to wake.</p>
-<h3>Where is my data?</h3><p>The path is shown in <b>Settings</b>. Uninstalling does not delete it.</p>
+<h3>Where is my data?</h3><p>The path is shown in <b>Settings</b>. Uninstalling does not delete it. Devices saved with versions up to beta.3 are in the "Previous archive" client.</p>
+<h3>I no longer see the devices at start</h3><p>The program always starts with an empty free scan. Open the site in <b>Clients</b>.</p>
 <h3>Can it be used from the command line?</h3><p>Yes. On Windows use <code>uns-cli.exe</code>, elsewhere <code>universal-network-scan</code>:</p>
 <pre>universal-network-scan scan 192.168.1.0/24 -format csv -lang en
 universal-network-scan listen -time 60 -full

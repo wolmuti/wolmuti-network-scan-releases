@@ -1,8 +1,9 @@
 import { t, label, keys, getLang } from './i18n.js';
-import { h, fill, icon, deviceIcon, api, guard, menu, select, ipKey, date, download, num, toast } from './util.js';
+import { h, fill, icon, deviceIcon, api, guard, menu, select, confirm, ipKey, date, download, num, toast } from './util.js';
 import { app, settings, hostID, deviceOf, displayName, iconOf } from './state.js';
 import { actionsFor, portAction } from './actions.js';
 import { editDevice } from './devices.js';
+import { current, fullName, keep, openSite, recognised } from './clients.js';
 
 let el = {}, selected = null, sort = ['ip', 1], timer = 0, offline = true, typeFilter = '', info = { running: false };
 let fresh = new Set(), missing = [], foreign = [];
@@ -17,7 +18,7 @@ export function restore(last, running) {
 export function onEvent(event, d) {
   if (event === 'scan.start') {
     app.hosts = new Map(); fresh = new Set(); missing = []; selected = null; foreign = []; others();
-    info = { running: true, targets: d.targets, done: 0, total: d.total };
+    info = { running: true, targets: d.targets, done: 0, total: d.total }; where();
     panel();
   } else if (event === 'scan.host') {
     app.hosts.set(d.ip, d);
@@ -28,7 +29,8 @@ export function onEvent(event, d) {
     others();
   } else if (event === 'scan.done') {
     app.devices = new Map(d.devices.map((x) => [x.id, x]));
-    restore(d.record, false);
+    app.state.clients = d.clients; app.state.last = d.record; app.clientsChanged();
+    restore(d.record, false); where();
     panel();
     app.views.devices?.dispatchEvent(new Event('refresh'));
     const n = fresh.size;
@@ -48,8 +50,33 @@ export const show = (arg) => { if (arg?.range && el.range && !info.running) { el
 export const update = () => { refresh(); panel(); };
 export const refresh = () => { timer ||= setTimeout(() => { timer = 0; if (el.body) draw(); }, 120); };
 
+export const running = () => info.running;
+
+// where tells which client is open, or that nothing will be saved.
+let here = null;
+export function where() {
+  if (!el.where) return;
+  const c = current(), other = here && here.site.id !== app.state.site && here;
+  fill(el.where, c ? h('div.where', {}, icon('building'), h('span.grow', {}, h('b', {}, `${c.client.name} - ${c.site.name}`), c.site.address && h('span', {}, t('  Indirizzo per il computer: ', '  Address for this computer: '), h('span.mono', {}, c.site.address)), c.site.notes && h('span.muted', {}, '  ' + c.site.notes)),
+    h('button.small', { onclick: () => openSite('') }, t('Chiudi cliente', 'Close client')))
+    : h('div.where', {}, icon('scan'), h('span.grow', {}, h('b', {}, t('Scansione libera', 'Free scan')), h('span.muted', {}, t('  Si svuota quando chiudi il programma.', '  Emptied when you close the program.'))),
+      app.devices.size > 0 && !info.running && h('button.small', { onclick: keep }, icon('building'), t('Salva in un cliente', 'Save to a client'))),
+  other && h('div.where.known', {}, icon('building'), h('span.grow', {}, t('Sembra la rete di ', 'This looks like the network of '), h('b', {}, fullName(other))), h('button.small', { onclick: () => openSite(other.site.id) }, t('Apri', 'Open'))));
+}
+const recognise = async () => { try { here = (await recognised(el.range.value)).site; where(); } catch { /* the notice is optional */ } };
+
+// check avoids saving the devices of a client among those of another one.
+async function check() {
+  let r;
+  try { r = await recognised(el.range.value); } catch { return true; }
+  here = r.site; where();
+  if (!app.state.site || !r.local || !here || here.site.id === app.state.site) return true;
+  return confirm(t('Rete di un altro cliente', 'Network of another client'), t(`Il computer sembra collegato alla rete di ${fullName(here)}, ma è aperto ${fullName(current())}. I dispositivi trovati verrebbero salvati in quest'ultimo.`, `This computer looks connected to the network of ${fullName(here)}, but ${fullName(current())} is open. The devices found would be saved to the latter.`), t('Scansiona comunque', 'Scan anyway'));
+}
+
 const start = guard(async () => {
   if (info.running) return api('POST', '/api/scan/stop');
+  if (!await check()) return;
   settings().profile = el.profile.value;
   await api('POST', '/api/scan', { targets: el.range.value, profile: el.profile.value });
 });
@@ -61,11 +88,14 @@ const columns = () => [
 ];
 
 export function view() {
+  const mine = current()?.site.networks || [], all = mine.map((n) => n.range).join(', ');
   const nets = app.state.interfaces, first = nets[0];
   el = {};
-  el.range = h('input.range', { value: info.targets || first?.range || '', spellcheck: false, 'aria-label': t('Intervallo da scansionare', 'Range to scan'),
+  el.where = h('div');
+  el.range = h('input.range', { value: info.targets || all || first?.range || '', spellcheck: false, 'aria-label': t('Intervallo da scansionare', 'Range to scan'),
     placeholder: '192.168.1.1-254, 10.0.0.0/24', onkeydown: (e) => e.key === 'Enter' && start() });
-  el.net = select([['', t('Reti di questo computer', 'Networks of this computer')], ...nets.map((n) => [n.range, `${n.network}  (${n.name})`])], '',
+  el.net = select([['', mine.length ? t('Scegli la rete', 'Choose the network') : t('Reti di questo computer', 'Networks of this computer')], ...(mine.length > 1 ? [[all, t('Tutte le reti della sede', 'All networks of the site')]] : []),
+    ...mine.map((n) => [n.range, n.name ? `${n.name}: ${n.range}` : n.range]), ...nets.map((n) => [n.range, mine.length ? t('Computer: ', 'Computer: ') + n.network : `${n.network}  (${n.name})`])], '',
     (v) => { if (v) el.range.value = v; el.net.value = ''; }, { 'aria-label': t('Reti di questo computer', 'Networks of this computer'), style: { width: '218px' } });
   el.profile = select(keys('profile').map((k) => [k, label('profile', k)]), settings().profile || 'standard', null, { title: t('Profondità della scansione', 'Scan depth') });
   el.start = h('button.primary', { onclick: start });
@@ -76,7 +106,7 @@ export function view() {
   el.aside = h('aside', { hidden: true });
   el.others = h('div.note.warn.row.others', { hidden: true });
   const table = h('table.hosts', {}, h('thead', {}, el.head), el.body);
-  const root = h('section', {},
+  const root = h('section', {}, el.where,
     h('div.bar.row', {}, el.range, el.net, el.profile, el.start),
     h('div.bar.sub.row', {}, el.filter, el.type,
       h('label.check', {}, h('input', { type: 'checkbox', checked: offline, onchange: (e) => { offline = e.target.checked; draw(); } }), t('Mostra quelli spenti', 'Show offline ones')),
@@ -85,7 +115,7 @@ export function view() {
       h('button', { onclick: (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, ['csv', 'html', 'json'].map((f) => ({ icon: 'file',
         text: { csv: t('CSV per Excel', 'CSV for Excel'), html: t('Report HTML', 'HTML report'), json: 'JSON' }[f], run: () => download(`/api/export?format=${f}&lang=${getLang()}`) }))); } }, icon('down'), t('Esporta', 'Export'))),
     h('div.progress', {}, el.bar), el.others, h('div.split', {}, h('div.scroll', { onkeydown: arrows }, table, el.none), el.aside), el.foot);
-  draw(); panel(); others();
+  draw(); panel(); others(); where(); recognise();
   return root;
 }
 

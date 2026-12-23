@@ -1,5 +1,5 @@
 <h1>Introduzione</h1>
-<div class="box warn"><b>Versione BETA</b> Questa è una versione di prova gratuita: può contenere errori. Il programma è fornito «così com'è», senza garanzie: wolmuti non è responsabile di problemi o danni al computer, alla rete o ai dati, nei limiti previsti dalla legge (vedi capitolo 16).</div>
+<div class="box warn"><b>Versione BETA</b> Questa è una versione di prova gratuita: può contenere errori. Il programma è fornito «così com'è», senza garanzie: wolmuti non è responsabile di problemi o danni al computer, alla rete o ai dati, nei limiti previsti dalla legge (vedi capitolo 17).</div>
 <p>Universal Network Scan di wolmuti mostra chi è collegato alla tua rete e ti permette di raggiungere ogni dispositivo senza cambiare programma. Funziona su Windows, macOS e Linux, in italiano e in inglese.</p>
 <h2>Cosa puoi fare</h2>
 <ul>
@@ -7,10 +7,11 @@
 <li><b>Più protocolli insieme</b>: ping (ICMP), ARP, TCP, DNS, NetBIOS, mDNS/Bonjour, LLMNR, UPnP/SSDP, WS-Discovery e SNMP.</li>
 <li><b>Altre classi IP</b>: ascolto della rete, come Wireshark, per trovare i dispositivi con un indirizzo di un'altra rete (capitolo 5).</li>
 <li><b>Strumenti integrati</b>: terminale SSH e Telnet, trasferimento file SFTP, schermo remoto VNC.</li>
-<li><b>Programmi esterni</b>: PuTTY e WinSCP, già inclusi nella versione Windows, e anche FileZilla, VNC Viewer e desktop remoto se sono installati (capitolo 10).</li>
+<li><b>Programmi esterni</b>: PuTTY e WinSCP, già inclusi nella versione Windows, e anche FileZilla, VNC Viewer e desktop remoto se sono installati (capitolo 11).</li>
 <li><b>Icona di ogni dispositivo</b>: quella che il dispositivo pubblica, oppure una scelta da te.</li>
 <li><b>Accensione a distanza</b> con Wake-on-LAN.</li>
 <li><b>Diagnosi</b>: ping continuo, traceroute, scansione porte, DNS, certificati TLS, SNMP, calcolo sottorete, produttore da MAC.</li>
+<li><b>Clienti e sedi</b>: reti e dispositivi separati per ogni cliente, protetti da password (capitolo 6).</li>
 <li><b>Elenco dei dispositivi</b> con nomi, note, tag, preferiti e monitoraggio.</li>
 <li><b>Esportazione</b> in CSV per Excel, report HTML e JSON.</li>
 </ul>
@@ -74,6 +75,22 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <ol><li>Annota l'indirizzo trovato, per esempio <code>192.168.1.108</code>.</li><li>Nelle impostazioni di rete del computer imposta temporaneamente un indirizzo libero della stessa classe, per esempio <code>192.168.1.250</code> con maschera <code>255.255.255.0</code>.</li><li>Premi il pulsante <b>Scansiona</b> di quella rete e apri il dispositivo.</li><li>Dagli un indirizzo della tua rete, poi rimetti il computer su automatico (DHCP).</li></ol>
 <div class="box"><b>Limiti</b> Si trovano i dispositivi sullo stesso cavo, switch o Wi-Fi. Non si vedono quelli dietro un router o in una VLAN separata. Con uno switch la cattura mostra il traffico diretto a tutti e quello del tuo computer, non quello tra altri due dispositivi. I pacchetti restano sul computer: il programma ne ricava solo l'elenco e non li salva.</div>
 
+<h1>Clienti e sedi</h1>
+<p>Se lavori su molte reti, per esempio quelle di diversi Comuni, salva ogni cliente con le sue sedi. Ogni sede ha le proprie reti, i propri dispositivi, le note e l'ultima scansione. Due sedi possono usare gli stessi indirizzi, come <code>192.168.1.x</code>, senza mescolarsi.</p>
+<h2>La scansione libera</h2>
+<p>Il programma si apre sempre con una <b>scansione libera</b>, vuota. Serve per un controllo veloce: i risultati restano solo in memoria e spariscono quando chiudi il programma. Per conservarli premi <b>Salva in un cliente</b> e scegli una sede, oppure creane una nuova.</p>
+<h2>Aggiungere un cliente</h2>
+<ol><li>Apri <b>Clienti</b> e premi <b>Nuovo cliente</b>.</li><li>Scrivi il nome del cliente e della prima sede, poi le reti da scansionare. I pulsanti con <b>+</b> aggiungono la rete a cui è collegato il computer.</li><li>Con <b>Aggiungi sede</b> inserisci le altre sedi: municipio, biblioteca, scuola.</li><li>In <b>Altri dati della sede</b> puoi indicare community SNMP, porte, note e l'indirizzo da dare al computer dove non c'è il DHCP. È un promemoria: il programma non cambia le impostazioni del computer.</li></ol>
+<img src="client">
+<h2>Lavorare in una sede</h2>
+<p>Premi <b>Apri</b> accanto alla sede, oppure il pulsante sotto il logo, che mostra le sedi usate di recente. L'intervallo è già compilato: premi <b>Scansiona</b>. Il nome del cliente aperto è sempre visibile in alto e compare anche nel report HTML.</p>
+<img src="clients">
+<div class="box"><b>Riconoscimento della rete</b> Dopo la prima scansione che comprende il router, il programma riconosce la sede dal MAC del router e ti propone di aprirla. Se sta per salvare i dispositivi nel cliente sbagliato, ti avvisa prima.</div>
+<h2>Proteggere i dati</h2>
+<p>In <b>Impostazioni › Protezione dei clienti</b> imposta una password: elenco dei clienti, dispositivi, note, scansioni e identità dei server SSH vengono cifrati (AES-256) su questo computer. La password viene chiesta quando apri i clienti; la scansione libera funziona anche senza.</p>
+<div class="box warn"><b>Conserva la password</b> Se la dimentichi i dati non si possono recuperare. I file che esporti e le icone dei dispositivi non sono cifrati. Su un portatile attiva anche la cifratura del disco: BitLocker, FileVault o LUKS.</div>
+<p>Eliminando un cliente o una sede si cancellano anche i suoi dispositivi. Le password di accesso agli apparati non vengono mai salvate: non scriverle nelle note.</p>
+
 <h1>Azioni su un dispositivo</h1>
 <p>Fai clic con il tasto destro su un dispositivo, oppure usa i pulsanti del pannello dei dettagli.</p>
 <img src="menu">
@@ -88,7 +105,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <ol><li>Scegli <b>Terminale SSH</b> e inserisci utente e password, oppure la chiave privata.</li><li>Alla prima connessione il programma mostra l'<b>impronta</b> del server: confrontala con quella del dispositivo e accettala.</li></ol>
 <img src="connect"><img src="ssh">
 <div class="box warn"><b>Se l'identità del server cambia</b> il programma ti avvisa. Prosegui solo se sai perché, per esempio dopo una reinstallazione: potrebbe essere qualcuno che intercetta la connessione.</div>
-<p>Copia con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> e incolla con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>V</kbd>. Le password non vengono mai salvate. Per usare PuTTY premi <b>Apri con PuTTY</b> (capitolo 10).</p>
+<p>Copia con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> e incolla con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>V</kbd>. Le password non vengono mai salvate. Per usare PuTTY premi <b>Apri con PuTTY</b> (capitolo 11).</p>
 <p>Telnet funziona allo stesso modo, ma trasmette tutto in chiaro: usalo solo per apparati che non supportano SSH.</p>
 
 <h1>File SFTP</h1>
@@ -125,13 +142,13 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <img src="ping"><img src="ports">
 
 <h1>Dispositivi e monitoraggio</h1>
-<p>Ogni scansione aggiorna l'elenco dei dispositivi conosciuti. Con <b>Aggiungi</b> ne inserisci uno a mano.</p>
+<p>Ogni scansione aggiorna l'elenco dei dispositivi della sede aperta. Nella scansione libera l'elenco si svuota alla chiusura. Con <b>Aggiungi</b> ne inserisci uno a mano.</p>
 <img src="devices">
 <p><b>Monitora</b> controlla ogni 10 secondi i preferiti, oppure tutti se non ne hai, e avvisa quando uno smette di rispondere o torna attivo. Funziona finché il programma è aperto.</p>
 
 <h1>Impostazioni e statistiche</h1>
 <img src="settings">
-<ul><li><b>Aspetto</b>: lingua e tema chiaro o scuro.</li><li><b>Porte aggiuntive</b>: controllate su ogni dispositivo a ogni scansione.</li><li><b>Icone</b>: puoi disattivare la lettura delle icone dai dispositivi.</li><li><b>Programmi esterni</b>: il percorso di PuTTY, WinSCP e altri, se non vengono trovati da soli.</li><li><b>Statistiche</b>: il messaggio anonimo di installazione e quello giornaliero facoltativo. Non contengono dati della tua rete e si disattivano qui.</li></ul>
+<ul><li><b>Aspetto</b>: lingua e tema chiaro o scuro.</li><li><b>Porte aggiuntive</b>: controllate su ogni dispositivo a ogni scansione.</li><li><b>Icone</b>: puoi disattivare la lettura delle icone dai dispositivi.</li><li><b>Programmi esterni</b>: il percorso di PuTTY, WinSCP e altri, se non vengono trovati da soli.</li><li><b>Protezione dei clienti</b>: la password che cifra i dati dei clienti (capitolo 6).</li><li><b>Statistiche</b>: il messaggio anonimo di installazione e quello giornaliero facoltativo. Non contengono dati della tua rete e si disattivano qui.</li></ul>
 
 <h1>Assistenza e segnalazioni</h1>
 <p>In <b>Assistenza</b>, o con <b>Segnala un problema</b> nella striscia gialla, scrivi problemi, opinioni e idee. Arrivano a <b>support@wolmuti.com</b>.</p>
@@ -149,7 +166,8 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <h3>Su Mac non compare nulla</h3><p>Controlla <b>Impostazioni di Sistema › Privacy e sicurezza › Rete locale</b> e attiva Universal Network Scan.</p>
 <h3>Windows Firewall chiede un'autorizzazione</h3><p>La versione installata la imposta da sola per le reti private. Con quella portatile scegli <b>Consenti</b>: serve a ricevere le risposte dei dispositivi.</p>
 <h3>Il Wake-on-LAN non funziona</h3><p>Usa il cavo di rete, controlla il BIOS e disattiva l'avvio rapido di Windows sul computer da accendere.</p>
-<h3>Dove sono i miei dati?</h3><p>Il percorso è scritto in <b>Impostazioni</b>. La disinstallazione non li cancella.</p>
+<h3>Dove sono i miei dati?</h3><p>Il percorso è scritto in <b>Impostazioni</b>. La disinstallazione non li cancella. I dispositivi salvati con le versioni fino alla beta.3 sono nel cliente «Archivio precedente».</p>
+<h3>All'avvio non vedo più i dispositivi</h3><p>Il programma parte sempre con una scansione libera vuota. Apri la sede in <b>Clienti</b>.</p>
 <h3>Si può usare da riga di comando?</h3><p>Sì. Su Windows usa <code>uns-cli.exe</code>, altrove <code>universal-network-scan</code>:</p>
 <pre>universal-network-scan scan 192.168.1.0/24 -format csv -lang it
 universal-network-scan listen -time 60 -full

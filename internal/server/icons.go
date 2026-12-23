@@ -21,12 +21,21 @@ var iconID = regexp.MustCompile(`^[0-9a-f]{32}$`)
 
 func (s *Server) iconPath(id string) string { return filepath.Join(s.cfg.Dir, "icons", id) }
 
-func (s *Server) saveIcon(b []byte) string {
+// saveIcon returns the id of an image. Those of a free scan stay in memory.
+func (s *Server) saveIcon(b []byte, keep bool) string {
 	if scan.ImageType(b) == "" {
 		return ""
 	}
 	sum := sha256.Sum256(b)
 	id := hex.EncodeToString(sum[:16])
+	if !keep {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		if len(s.icons) < 5000 {
+			s.icons[id] = b
+		}
+		return id
+	}
 	p := s.iconPath(id)
 	if _, err := os.Stat(p); err == nil {
 		return id
@@ -43,7 +52,13 @@ func (s *Server) getIcon(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	b, err := os.ReadFile(s.iconPath(id))
+	s.mu.Lock()
+	b := s.icons[id]
+	s.mu.Unlock()
+	var err error
+	if b == nil {
+		b, err = os.ReadFile(s.iconPath(id))
+	}
 	if err != nil {
 		http.NotFound(w, r)
 		return
@@ -67,13 +82,13 @@ func (s *Server) putIcon(w http.ResponseWriter, r *http.Request) {
 	}
 	id := ""
 	if len(in.Data) > 0 {
-		if id = s.saveIcon(in.Data); id == "" {
+		if id = s.saveIcon(in.Data, in.Vendor || s.work().id != ""); id == "" {
 			fail(w, http.StatusBadRequest, errors.New("not an image"))
 			return
 		}
 	}
 	var out Device
-	err := s.devices.Update(func(m *map[string]*Device) error {
+	err := s.work().devices.Update(func(m *map[string]*Device) error {
 		d := (*m)[r.PathValue("id")]
 		if d == nil {
 			return errors.New("unknown device")

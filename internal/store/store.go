@@ -14,18 +14,26 @@ import (
 type File[T any] struct {
 	mu   sync.Mutex
 	path string
+	key  *Key
 	data T
 }
 
 // Open loads path, starting from def when the file does not exist. A damaged
-// file is set aside rather than overwritten.
-func Open[T any](path string, def T) (*File[T], error) {
-	f := &File[T]{path: path, data: def}
+// file is set aside rather than overwritten. With a key the file is encrypted,
+// and with an empty path the data stays in memory.
+func Open[T any](path string, key *Key, def T) (*File[T], error) {
+	f := &File[T]{path: path, key: key, data: def}
+	if path == "" {
+		return f, nil
+	}
 	b, err := os.ReadFile(path)
 	if errors.Is(err, os.ErrNotExist) {
 		return f, nil
 	}
 	if err != nil {
+		return nil, err
+	}
+	if b, err = key.open(b); err != nil {
 		return nil, err
 	}
 	if err := json.Unmarshal(b, &f.data); err != nil {
@@ -51,6 +59,9 @@ func (f *File[T]) Update(fn func(*T) error) error {
 	if err := fn(&f.data); err != nil {
 		return err
 	}
+	if f.path == "" {
+		return nil
+	}
 	b, err := json.MarshalIndent(f.data, "", " ")
 	if err != nil {
 		return err
@@ -58,7 +69,7 @@ func (f *File[T]) Update(fn func(*T) error) error {
 	if err := os.MkdirAll(filepath.Dir(f.path), 0o700); err != nil {
 		return err
 	}
-	return WriteAtomic(f.path, b)
+	return WriteAtomic(f.path, f.key.seal(b))
 }
 
 // WriteAtomic replaces path with a private file containing b.

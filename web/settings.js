@@ -2,6 +2,7 @@ import { t, setLang, getLang } from './i18n.js';
 import { h, icon, api, guard, field, select, toast, download } from './util.js';
 import { app, settings } from './state.js';
 import { applyTheme } from './app.js';
+import { protection } from './clients.js';
 import { statistics, about } from './support.js';
 
 export function view() {
@@ -27,7 +28,7 @@ export function view() {
       h('label.check', {}, icons, t('Mostra l\'icona pubblicata da ogni dispositivo sulla sua pagina web', 'Show the icon that each device publishes on its web page'))),
     h('div.panel', {}, h('h2', {}, t('Programmi esterni', 'External programs')), h('p.muted', {}, t('SSH, SFTP, Telnet e VNC sono già integrati. Se preferisci un altro programma e non viene trovato da solo, indica qui il suo percorso.', 'SSH, SFTP, Telnet and VNC are built in. If you prefer another program and it is not found automatically, set its path here.')),
       h('div.grid', {}, app.state.programs.map((p) => field(p.name, progs[p.id])))),
-    h('div.row', { style: { marginBottom: '16px' } }, h('button.primary', { onclick: save }, t('Salva impostazioni', 'Save settings')), h('span.muted.mono', { style: { fontSize: '12px' } }, t('Dati salvati in ', 'Data stored in ') + app.state.dataDir)), statistics(), about());
+    h('div.row', { style: { marginBottom: '16px' } }, h('button.primary', { onclick: save }, t('Salva impostazioni', 'Save settings')), h('span.muted.mono', { style: { fontSize: '12px' } }, t('Dati salvati in ', 'Data stored in ') + app.state.dataDir)), protection(), statistics(), about());
 }
 
 export function help() {
@@ -37,6 +38,7 @@ export function help() {
     h('div.panel', {}, h('h2', {}, t('Manuale completo', 'Complete manual')), h('div.row', {}, h('button.primary', { onclick: () => download(manual(getLang())) }, icon('down'), t('Scarica in italiano (PDF)', 'Download in English (PDF)')), h('button', { onclick: () => download(manual(getLang() === 'it' ? 'en' : 'it')) }, t('Versione inglese', 'Italian version')))),
     h('div.panel', {}, h('h2', {}, t('Domande frequenti', 'Frequent questions')),
       q(t('Perché manca il MAC di alcuni dispositivi?', 'Why is the MAC of some devices missing?'), t('Il MAC è visibile solo nella stessa rete locale. Oltre un router o una VPN non arriva.', 'A MAC is visible only inside the same local network. It does not cross routers or VPNs.')),
+      q(t('All\'avvio non vedo i dispositivi salvati', 'I do not see the saved devices at start'), t('Il programma parte sempre con una scansione libera e vuota. Apri la sede in Clienti per ritrovare i suoi dispositivi.', 'The program always starts with an empty free scan. Open the site in Clients to find its devices.')),
       q(t('Un dispositivo ha un\'altra classe IP', 'A device has another IP class'), t('Apri Strumenti › Ascolto rete. Con la cattura completa trovi anche i dispositivi che non si annunciano; serve l\'autorizzazione di amministratore.', 'Open Tools › Network listening. The complete capture also finds devices that do not announce themselves; it needs administrator permission.')),
       q(t('Cos\'è un MAC privato?', 'What is a private MAC?'), t('Telefoni e macchine virtuali usano spesso un MAC casuale, che non rivela il produttore. Per iPhone e Android si disattiva nelle opzioni della rete Wi-Fi.', 'Phones and virtual machines often use a random MAC that hides the vendor. On iPhone and Android it can be turned off in the Wi-Fi network options.')),
       q(t('Il Wake-on-LAN non accende il computer', 'Wake-on-LAN does not turn on the computer'), t('Attivalo nel BIOS e nelle proprietà della scheda di rete, usa il cavo e disattiva l\'avvio rapido di Windows.', 'Enable it in the BIOS and in the network card properties, use a cable and turn off Windows fast startup.')),

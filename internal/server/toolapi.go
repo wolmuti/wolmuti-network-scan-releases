@@ -24,7 +24,7 @@ func (s *Server) toolRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /ws/tool/{name}", s.toolStream)
 	mux.HandleFunc("GET /ws/ssh", func(w http.ResponseWriter, r *http.Request) {
 		if c, err := upgrader.Upgrade(w, r, nil); err == nil {
-			tools.SSHTerminal(c, s.keys, scan.ValidHost)
+			tools.SSHTerminal(c, s.work().keys, scan.ValidHost)
 		}
 	})
 	mux.HandleFunc("GET /ws/telnet", func(w http.ResponseWriter, r *http.Request) {
@@ -273,7 +273,7 @@ func (s *Server) sftpRoutes(mux *http.ServeMux) {
 			fail(w, http.StatusBadRequest, errHost)
 			return
 		}
-		id, dir, err := s.sftp.Open(t)
+		id, dir, err := s.sftp.Open(s.work().keys, t)
 		result(w, map[string]string{"id": id, "dir": dir}, err)
 	})
 	mux.HandleFunc("DELETE /api/sftp/{id}", func(w http.ResponseWriter, r *http.Request) { s.sftp.Close(r.PathValue("id")); reply(w, true) })

@@ -14,6 +14,28 @@ var (
 	routePrintR = regexp.MustCompile(`(?m)^\s*0\.0\.0\.0\s+0\.0\.0\.0\s+([\d.]+)\s`)
 )
 
+// GatewayMAC identifies the router of the current network. Addresses shared by
+// redundant routers are the same everywhere, so they do not count.
+func GatewayMAC() string {
+	g := defaultGateway()
+	if !g.IsValid() {
+		return ""
+	}
+	m := neighbors()[g].mac
+	if m == "" {
+		m = ResolveMAC(g)
+	}
+	if !IdentifyingMAC(m) {
+		return ""
+	}
+	return m
+}
+
+// IdentifyingMAC reports whether a router address is unique to its network.
+func IdentifyingMAC(m string) bool {
+	return m != "" && !strings.HasPrefix(m, "00:00:5E:00:0") && !strings.HasPrefix(m, "00:00:0C:07:AC") && !strings.HasPrefix(m, "00:00:0C:9F:F") && !strings.HasPrefix(m, "00:07:B4:")
+}
+
 // defaultGateway returns the IPv4 default router, or the zero Addr.
 func defaultGateway() netip.Addr {
 	var s string

@@ -212,3 +212,19 @@ func outboundIP() string {
 	defer c.Close()
 	return c.LocalAddr().(*net.UDPAddr).IP.String()
 }
+
+// CheckTargets validates a range without looking up the names in it, which may
+// exist only on another network.
+func CheckTargets(expr string) error {
+	var numeric []string
+	for _, f := range strings.FieldsFunc(normalizeDashes(expr), func(r rune) bool { return strings.ContainsRune(",; \n\t\r", r) }) {
+		if strings.Trim(f, "0123456789./-") == "" || !ValidHost(f) {
+			numeric = append(numeric, f)
+		}
+	}
+	if len(numeric) == 0 {
+		return nil
+	}
+	_, err := ParseTargets(strings.Join(numeric, ","))
+	return err
+}

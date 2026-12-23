@@ -47,13 +47,15 @@ type Server struct {
 	token    string
 	hosts    map[string]bool // accepted Host headers
 	settings *store.File[Settings]
-	devices  *store.File[map[string]*Device]
-	last     *store.File[ScanRecord]
-	keys     *tools.HostKeys
 	sftp     *tools.SFTPPool
 	hub      hub
 
+	lock   sync.Mutex // password operations
 	mu     sync.Mutex
+	key    *store.Key                      // of the encrypted archive, nil without password
+	active *workspace                      // never nil
+	list   *store.File[map[string]*Client] // nil while the archive is locked
+	icons  map[string][]byte               // of the free scan, not written on disk
 	cancel context.CancelFunc
 	quit   chan struct{}
 	once   sync.Once
@@ -63,26 +65,25 @@ type Server struct {
 func New(cfg Config) (*Server, error) {
 	b := make([]byte, 24)
 	rand.Read(b)
-	s := &Server{cfg: cfg, token: hex.EncodeToString(b), hosts: map[string]bool{}, quit: make(chan struct{})}
+	s := &Server{cfg: cfg, token: hex.EncodeToString(b), hosts: map[string]bool{}, icons: map[string][]byte{}, quit: make(chan struct{})}
 	if cfg.Defaults.Programs == nil {
 		cfg.Defaults.Programs = map[string]string{}
 	}
 	s.hub.init()
 	var err error
 	path := func(n string) string { return filepath.Join(cfg.Dir, n) }
-	if s.settings, err = store.Open(path("settings.json"), cfg.Defaults); err != nil {
+	if s.settings, err = store.Open(path("settings.json"), nil, cfg.Defaults); err != nil {
 		return nil, err
 	}
-	if s.devices, err = store.Open(path("devices.json"), map[string]*Device{}); err != nil {
+	s.sftp = tools.NewSFTPPool()
+	if s.active, err = openWorkspace("", "", nil); err != nil {
 		return nil, err
 	}
-	if s.last, err = store.Open(path("last-scan.json"), ScanRecord{}); err != nil {
-		return nil, err
+	if !store.Protected(cfg.Dir) {
+		if err := s.openArchive(nil); err != nil {
+			return nil, err
+		}
 	}
-	if s.keys, err = tools.OpenHostKeys(path("known-hosts.json")); err != nil {
-		return nil, err
-	}
-	s.sftp = tools.NewSFTPPool(s.keys)
 	return s, nil
 }
 
@@ -124,6 +125,7 @@ func (s *Server) Handler(addr net.Addr) http.Handler {
 	mux.HandleFunc("GET /api/icon/{id}", s.getIcon)
 	mux.HandleFunc("POST /api/quit", func(w http.ResponseWriter, r *http.Request) { reply(w, true); s.stop() })
 	mux.HandleFunc("GET /ws/events", s.events)
+	s.clientRoutes(mux)
 	s.toolRoutes(mux)
 	s.supportRoutes(mux)
 	return s.guard(mux)
@@ -202,13 +204,16 @@ func (s *Server) getState(w http.ResponseWriter, r *http.Request) {
 	}
 	s.settings.View(func(v Settings) { st["settings"] = v })
 	devs := []Device{}
-	s.devices.View(func(m map[string]*Device) {
+	ws := s.work()
+	ws.devices.View(func(m map[string]*Device) {
 		for _, d := range m {
 			devs = append(devs, *d)
 		}
 	})
+	ws.last.View(func(v ScanRecord) { st["last"] = v })
+	st["protected"], st["locked"] = store.Protected(s.cfg.Dir), s.archive() == nil
+	st["site"], st["clients"] = ws.id, s.clients()
 	st["devices"] = devs
-	s.last.View(func(v ScanRecord) { st["last"] = v })
 	reply(w, st)
 }
 
@@ -234,22 +239,29 @@ func (s *Server) postScan(w http.ResponseWriter, r *http.Request) {
 	}
 	o := scan.Profile(in.Profile)
 	o.Targets = targets
+	ws := s.work()
+	_, site := s.site(ws.id)
 	var extra string
 	s.settings.View(func(v Settings) {
 		extra = v.Ports
 		if !v.NoIcons {
-			o.SaveIcon = s.saveIcon
+			o.SaveIcon = func(b []byte) string { return s.saveIcon(b, ws.id != "") }
 		}
 		if o.Community != "" && v.SNMPCommunity != "" {
 			o.Community = v.SNMPCommunity
 		}
 	})
-	if ports, err := scan.ParsePorts(extra); err == nil {
-		o.Ports = mergePorts(o.Ports, ports)
+	if o.Community != "" && site.SNMP != "" {
+		o.Community = site.SNMP
+	}
+	for _, l := range []string{extra, site.Ports} {
+		if ports, err := scan.ParsePorts(l); err == nil {
+			o.Ports = mergePorts(o.Ports, ports)
+		}
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	s.mu.Lock()
-	if s.cancel != nil {
+	if s.cancel != nil || s.active != ws {
 		s.mu.Unlock()
 		cancel()
 		fail(w, http.StatusConflict, errors.New("scan already running"))
@@ -257,7 +269,7 @@ func (s *Server) postScan(w http.ResponseWriter, r *http.Request) {
 	}
 	s.cancel = cancel
 	s.mu.Unlock()
-	go s.runScan(ctx, in.Targets, in.Profile, o)
+	go s.runScan(ctx, ws, in.Targets, in.Profile, o)
 	reply(w, map[string]int{"total": len(targets)})
 }
 
@@ -273,7 +285,7 @@ func mergePorts(a, b []int) []int {
 	return out
 }
 
-func (s *Server) runScan(ctx context.Context, expr, profile string, o scan.Options) {
+func (s *Server) runScan(ctx context.Context, ws *workspace, expr, profile string, o scan.Options) {
 	rec := ScanRecord{Targets: expr, Profile: profile, Started: time.Now(), New: []string{}, Missing: []string{}}
 	s.hub.send("scan.start", map[string]any{"targets": expr, "total": len(o.Targets)})
 	if o.Names {
@@ -293,14 +305,17 @@ func (s *Server) runScan(ctx context.Context, expr, profile string, o scan.Optio
 		})
 	rec.Finished, rec.Stopped = time.Now(), ctx.Err() != nil
 	devs := []Device{}
-	err := s.devices.Update(func(m *map[string]*Device) error {
+	err := ws.devices.Update(func(m *map[string]*Device) error {
 		mergeScan(*m, &rec, o.Targets)
 		for _, d := range *m {
 			devs = append(devs, *d)
 		}
 		return nil
 	})
-	if e := s.last.Update(func(v *ScanRecord) error { *v = rec; return nil }); err == nil {
+	if e := ws.last.Update(func(v *ScanRecord) error { *v = rec; return nil }); err == nil {
+		err = e
+	}
+	if e := s.scanned(ws.id, &rec, len(devs)); err == nil {
 		err = e
 	}
 	if err != nil {
@@ -310,7 +325,7 @@ func (s *Server) runScan(ctx context.Context, expr, profile string, o scan.Optio
 	s.cancel()
 	s.cancel = nil
 	s.mu.Unlock()
-	s.hub.send("scan.done", map[string]any{"record": rec, "devices": devs})
+	s.hub.send("scan.done", map[string]any{"record": rec, "devices": devs, "clients": s.clients()})
 }
 
 // foreign tells the page about devices on the scanned networks whose address is
@@ -385,7 +400,7 @@ func (s *Server) postDevice(w http.ResponseWriter, r *http.Request) {
 	if in.Type == "" {
 		in.Type = "unknown"
 	}
-	err := s.devices.Update(func(m *map[string]*Device) error {
+	err := s.work().devices.Update(func(m *map[string]*Device) error {
 		if (*m)[in.ID] != nil {
 			return errors.New("device already saved")
 		}
@@ -409,7 +424,7 @@ func (s *Server) putDevice(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var out Device
-	err := s.devices.Update(func(m *map[string]*Device) error {
+	err := s.work().devices.Update(func(m *map[string]*Device) error {
 		d := (*m)[r.PathValue("id")]
 		if d == nil {
 			return errors.New("unknown device")
@@ -426,7 +441,7 @@ func (s *Server) putDevice(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) deleteDevice(w http.ResponseWriter, r *http.Request) {
-	if err := s.devices.Update(func(m *map[string]*Device) error { delete(*m, r.PathValue("id")); return nil }); err != nil {
+	if err := s.work().devices.Update(func(m *map[string]*Device) error { delete(*m, r.PathValue("id")); return nil }); err != nil {
 		fail(w, http.StatusInternalServerError, err)
 		return
 	}

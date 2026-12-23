@@ -21,8 +21,8 @@ type HostKeys struct {
 }
 
 // OpenHostKeys loads the accepted keys from path.
-func OpenHostKeys(path string) (*HostKeys, error) {
-	f, err := store.Open(path, map[string]string{})
+func OpenHostKeys(path string, key *store.Key) (*HostKeys, error) {
+	f, err := store.Open(path, key, map[string]string{})
 	return &HostKeys{f}, err
 }
 

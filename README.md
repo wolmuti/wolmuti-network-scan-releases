@@ -5,6 +5,7 @@ Network scanner with built-in tools for Windows, macOS and Linux, in Italian and
 
 - Scansione: IP, MAC, produttore, nome, sistema, servizi (ICMP, ARP, TCP, DNS, NetBIOS, mDNS, LLMNR, SSDP, WS-Discovery, SNMP)
 - Altre classi IP: ascolto della rete come Wireshark (ARP, DHCP, LLDP, CDP, mDNS, UPnP, MikroTik, Ubiquiti)
+- Clienti con più sedi, archivi separati e cifratura con password
 - Strumenti: terminale SSH e Telnet, file SFTP, schermo VNC, Wake-on-LAN, ping, traceroute, porte, DNS, TLS, SNMP, sottoreti
 - PuTTY e WinSCP inclusi su Windows; apertura con FileZilla, VNC Viewer e desktop remoto, se installati
 - Versione portatile e installabile

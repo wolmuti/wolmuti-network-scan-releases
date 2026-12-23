@@ -17,9 +17,8 @@ import (
 
 // SFTPPool holds the open file transfer sessions.
 type SFTPPool struct {
-	keys *HostKeys
-	mu   sync.Mutex
-	m    map[string]*sftpSession
+	mu sync.Mutex
+	m  map[string]*sftpSession
 }
 
 type sftpSession struct {
@@ -40,8 +39,8 @@ type FileInfo struct {
 }
 
 // NewSFTPPool creates a pool that closes sessions idle for half an hour.
-func NewSFTPPool(k *HostKeys) *SFTPPool {
-	p := &SFTPPool{keys: k, m: map[string]*sftpSession{}}
+func NewSFTPPool() *SFTPPool {
+	p := &SFTPPool{m: map[string]*sftpSession{}}
 	go func() {
 		for range time.Tick(time.Minute) {
 			p.mu.Lock()
@@ -57,9 +56,9 @@ func NewSFTPPool(k *HostKeys) *SFTPPool {
 	return p
 }
 
-// Open connects and returns the session id and the start directory.
-func (p *SFTPPool) Open(t SSHTarget) (id, dir string, err error) {
-	c, err := p.keys.Dial(t)
+// Open connects, checking the server against keys, and returns the session id and the start directory.
+func (p *SFTPPool) Open(keys *HostKeys, t SSHTarget) (id, dir string, err error) {
+	c, err := keys.Dial(t)
 	if err != nil {
 		return "", "", err
 	}

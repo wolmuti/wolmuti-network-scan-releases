@@ -131,25 +131,25 @@ func newKey(t *testing.T) ssh.Signer {
 }
 
 func TestHostKeysAndSFTP(t *testing.T) {
-	keys, err := OpenHostKeys(filepath.Join(t.TempDir(), "k.json"))
+	keys, err := OpenHostKeys(filepath.Join(t.TempDir(), "k.json"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	l := sshServer(t, "127.0.0.1:0", newKey(t))
 	addr := l.Addr().(*net.TCPAddr)
-	pool := NewSFTPPool(keys)
+	pool := NewSFTPPool()
 	defer pool.CloseAll()
 	target := SSHTarget{Host: "127.0.0.1", Port: addr.Port, User: "u", Password: "p"}
 	var hk *HostKeyError
-	if _, _, err := pool.Open(target); !errors.As(err, &hk) || hk.Changed {
+	if _, _, err := pool.Open(keys, target); !errors.As(err, &hk) || hk.Changed {
 		t.Fatalf("unknown key: %v", err)
 	}
 	target.Accept = "SHA256:wrong"
-	if _, _, err := pool.Open(target); !errors.As(err, &hk) {
+	if _, _, err := pool.Open(keys, target); !errors.As(err, &hk) {
 		t.Fatalf("wrong fingerprint: %v", err)
 	}
 	target.Accept = hk.Fingerprint
-	id, _, err := pool.Open(target)
+	id, _, err := pool.Open(keys, target)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -180,11 +180,11 @@ func TestHostKeysAndSFTP(t *testing.T) {
 		t.Errorf("leftovers: %v %v", fl, err)
 	}
 	target.Accept = ""
-	if _, _, err := pool.Open(target); err != nil {
+	if _, _, err := pool.Open(keys, target); err != nil {
 		t.Errorf("accepted key asked again: %v", err)
 	}
 	target.Password = "no"
-	if _, _, err := pool.Open(target); err == nil || errors.As(err, new(*HostKeyError)) {
+	if _, _, err := pool.Open(keys, target); err == nil || errors.As(err, new(*HostKeyError)) {
 		t.Errorf("wrong password: %v", err)
 	}
 	l.Close()
@@ -192,7 +192,7 @@ func TestHostKeysAndSFTP(t *testing.T) {
 	l2 := sshServer(t, addr.String(), newKey(t))
 	defer l2.Close()
 	target.Password = "p"
-	if _, _, err := pool.Open(target); !errors.As(err, &hk) || !hk.Changed {
+	if _, _, err := pool.Open(keys, target); !errors.As(err, &hk) || !hk.Changed {
 		t.Errorf("changed key not reported: %v", err)
 	}
 }

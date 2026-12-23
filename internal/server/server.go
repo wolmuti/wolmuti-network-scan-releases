@@ -16,14 +16,17 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"net/netip"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/gorilla/websocket"
 
+	"unscan/internal/listen"
 	"unscan/internal/scan"
 	"unscan/internal/store"
 	"unscan/internal/tools"
@@ -273,6 +276,9 @@ func mergePorts(a, b []int) []int {
 func (s *Server) runScan(ctx context.Context, expr, profile string, o scan.Options) {
 	rec := ScanRecord{Targets: expr, Profile: profile, Started: time.Now(), New: []string{}, Missing: []string{}}
 	s.hub.send("scan.start", map[string]any{"targets": expr, "total": len(o.Targets)})
+	if o.Names {
+		go s.foreign(ctx, o.Targets)
+	}
 	var lastSent time.Time
 	var mu sync.Mutex
 	rec.Hosts = scan.Run(ctx, o,
@@ -305,6 +311,27 @@ func (s *Server) runScan(ctx context.Context, expr, profile string, o scan.Optio
 	s.cancel = nil
 	s.mu.Unlock()
 	s.hub.send("scan.done", map[string]any{"record": rec, "devices": devs})
+}
+
+// foreign tells the page about devices on the scanned networks whose address is
+// of another class: the scan cannot see them, but they announce themselves.
+func (s *Server) foreign(ctx context.Context, targets []netip.Addr) {
+	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
+	defer cancel()
+	seen := map[string]bool{}
+	for _, i := range scan.Interfaces() {
+		n, err := netip.ParsePrefix(i.Network)
+		if err != nil || seen[i.Name] || !slices.ContainsFunc(targets, n.Contains) {
+			continue
+		}
+		seen[i.Name] = true
+		go func() {
+			if l := listen.Foreign(ctx, i.Name); len(l) > 0 {
+				s.hub.send("scan.foreign", map[string]any{"interface": i.Name, "hosts": l})
+			}
+		}()
+	}
+	<-ctx.Done()
 }
 
 func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {

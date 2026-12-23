@@ -41,6 +41,10 @@ const errors = [
   [/^invalid mask/, 'Maschera non valida'],
   [/^invalid IPv4 address/, 'Indirizzo IPv4 non valido'], [/^no active network interface/, 'Nessuna rete attiva'],
   [/^SecureOn password.*/, 'La password SecureOn è composta da 6 byte esadecimali'], [/^invalid user name/, 'Nome utente non valido'],
+  [/^administrator permission denied/, 'autorizzazione di amministratore non concessa'],
+  [/^pkexec is missing: .*/, 'manca pkexec: per la cattura completa avvia il programma con sudo'],
+  [/^pktmon is missing: .*/, 'manca pktmon: la cattura completa richiede Windows 10 versione 2004 o successiva'],
+  [/^capture stopped:?/, 'la cattura si è interrotta:'], [/^unsupported capture format/, 'formato della cattura non riconosciuto'],
   [/The attempted logon is invalid.*/i, 'Accesso rifiutato: utente o password errati'],
 ];
 export function errText(e) {

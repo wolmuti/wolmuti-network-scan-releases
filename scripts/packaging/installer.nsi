@@ -105,10 +105,11 @@ Section
   WriteRegDWORD HKLM "${UNINST}" NoRepair 1
   SectionGetSize 0 $0
   WriteRegDWORD HKLM "${UNINST}" EstimatedSize $0
-  ; Devices answer discovery requests with packets that the firewall would block.
+  ; Devices answer discovery requests with packets that the firewall would block, also from
+  ; private addresses that belong to another network.
   nsExec::Exec 'netsh advfirewall firewall delete rule name="${APP}"'
   Pop $0
-  nsExec::Exec 'netsh advfirewall firewall add rule name="${APP}" dir=in action=allow program="$INSTDIR\${EXE}" protocol=udp profile=private,domain remoteip=localsubnet'
+  nsExec::Exec 'netsh advfirewall firewall add rule name="${APP}" dir=in action=allow program="$INSTDIR\${EXE}" protocol=udp profile=private,domain remoteip=localsubnet,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16'
   Pop $0
 SectionEnd
 

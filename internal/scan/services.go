@@ -189,3 +189,20 @@ func clean(s string, limit int) string {
 	}
 	return s
 }
+
+// Clean makes text received from the network safe to show, up to limit.
+func Clean(s string, limit int) string { return clean(s, limit) }
+
+// ResolveMAC asks the local network who has ip.
+func ResolveMAC(ip netip.Addr) string {
+	if m := resolveMAC(ip); m != "" {
+		return m
+	}
+	// Any packet makes the system look for the address.
+	if c, err := net.Dial("udp4", netip.AddrPortFrom(ip, 9).String()); err == nil {
+		c.Write([]byte{0})
+		c.Close()
+	}
+	time.Sleep(700 * time.Millisecond)
+	return neighbors()[ip].mac
+}

@@ -4,6 +4,7 @@ Scanner di rete con strumenti integrati per Windows, macOS e Linux, in italiano 
 Network scanner with built-in tools for Windows, macOS and Linux, in Italian and English.
 
 - Scansione: IP, MAC, produttore, nome, sistema, servizi (ICMP, ARP, TCP, DNS, NetBIOS, mDNS, LLMNR, SSDP, WS-Discovery, SNMP)
+- Altre classi IP: ascolto della rete come Wireshark (ARP, DHCP, LLDP, CDP, mDNS, UPnP, MikroTik, Ubiquiti)
 - Strumenti: terminale SSH e Telnet, file SFTP, schermo VNC, Wake-on-LAN, ping, traceroute, porte, DNS, TLS, SNMP, sottoreti
 - PuTTY e WinSCP inclusi su Windows; apertura con FileZilla, VNC Viewer e desktop remoto, se installati
 - Versione portatile e installabile
@@ -28,6 +29,7 @@ Le versioni che finiscono con `-dev` non contattano wolmuti.com. Con `WOLMUTI_AP
 | Cartella | Contenuto |
 |---|---|
 | `internal/scan` | ricerca dei dispositivi e riconoscimento dei servizi |
+| `internal/listen` | ascolto della rete e cattura dei pacchetti |
 | `internal/tools` | SSH, SFTP, VNC, ping, traceroute, Wake-on-LAN, programmi esterni |
 | `internal/server` | API locale, dati, esportazioni, assistenza |
 | `legal`, `licenses` | licenza d'uso e licenze dei componenti |

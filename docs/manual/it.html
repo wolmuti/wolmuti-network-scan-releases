@@ -1,12 +1,13 @@
 <h1>Introduzione</h1>
-<div class="box warn"><b>Versione BETA</b> Questa è una versione di prova gratuita: può contenere errori. Il programma è fornito «così com'è», senza garanzie: wolmuti non è responsabile di problemi o danni al computer, alla rete o ai dati, nei limiti previsti dalla legge (vedi capitolo 15).</div>
+<div class="box warn"><b>Versione BETA</b> Questa è una versione di prova gratuita: può contenere errori. Il programma è fornito «così com'è», senza garanzie: wolmuti non è responsabile di problemi o danni al computer, alla rete o ai dati, nei limiti previsti dalla legge (vedi capitolo 16).</div>
 <p>Universal Network Scan di wolmuti mostra chi è collegato alla tua rete e ti permette di raggiungere ogni dispositivo senza cambiare programma. Funziona su Windows, macOS e Linux, in italiano e in inglese.</p>
 <h2>Cosa puoi fare</h2>
 <ul>
 <li><b>Scansione della rete</b>: indirizzo IP, indirizzo MAC, produttore, nome, sistema, servizi attivi e tempo di risposta.</li>
 <li><b>Più protocolli insieme</b>: ping (ICMP), ARP, TCP, DNS, NetBIOS, mDNS/Bonjour, LLMNR, UPnP/SSDP, WS-Discovery e SNMP.</li>
+<li><b>Altre classi IP</b>: ascolto della rete, come Wireshark, per trovare i dispositivi con un indirizzo di un'altra rete (capitolo 5).</li>
 <li><b>Strumenti integrati</b>: terminale SSH e Telnet, trasferimento file SFTP, schermo remoto VNC.</li>
-<li><b>Programmi esterni</b>: PuTTY e WinSCP, già inclusi nella versione Windows, e anche FileZilla, VNC Viewer e desktop remoto se sono installati (capitolo 9).</li>
+<li><b>Programmi esterni</b>: PuTTY e WinSCP, già inclusi nella versione Windows, e anche FileZilla, VNC Viewer e desktop remoto se sono installati (capitolo 10).</li>
 <li><b>Icona di ogni dispositivo</b>: quella che il dispositivo pubblica, oppure una scelta da te.</li>
 <li><b>Accensione a distanza</b> con Wake-on-LAN.</li>
 <li><b>Diagnosi</b>: ping continuo, traceroute, scansione porte, DNS, certificati TLS, SNMP, calcolo sottorete, produttore da MAC.</li>
@@ -53,6 +54,26 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <h2>Esportare</h2>
 <p><b>Esporta</b> salva l'ultima scansione in CSV per Excel, in un report HTML da stampare o in JSON.</p>
 
+<h1>Altre classi IP e ascolto della rete</h1>
+<p>A volte un dispositivo è collegato alla tua rete, ma ha un indirizzo di un'altra classe: per esempio una telecamera nuova impostata su <code>192.168.1.108</code> mentre la tua rete usa <code>10.0.0.x</code>. Una scansione normale non può raggiungerlo. L'<b>ascolto della rete</b> lo trova da ciò che trasmette.</p>
+<h2>L'avviso durante la scansione</h2>
+<p>Durante le scansioni Standard e Approfondita il programma ascolta anche gli annunci. Se un dispositivo ha un'altra classe IP, compare un avviso sopra l'elenco: premi <b>Mostra</b>.</p>
+<h2>Cercare le altre classi</h2>
+<ol><li>Premi <b>Altre classi IP</b> nella pagina Scansione, oppure apri <b>Strumenti › Ascolto rete</b>.</li><li>Scegli la scheda di rete e la durata. Un ascolto lungo trova di più, perché alcuni dispositivi parlano di rado.</li><li>Per trovare anche i dispositivi che non si annunciano, spunta <b>Cattura completa</b>.</li><li>Premi <b>Avvia</b>. I dispositivi con l'etichetta <b>altra rete</b> hanno un'altra classe IP.</li></ol>
+<img src="listen">
+<table><tr><th>Modalità</th><th>Cosa trova</th><th>Autorizzazione</th></tr>
+<tr><td>Annunci</td><td>Chi si presenta alla rete: mDNS/Bonjour, UPnP, WS-Discovery, LLMNR, MikroTik, Ubiquiti, Tuya</td><td>Nessuna</td></tr>
+<tr><td>Cattura completa</td><td>Come Wireshark legge i pacchetti che arrivano alla scheda. Aggiunge ARP, DHCP, NetBIOS, LLDP e CDP degli switch, VLAN e ogni altro traffico IP</td><td>Amministratore, richiesta a ogni avvio</td></tr></table>
+<h2>Differenze tra i sistemi</h2>
+<table><tr><th>Sistema</th><th>Cattura completa</th><th>Domanda ARP alle reti più comuni</th></tr>
+<tr><td>Windows</td><td>Usa <code>pktmon</code>, già presente da Windows 10 versione 2004. I risultati arrivano ogni 6-10 secondi</td><td>Non disponibile</td></tr>
+<tr><td>macOS</td><td>Usa <code>tcpdump</code>, già presente. macOS chiede la password</td><td>Sì</td></tr>
+<tr><td>Linux</td><td>Integrata. Il sistema chiede la password con <code>pkexec</code>; se manca, avvia il programma con <code>sudo</code></td><td>Sì</td></tr></table>
+<p>Con la <b>domanda ARP</b> il programma chiede chi c'è nelle reti elencate, per esempio <code>192.168.0.x</code>, <code>192.168.1.x</code> e <code>10.0.0.x</code>: trova anche i dispositivi silenziosi. Puoi cambiare l'elenco. La domanda non assegna indirizzi e non modifica la rete.</p>
+<h2>Aprire un dispositivo di un'altra classe</h2>
+<ol><li>Annota l'indirizzo trovato, per esempio <code>192.168.1.108</code>.</li><li>Nelle impostazioni di rete del computer imposta temporaneamente un indirizzo libero della stessa classe, per esempio <code>192.168.1.250</code> con maschera <code>255.255.255.0</code>.</li><li>Premi il pulsante <b>Scansiona</b> di quella rete e apri il dispositivo.</li><li>Dagli un indirizzo della tua rete, poi rimetti il computer su automatico (DHCP).</li></ol>
+<div class="box"><b>Limiti</b> Si trovano i dispositivi sullo stesso cavo, switch o Wi-Fi. Non si vedono quelli dietro un router o in una VLAN separata. Con uno switch la cattura mostra il traffico diretto a tutti e quello del tuo computer, non quello tra altri due dispositivi. I pacchetti restano sul computer: il programma ne ricava solo l'elenco e non li salva.</div>
+
 <h1>Azioni su un dispositivo</h1>
 <p>Fai clic con il tasto destro su un dispositivo, oppure usa i pulsanti del pannello dei dettagli.</p>
 <img src="menu">
@@ -67,7 +88,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <ol><li>Scegli <b>Terminale SSH</b> e inserisci utente e password, oppure la chiave privata.</li><li>Alla prima connessione il programma mostra l'<b>impronta</b> del server: confrontala con quella del dispositivo e accettala.</li></ol>
 <img src="connect"><img src="ssh">
 <div class="box warn"><b>Se l'identità del server cambia</b> il programma ti avvisa. Prosegui solo se sai perché, per esempio dopo una reinstallazione: potrebbe essere qualcuno che intercetta la connessione.</div>
-<p>Copia con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> e incolla con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>V</kbd>. Le password non vengono mai salvate. Per usare PuTTY premi <b>Apri con PuTTY</b> (capitolo 9).</p>
+<p>Copia con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> e incolla con <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>V</kbd>. Le password non vengono mai salvate. Per usare PuTTY premi <b>Apri con PuTTY</b> (capitolo 10).</p>
 <p>Telnet funziona allo stesso modo, ma trasmette tutto in chiaro: usalo solo per apparati che non supportano SSH.</p>
 
 <h1>File SFTP</h1>
@@ -100,7 +121,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <img src="wol">
 
 <h1>Strumenti di rete</h1>
-<table><tr><th>Strumento</th><th>A cosa serve</th></tr><tr><td>Ping</td><td>Tempo di risposta e pacchetti persi nel tempo</td></tr><tr><td>Traceroute</td><td>I router attraversati fino a un indirizzo</td></tr><tr><td>Scansione porte</td><td>Le porte TCP aperte e il servizio che risponde</td></tr><tr><td>DNS</td><td>Indirizzi, server di posta e altri dati di un dominio</td></tr><tr><td>Certificato TLS</td><td>Scadenza e validità di un certificato HTTPS</td></tr><tr><td>SNMP</td><td>Dati di router, switch, stampanti e NAS</td></tr><tr><td>Calcolo sottorete</td><td>Maschera, broadcast e indirizzi utilizzabili</td></tr><tr><td>Produttore da MAC</td><td>Chi ha costruito una scheda di rete</td></tr></table>
+<table><tr><th>Strumento</th><th>A cosa serve</th></tr><tr><td>Ascolto rete</td><td>I dispositivi con un'altra classe IP (capitolo 5)</td></tr><tr><td>Ping</td><td>Tempo di risposta e pacchetti persi nel tempo</td></tr><tr><td>Traceroute</td><td>I router attraversati fino a un indirizzo</td></tr><tr><td>Scansione porte</td><td>Le porte TCP aperte e il servizio che risponde</td></tr><tr><td>DNS</td><td>Indirizzi, server di posta e altri dati di un dominio</td></tr><tr><td>Certificato TLS</td><td>Scadenza e validità di un certificato HTTPS</td></tr><tr><td>SNMP</td><td>Dati di router, switch, stampanti e NAS</td></tr><tr><td>Calcolo sottorete</td><td>Maschera, broadcast e indirizzi utilizzabili</td></tr><tr><td>Produttore da MAC</td><td>Chi ha costruito una scheda di rete</td></tr></table>
 <img src="ping"><img src="ports">
 
 <h1>Dispositivi e monitoraggio</h1>
@@ -122,7 +143,8 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <p>Durante la beta il programma non è firmato digitalmente. Scaricalo solo da wolmuti.com.</p>
 
 <h1>Domande frequenti</h1>
-<h3>La scansione non trova alcuni dispositivi</h3><p>Prova il profilo <b>Approfondita</b>. Telefoni e tablet in standby possono non rispondere. Alcune reti Wi-Fi per ospiti impediscono ai dispositivi di vedersi tra loro.</p>
+<h3>La scansione non trova alcuni dispositivi</h3><p>Prova il profilo <b>Approfondita</b>. Telefoni e tablet in standby possono non rispondere. Alcune reti Wi-Fi per ospiti impediscono ai dispositivi di vedersi tra loro. Se il dispositivo ha un'altra classe IP, usa <b>Altre classi IP</b> (capitolo 5).</p>
+<h3>La cattura completa non parte</h3><p>Serve un utente che possa autorizzarla come amministratore. Senza autorizzazione il programma continua con i soli annunci e scrive il motivo in un avviso giallo.</p>
 <h3>Manca il MAC</h3><p>Il MAC è visibile solo nella stessa rete locale: oltre un router o una VPN non arriva.</p>
 <h3>Su Mac non compare nulla</h3><p>Controlla <b>Impostazioni di Sistema › Privacy e sicurezza › Rete locale</b> e attiva Universal Network Scan.</p>
 <h3>Windows Firewall chiede un'autorizzazione</h3><p>La versione installata la imposta da sola per le reti private. Con quella portatile scegli <b>Consenti</b>: serve a ricevere le risposte dei dispositivi.</p>
@@ -130,4 +152,5 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portatile</pre>
 <h3>Dove sono i miei dati?</h3><p>Il percorso è scritto in <b>Impostazioni</b>. La disinstallazione non li cancella.</p>
 <h3>Si può usare da riga di comando?</h3><p>Sì. Su Windows usa <code>uns-cli.exe</code>, altrove <code>universal-network-scan</code>:</p>
 <pre>universal-network-scan scan 192.168.1.0/24 -format csv -lang it
+universal-network-scan listen -time 60 -full
 universal-network-scan wake AA:BB:CC:DD:EE:FF</pre>

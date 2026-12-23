@@ -13,6 +13,7 @@ import (
 	"sync"
 	"time"
 
+	"unscan/internal/listen"
 	"unscan/internal/scan"
 	"unscan/internal/tools"
 )
@@ -70,7 +71,7 @@ func (s *Server) toolStream(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	host := q.Get("host")
 	name := r.PathValue("name")
-	if name != "monitor" && !scan.ValidHost(host) {
+	if name != "monitor" && name != "listen" && !scan.ValidHost(host) {
 		fail(w, http.StatusBadRequest, errHost)
 		return
 	}
@@ -122,6 +123,13 @@ func (s *Server) toolStream(w http.ResponseWriter, r *http.Request) {
 		}
 		n, _ := strconv.Atoi(q.Get("interval"))
 		err = tools.Monitor(ctx, hosts, time.Duration(min(max(n, 2), 3600))*time.Second, emit)
+	case "listen":
+		if n, _ := strconv.Atoi(q.Get("seconds")); n > 0 {
+			var stop context.CancelFunc
+			ctx, stop = context.WithTimeout(ctx, time.Duration(min(n, 7200))*time.Second)
+			defer stop()
+		}
+		err = listen.Run(ctx, listen.Options{Interface: q.Get("interface"), Full: q.Get("full") == "1", Ranges: strings.TrimSpace(q.Get("ranges"))}, func(u listen.Update) { emit(u) })
 	default:
 		err = errors.New("unknown tool")
 	}

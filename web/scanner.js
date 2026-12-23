@@ -5,7 +5,7 @@ import { actionsFor, portAction } from './actions.js';
 import { editDevice } from './devices.js';
 
 let el = {}, selected = null, sort = ['ip', 1], timer = 0, offline = true, typeFilter = '', info = { running: false };
-let fresh = new Set(), missing = [];
+let fresh = new Set(), missing = [], foreign = [];
 
 export function restore(last, running) {
   if (running) { info.running = true; return; }
@@ -16,14 +16,17 @@ export function restore(last, running) {
 
 export function onEvent(event, d) {
   if (event === 'scan.start') {
-    app.hosts = new Map(); fresh = new Set(); missing = []; selected = null;
+    app.hosts = new Map(); fresh = new Set(); missing = []; selected = null; foreign = []; others();
     info = { running: true, targets: d.targets, done: 0, total: d.total };
     panel();
   } else if (event === 'scan.host') {
     app.hosts.set(d.ip, d);
     if (d.ip === selected) panel();
   } else if (event === 'scan.progress') Object.assign(info, d);
-  else if (event === 'scan.done') {
+  else if (event === 'scan.foreign') {
+    foreign = [...foreign, ...d.hosts.map((x) => ({ ...x, interface: d.interface }))];
+    others();
+  } else if (event === 'scan.done') {
     app.devices = new Map(d.devices.map((x) => [x.id, x]));
     restore(d.record, false);
     panel();
@@ -33,6 +36,15 @@ export function onEvent(event, d) {
   }
   refresh();
 }
+// others warns about devices of another IP class, which a scan cannot reach.
+function others() {
+  if (!el.others) return;
+  const n = foreign.length, l = foreign.slice(0, 3).map((x) => x.ip + (x.name ? ` (${x.name})` : '')).join(', ') + (n > 3 ? '…' : '');
+  el.others.hidden = !n;
+  fill(el.others, h('span.grow', {}, n === 1 ? t('Sulla rete c\'è un dispositivo con un\'altra classe IP: ', 'There is a device with another IP class on the network: ') : t(`Sulla rete ci sono ${n} dispositivi con un'altra classe IP: `, `There are ${n} devices with another IP class on the network: `), l),
+    h('button.small', { onclick: () => app.go('tools', { tool: 'listen', host: foreign[0].interface }) }, icon('ear'), t('Mostra', 'Show')));
+}
+export const show = (arg) => { if (arg?.range && el.range && !info.running) { el.range.value = arg.range; start(); } };
 export const update = () => { refresh(); panel(); };
 export const refresh = () => { timer ||= setTimeout(() => { timer = 0; if (el.body) draw(); }, 120); };
 
@@ -62,16 +74,18 @@ export function view() {
   el.bar = h('i');
   el.head = h('tr'); el.body = h('tbody'); el.none = h('div'); el.foot = h('footer');
   el.aside = h('aside', { hidden: true });
+  el.others = h('div.note.warn.row.others', { hidden: true });
   const table = h('table.hosts', {}, h('thead', {}, el.head), el.body);
   const root = h('section', {},
     h('div.bar.row', {}, el.range, el.net, el.profile, el.start),
     h('div.bar.sub.row', {}, el.filter, el.type,
       h('label.check', {}, h('input', { type: 'checkbox', checked: offline, onchange: (e) => { offline = e.target.checked; draw(); } }), t('Mostra quelli spenti', 'Show offline ones')),
       h('div.grow'),
+      h('button', { title: t('Trova i dispositivi con un indirizzo di un\'altra classe', 'Find devices with an address of another class'), onclick: () => app.go('tools', { tool: 'listen' }) }, icon('ear'), t('Altre classi IP', 'Other IP classes')),
       h('button', { onclick: (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, ['csv', 'html', 'json'].map((f) => ({ icon: 'file',
         text: { csv: t('CSV per Excel', 'CSV for Excel'), html: t('Report HTML', 'HTML report'), json: 'JSON' }[f], run: () => download(`/api/export?format=${f}&lang=${getLang()}`) }))); } }, icon('down'), t('Esporta', 'Export'))),
-    h('div.progress', {}, el.bar), h('div.split', {}, h('div.scroll', { onkeydown: arrows }, table, el.none), el.aside), el.foot);
-  draw(); panel();
+    h('div.progress', {}, el.bar), el.others, h('div.split', {}, h('div.scroll', { onkeydown: arrows }, table, el.none), el.aside), el.foot);
+  draw(); panel(); others();
   return root;
 }
 

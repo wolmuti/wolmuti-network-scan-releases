@@ -39,6 +39,14 @@ const ssdpSearch = "M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"
 
 const wsdProbe = `<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsd="http://schemas.xmlsoap.org/ws/2005/04/discovery"><soap:Header><wsa:To>urn:schemas-xmlsoap-org:ws:2005:04:discovery</wsa:To><wsa:Action>http://schemas.xmlsoap.org/ws/2005/04/discovery/Probe</wsa:Action><wsa:MessageID>urn:uuid:5d3c0f0e-6a52-4a0b-9d8e-0c1b7a2f4e11</wsa:MessageID></soap:Header><soap:Body><wsd:Probe/></soap:Body></soap:Envelope>`
 
+// MDNSQuestions returns the packets that ask for every common service.
+func MDNSQuestions() (out [][]byte) {
+	for _, s := range mdnsServices {
+		out = append(out, dnsQuery(s+".local.", dnsmessage.TypePTR))
+	}
+	return out
+}
+
 // discoverMulticast queries mDNS, SSDP and WS-Discovery on every interface.
 // Questions leave from ephemeral ports, so answers come back unicast and no
 // well-known port has to be bound.
@@ -56,11 +64,7 @@ func discoverMulticast(ctx context.Context, ifs []Interface, wait time.Duration,
 				})
 			}()
 		}
-		var mdns [][]byte
-		for _, s := range mdnsServices {
-			mdns = append(mdns, dnsQuery(s+".local.", dnsmessage.TypePTR))
-		}
-		run("224.0.0.251:5353", mdns, parseMDNS)
+		run("224.0.0.251:5353", MDNSQuestions(), parseMDNS)
 		run("239.255.255.250:1900", [][]byte{[]byte(ssdpSearch)}, parseSSDP)
 		run("239.255.255.250:3702", [][]byte{[]byte(wsdProbe)}, parseWSD)
 	}
@@ -238,4 +242,21 @@ func parseWSD(_ context.Context, _ netip.Addr, b []byte) (announcement, bool) {
 		}
 	}
 	return a, true
+}
+
+// ParseAnnouncement reads what a device sends to everybody on the mDNS, UPnP
+// and WS-Discovery ports: its name and its model. Nothing is asked back.
+func ParseAnnouncement(port int, ip netip.Addr, b []byte) (name, info string) {
+	switch port {
+	case 5353:
+		a, _ := parseMDNS(context.Background(), ip, b)
+		return clean(a.Name, 80), a.Model
+	case 1900:
+		for _, l := range strings.Split(string(b), "\r\n") {
+			if k, v, ok := strings.Cut(l, ":"); ok && strings.EqualFold(strings.TrimSpace(k), "server") {
+				return "", clean(v, 80)
+			}
+		}
+	}
+	return "", ""
 }

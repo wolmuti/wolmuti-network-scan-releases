@@ -125,3 +125,5 @@ dialog form{padding:20px;display:flex;flex-direction:column;gap:14px}dialog .foo
 @media(max-width:900px){nav{width:58px}nav span,nav .brand div,nav .by{display:none}nav button{padding:0 9px}.toolgrid{grid-template-columns:1fr}.toollist{flex-direction:row;flex-wrap:wrap}aside{position:absolute;right:0;top:0;bottom:0;z-index:5;box-shadow:var(--shadow)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .devicon{width:20px;height:20px;object-fit:contain;border-radius:4px;background:#fff}tr.off .devicon{filter:grayscale(1);opacity:.6}aside .devicon{width:28px;height:28px}
+
+.row.others{margin:8px 14px;flex-wrap:nowrap}.others[hidden]{display:none}.note.good p{margin:0 0 8px}.note.good button{background:var(--surface)}.note.row{flex-wrap:nowrap;align-items:center}.wide-table{overflow-x:auto;margin-top:8px}.wide-table .tag{margin:1px 2px}

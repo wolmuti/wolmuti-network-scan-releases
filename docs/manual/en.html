@@ -1,12 +1,13 @@
 <h1>Introduction</h1>
-<div class="box warn"><b>BETA version</b> This is a free test version: it may contain bugs. The program is provided "as is", without warranty: wolmuti is not liable for problems or damage to your computer, network or data, within the limits set by law (see chapter 15).</div>
+<div class="box warn"><b>BETA version</b> This is a free test version: it may contain bugs. The program is provided "as is", without warranty: wolmuti is not liable for problems or damage to your computer, network or data, within the limits set by law (see chapter 16).</div>
 <p>Universal Network Scan by wolmuti shows who is connected to your network and lets you reach every device without switching programs. It runs on Windows, macOS and Linux, in Italian and English.</p>
 <h2>What you can do</h2>
 <ul>
 <li><b>Network scan</b>: IP address, MAC address, vendor, name, system, active services and response time.</li>
 <li><b>Several protocols together</b>: ping (ICMP), ARP, TCP, DNS, NetBIOS, mDNS/Bonjour, LLMNR, UPnP/SSDP, WS-Discovery and SNMP.</li>
+<li><b>Other IP classes</b>: network listening, like Wireshark, to find devices whose address belongs to another network (chapter 5).</li>
 <li><b>Built-in tools</b>: SSH and Telnet terminal, SFTP file transfer, VNC remote screen.</li>
-<li><b>External programs</b>: PuTTY and WinSCP, already included in the Windows version, plus FileZilla, VNC Viewer and remote desktop when installed (chapter 9).</li>
+<li><b>External programs</b>: PuTTY and WinSCP, already included in the Windows version, plus FileZilla, VNC Viewer and remote desktop when installed (chapter 10).</li>
 <li><b>An icon for each device</b>: the one that the device publishes, or one you choose.</li>
 <li><b>Remote power-on</b> with Wake-on-LAN.</li>
 <li><b>Diagnostics</b>: continuous ping, traceroute, port scan, DNS, TLS certificates, SNMP, subnet calculator, MAC vendor.</li>
@@ -53,6 +54,26 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <h2>Exporting</h2>
 <p><b>Export</b> saves the last scan as CSV for Excel, as an HTML report to print, or as JSON.</p>
 
+<h1>Other IP classes and network listening</h1>
+<p>Sometimes a device is connected to your network but has an address of another class: for example a new camera set to <code>192.168.1.108</code> while your network uses <code>10.0.0.x</code>. A normal scan cannot reach it. <b>Network listening</b> finds it from what it sends.</p>
+<h2>The notice during a scan</h2>
+<p>During Standard and Deep scans the program also listens to announcements. If a device has another IP class, a notice appears above the list: press <b>Show</b>.</p>
+<h2>Looking for other classes</h2>
+<ol><li>Press <b>Other IP classes</b> on the Scan page, or open <b>Tools › Network listening</b>.</li><li>Choose the network card and the duration. Listening for longer finds more, because some devices rarely speak.</li><li>To find devices that do not announce themselves too, tick <b>Complete capture</b>.</li><li>Press <b>Start</b>. Devices labelled <b>other network</b> have another IP class.</li></ol>
+<img src="listen">
+<table><tr><th>Mode</th><th>What it finds</th><th>Permission</th></tr>
+<tr><td>Announcements</td><td>Devices that introduce themselves: mDNS/Bonjour, UPnP, WS-Discovery, LLMNR, MikroTik, Ubiquiti, Tuya</td><td>None</td></tr>
+<tr><td>Complete capture</td><td>Like Wireshark, it reads the packets that reach the network card. Adds ARP, DHCP, NetBIOS, LLDP and CDP from switches, VLANs and any other IP traffic</td><td>Administrator, asked at every start</td></tr></table>
+<h2>Differences between systems</h2>
+<table><tr><th>System</th><th>Complete capture</th><th>ARP question to the most common networks</th></tr>
+<tr><td>Windows</td><td>Uses <code>pktmon</code>, included since Windows 10 version 2004. Results arrive every 6-10 seconds</td><td>Not available</td></tr>
+<tr><td>macOS</td><td>Uses <code>tcpdump</code>, already included. macOS asks for the password</td><td>Yes</td></tr>
+<tr><td>Linux</td><td>Built in. The system asks for the password with <code>pkexec</code>; if it is missing, start the program with <code>sudo</code></td><td>Yes</td></tr></table>
+<p>With the <b>ARP question</b> the program asks who is on the listed networks, such as <code>192.168.0.x</code>, <code>192.168.1.x</code> and <code>10.0.0.x</code>: it finds silent devices too. You can change the list. The question assigns no address and does not change the network.</p>
+<h2>Opening a device of another class</h2>
+<ol><li>Note the address found, such as <code>192.168.1.108</code>.</li><li>In the network settings of the computer, temporarily set a free address of the same class, such as <code>192.168.1.250</code> with mask <code>255.255.255.0</code>.</li><li>Press the <b>Scan</b> button of that network and open the device.</li><li>Give it an address of your own network, then set the computer back to automatic (DHCP).</li></ol>
+<div class="box"><b>Limits</b> It finds devices on the same cable, switch or Wi-Fi. It does not see those behind a router or on a separate VLAN. With a switch, the capture shows traffic sent to everybody and that of your computer, not the traffic between two other devices. Packets stay on the computer: the program only derives the list from them and does not save them.</div>
+
 <h1>Actions on a device</h1>
 <p>Right-click a device, or use the buttons in the detail panel.</p>
 <img src="menu">
@@ -67,7 +88,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <ol><li>Choose <b>SSH terminal</b> and enter user and password, or the private key.</li><li>On the first connection the program shows the server's <b>fingerprint</b>: compare it with the one of the device and accept it.</li></ol>
 <img src="connect"><img src="ssh">
 <div class="box warn"><b>If the server identity changes</b> the program warns you. Continue only if you know why, for example after a reinstallation: someone may be intercepting the connection.</div>
-<p>Copy with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and paste with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>. Passwords are never saved. To use PuTTY press <b>Open with PuTTY</b> (chapter 9).</p>
+<p>Copy with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and paste with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>. Passwords are never saved. To use PuTTY press <b>Open with PuTTY</b> (chapter 10).</p>
 <p>Telnet works the same way but sends everything in clear: use it only for equipment that does not support SSH.</p>
 
 <h1>SFTP files</h1>
@@ -100,7 +121,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <img src="wol">
 
 <h1>Network tools</h1>
-<table><tr><th>Tool</th><th>What it is for</th></tr><tr><td>Ping</td><td>Response time and packet loss over time</td></tr><tr><td>Traceroute</td><td>The routers crossed to reach an address</td></tr><tr><td>Port scan</td><td>Open TCP ports and the service that answers</td></tr><tr><td>DNS</td><td>Addresses, mail servers and other data of a domain</td></tr><tr><td>TLS certificate</td><td>Expiry and validity of an HTTPS certificate</td></tr><tr><td>SNMP</td><td>Data from routers, switches, printers and NAS</td></tr><tr><td>Subnet calculator</td><td>Mask, broadcast and usable addresses</td></tr><tr><td>MAC vendor</td><td>Who made a network card</td></tr></table>
+<table><tr><th>Tool</th><th>What it is for</th></tr><tr><td>Network listening</td><td>Devices with another IP class (chapter 5)</td></tr><tr><td>Ping</td><td>Response time and packet loss over time</td></tr><tr><td>Traceroute</td><td>The routers crossed to reach an address</td></tr><tr><td>Port scan</td><td>Open TCP ports and the service that answers</td></tr><tr><td>DNS</td><td>Addresses, mail servers and other data of a domain</td></tr><tr><td>TLS certificate</td><td>Expiry and validity of an HTTPS certificate</td></tr><tr><td>SNMP</td><td>Data from routers, switches, printers and NAS</td></tr><tr><td>Subnet calculator</td><td>Mask, broadcast and usable addresses</td></tr><tr><td>MAC vendor</td><td>Who made a network card</td></tr></table>
 <img src="ping"><img src="ports">
 
 <h1>Devices and monitoring</h1>
@@ -122,7 +143,8 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <p>During the beta the program is not digitally signed. Download it only from wolmuti.com.</p>
 
 <h1>Frequently asked questions</h1>
-<h3>The scan does not find some devices</h3><p>Try the <b>Deep</b> profile. Phones and tablets in standby may not answer. Some guest Wi-Fi networks stop devices from seeing each other.</p>
+<h3>The scan does not find some devices</h3><p>Try the <b>Deep</b> profile. Phones and tablets in standby may not answer. Some guest Wi-Fi networks stop devices from seeing each other. If the device has another IP class, use <b>Other IP classes</b> (chapter 5).</p>
+<h3>The complete capture does not start</h3><p>It needs a user who can authorise it as administrator. Without permission the program goes on with announcements only and shows the reason in a yellow notice.</p>
 <h3>The MAC is missing</h3><p>A MAC is visible only inside the same local network: it does not cross routers or VPNs.</p>
 <h3>Nothing shows up on a Mac</h3><p>Check <b>System Settings › Privacy &amp; Security › Local Network</b> and turn on Universal Network Scan.</p>
 <h3>Windows Firewall asks for permission</h3><p>The installed version sets it up for private networks. With the portable one choose <b>Allow</b>: it is needed to receive the devices' answers.</p>
@@ -130,4 +152,5 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <h3>Where is my data?</h3><p>The path is shown in <b>Settings</b>. Uninstalling does not delete it.</p>
 <h3>Can it be used from the command line?</h3><p>Yes. On Windows use <code>uns-cli.exe</code>, elsewhere <code>universal-network-scan</code>:</p>
 <pre>universal-network-scan scan 192.168.1.0/24 -format csv -lang en
+universal-network-scan listen -time 60 -full
 universal-network-scan wake AA:BB:CC:DD:EE:FF</pre>

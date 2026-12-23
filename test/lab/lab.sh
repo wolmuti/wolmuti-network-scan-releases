@@ -9,3 +9,8 @@ mk phone 50 da:a1:19:01:02:50
 mk pi 60 dc:a6:32:0a:0b:60
 mk wall 70 74:ac:b9:0c:0d:70
 mk ttl 80 00:50:56:0e:0f:80
+# Devices on the same cable whose address belongs to another network.
+far(){ mk $1 250 $3; ip -n $1 addr flush dev eth0; [ "$2" ] && ip -n $1 addr add $2/24 dev eth0; ip -n $1 route add default dev eth0 2>/dev/null; }
+far tv 192.168.1.20 a4:cf:12:01:02:20
+far quiet 192.168.88.1 48:8f:5a:01:02:88
+far swi "" 00:1b:54:01:02:03

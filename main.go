@@ -22,6 +22,7 @@ import (
 	"syscall"
 	"time"
 
+	"unscan/internal/listen"
 	"unscan/internal/scan"
 	"unscan/internal/server"
 	"unscan/internal/store"
@@ -49,6 +50,9 @@ const usage = `Universal Network Scan %s BETA - by wolmuti - support@wolmuti.com
   universal-network-scan                    open the application
   universal-network-scan scan RANGE         scan from the command line
         -profile fast|standard|deep  -format table|csv|json  -lang it|en
+  universal-network-scan listen             list the devices heard on the network,
+                                            also those with another IP class
+        -interface NAME  -time SECONDS  -full  -ranges RANGE  -format table|json
   universal-network-scan wake MAC           send a Wake-on-LAN packet
   universal-network-scan version
 
@@ -70,6 +74,10 @@ func main() {
 		err = runApp(args)
 	case "scan":
 		err = runScan(args)
+	case "listen":
+		err = runListen(args)
+	case listen.HelperCommand:
+		err = listen.Helper(args)
 	case "wake":
 		if len(args) != 1 {
 			err = errors.New("usage: wake MAC")
@@ -286,6 +294,47 @@ func runScan(args []string) error {
 			ports = append(ports, fmt.Sprint(p.Port))
 		}
 		fmt.Printf("%-16s %-18s %-24.24s %-28.28s %s\n", h.IP, h.MAC, h.Name, h.Vendor, strings.Join(ports, ","))
+	}
+	return nil
+}
+
+func runListen(args []string) error {
+	f := newFlags("listen")
+	o := listen.Options{}
+	f.StringVar(&o.Interface, "interface", "", "")
+	f.BoolVar(&o.Full, "full", false, "")
+	f.StringVar(&o.Ranges, "ranges", "", "")
+	seconds := f.Int("time", 30, "")
+	format := f.String("format", "table", "")
+	if err := f.Parse(args); err != nil {
+		return err
+	}
+	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer cancel()
+	ctx, stop := context.WithTimeout(ctx, time.Duration(max(*seconds, 1))*time.Second)
+	defer stop()
+	last := listen.Update{Hosts: []listen.Entry{}}
+	if err := listen.Run(ctx, o, func(u listen.Update) { last = u }); err != nil {
+		return err
+	}
+	if last.Warning != "" {
+		fmt.Fprintln(os.Stderr, last.Warning)
+	}
+	if *format == "json" {
+		e := json.NewEncoder(os.Stdout)
+		e.SetIndent("", "  ")
+		return e.Encode(last)
+	}
+	fmt.Printf("%-16s %-18s %-14s %-24s %-24s %s\n", "IP", "MAC", "NETWORK", "NAME", "VENDOR", "PROTOCOLS")
+	for _, h := range last.Hosts {
+		network := "this"
+		if h.Foreign {
+			network = "OTHER"
+		}
+		if h.IP == "" {
+			h.IP, network = "-", "-"
+		}
+		fmt.Printf("%-16s %-18s %-14s %-24.24s %-24.24s %s\n", h.IP, h.MAC, network, h.Name, h.Vendor, strings.Join(h.Protocols, ","))
 	}
 	return nil
 }

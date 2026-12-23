@@ -1,9 +1,10 @@
 import { t, errText } from './i18n.js';
-import { h, fill, icon, api, guard, field, select, wsURL, num, date } from './util.js';
-import { settings } from './state.js';
+import { h, fill, icon, api, guard, field, select, wsURL, num, date, toast } from './util.js';
+import { app, settings, deviceOf } from './state.js';
 import { wake } from './actions.js';
 
 const list = () => [
+  ['listen', 'ear', t('Ascolto rete', 'Network listening')],
   ['ping', 'pulse', 'Ping'], ['trace', 'route', 'Traceroute'], ['ports', 'ports', t('Scansione porte', 'Port scan')], ['wake', 'wake', 'Wake-on-LAN'],
   ['dns', 'globe', 'DNS'], ['tls', 'lock', t('Certificato TLS', 'TLS certificate')], ['snmp', 'server', 'SNMP'], ['subnet', 'calc', t('Calcolo sottorete', 'Subnet calculator')], ['vendor', 'tag', t('Produttore da MAC', 'MAC vendor')],
 ];
@@ -12,10 +13,10 @@ let side, area, current, stop = null;
 export function view() {
   side = h('div.toollist'); area = h('div');
   const root = h('section.page', {}, h('div.pagehead', {}, h('h1', {}, t('Strumenti di rete', 'Network tools'))), h('div.toolgrid', {}, side, area));
-  open(current || 'ping');
+  open(current || 'listen');
   return root;
 }
-export const show = (arg) => arg && open(arg.tool, arg.host);
+export const show = (arg) => arg && (arg.host || arg.tool !== current) && open(arg.tool, arg.host);
 
 function open(id, host) {
   current = id; stop?.(); stop = null;
@@ -56,7 +57,48 @@ function ask(get, show) {
 }
 const q = (name, o) => api('GET', `/api/tool/${name}?${new URLSearchParams(o)}`);
 
+// Devices of another class cannot be reached until the computer has an address
+// in their network, so the advice is written with the right numbers.
+const advice = (net, hosts) => {
+  const p = net.split('.').slice(0, 3).join('.'), used = new Set(hosts.map((x) => x.ip));
+  const free = [250, 249, 248, 247, 246, 245].map((n) => `${p}.${n}`).find((x) => !used.has(x));
+  return t(`Per aprire un dispositivo di un'altra classe dai temporaneamente al computer un indirizzo libero della sua rete, per esempio ${free} con maschera 255.255.255.0, poi scansiona ${net}.`,
+    `To open a device of another class, temporarily give this computer a free address on its network, such as ${free} with mask 255.255.255.0, then scan ${net}.`);
+};
+const commonRanges = '192.168.0.0/24, 192.168.1.0/24, 192.168.2.0/24, 192.168.8.0/24, 192.168.10.0/24, 192.168.50.0/24, 192.168.88.0/24, 192.168.100.0/24, 192.168.178.0/24, 10.0.0.0/24, 10.0.1.0/24, 10.1.1.0/24, 10.10.10.0/24, 172.16.0.0/24';
+
 const makers = {
+  listen(name) {
+    const nets = [...new Map(app.state.interfaces.map((n) => [n.name, n])).values()], windows = app.state.os === 'windows';
+    const net = select(nets.map((n) => [n.name, `${n.network}  (${n.name})`]), nets.some((n) => n.name === name) ? name : nets[0]?.name);
+    const time = select([['30', t('30 secondi', '30 seconds')], ['60', t('1 minuto', '1 minute')], ['300', t('5 minuti', '5 minutes')], ['0', t('Finché non lo fermo', 'Until I stop it')]], '60');
+    const full = h('input', { type: 'checkbox', onchange: () => { more.hidden = !full.checked || windows; } }), arp = h('input', { type: 'checkbox', checked: true, onchange: () => { ranges.disabled = !arp.checked; } });
+    const ranges = h('input.mono', { value: commonRanges, spellcheck: false, 'aria-label': t('Reti da interrogare', 'Networks to query'), style: { width: '100%' } });
+    const more = h('div', { hidden: true, style: { margin: '10px 0 0 24px' } }, h('label.check', {}, arp, t('Chiedi con ARP chi c\'è in queste reti', 'Ask with ARP who is on these networks')), ranges);
+    const only = h('input', { type: 'checkbox', onchange: () => draw() }), state = h('div'), tips = h('div'), body = h('tbody');
+    let last = null, busy = false, error = '';
+    const save = guard(async (x) => {
+      const d = await api('POST', '/api/devices', { customName: x.name, ip: x.ip, mac: x.mac, type: 'unknown', tags: [t('altra rete', 'other network')] });
+      app.devices.set(d.id, d); app.views.devices?.dispatchEvent(new Event('refresh')); draw(); toast(t('Salvato in Dispositivi.', 'Saved to Devices.'));
+    });
+    const draw = () => {
+      const l = last?.hosts || [], other = l.filter((x) => x.foreign), shown = only.checked ? other : l, found = [...new Set(other.map((x) => x.range))];
+      const text = busy ? (full.checked && !last?.full && !last?.warning ? t('In attesa dell\'autorizzazione di amministratore. Intanto ascolto gli annunci.', 'Waiting for administrator permission. Listening to announcements meanwhile.') : last?.full ? t('Cattura completa in corso.', 'Complete capture running.') : t('Ascolto degli annunci in corso.', 'Listening to announcements.')) : last ? t('Terminato.', 'Done.') : '';
+      fill(state, text && h('p.muted', { role: 'status', style: { marginTop: '12px' } }, text, ' ', last && t(`${num(last.packets)} pacchetti utili, ${l.length} dispositivi, ${other.length} con altra classe IP.`, `${num(last.packets)} useful packets, ${l.length} devices, ${other.length} with another IP class.`)),
+        last?.warning && h('div.note.warn', {}, t('Cattura completa non disponibile: ', 'Complete capture not available: '), errText(last.warning)), error && problem(error));
+      fill(tips, found.length > 0 && h('div.note.good', { style: { marginTop: '14px' } }, h('p', {}, advice(found[0], other)), h('div.row', {}, found.map((r) => h('button.small', { onclick: () => app.go('scan', { range: r }) }, t('Scansiona ', 'Scan ') + r)))));
+      fill(body, shown.map((x) => h('tr', { 'data-ip': x.ip }, h('td.mono.nowrap', {}, x.ip || h('span.muted', {}, t('nessuno', 'none')), x.foreign && [' ', h('span.tag.new', {}, t('altra rete', 'other network'))], x.vlan ? [' ', h('span.tag', {}, 'VLAN ' + x.vlan)] : null),
+        h('td.mono.nowrap', {}, x.mac || '–'), h('td', {}, x.name || '–', x.info && h('small.line2', {}, x.info)), h('td', {}, x.vendor || '–'), h('td', {}, x.protocols.map((p) => h('span.tag', {}, p))),
+        h('td', {}, x.ip && !deviceOf(x) && h('button.small', { onclick: () => save(x) }, t('Salva', 'Save'))))));
+    };
+    const b = stream(() => ({ url: wsURL('/ws/tool/listen', { interface: net.value, seconds: time.value, full: full.checked ? 1 : 0, ranges: full.checked && arp.checked && !windows ? ranges.value : '' }),
+      begin: () => { last = null; error = ''; busy = true; draw(); }, line: (x) => { last = x; draw(); }, end: (e) => { busy = false; error = e || ''; draw(); } }));
+    return [explain('Trova i dispositivi collegati alla stessa rete anche se il loro indirizzo IP è di un\'altra classe, ascoltando ciò che trasmettono.', 'Finds the devices connected to the same network even when their IP address belongs to another class, by listening to what they send.'),
+      h('div.row.end', {}, field(t('Scheda di rete', 'Network card'), net), field(t('Durata', 'Duration'), time), b),
+      h('label.check', { style: { marginTop: '12px' } }, full, t('Cattura completa, come Wireshark (chiede l\'autorizzazione di amministratore)', 'Complete capture, like Wireshark (asks for administrator permission)')), more,
+      state, h('label.check', { style: { marginTop: '12px' } }, only, t('Mostra solo le altre classi IP', 'Show other IP classes only')),
+      h('div.wide-table', {}, h('table', {}, h('thead', {}, h('tr', {}, [t('Indirizzo IP', 'IP address'), t('Indirizzo MAC', 'MAC address'), t('Nome e modello', 'Name and model'), t('Produttore', 'Vendor'), t('Protocolli', 'Protocols'), ''].map((x) => h('th', {}, x)))), body)), tips];
+  },
   ping(host) {
     const i = hostInput(host), out = h('div.out', { hidden: true }), sum = h('div'), ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('class', 'spark'); svg.setAttribute('viewBox', '0 0 600 90'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', t('Andamento dei tempi di risposta', 'Response time trend'));

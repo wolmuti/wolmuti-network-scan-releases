@@ -1,0 +1,278 @@
+======================================================================
+ITALIANO
+======================================================================
+
+WOLMUTI NETWORK SCAN (BETA)
+LICENZA D'USO E CONDIZIONI DELLA VERSIONE BETA
+Versione delle condizioni: 2 - dicembre 2026
+
+Installando, avviando o usando Wolmuti Network Scan (il "Software") accetti queste condizioni. Se non le accetti, non installare e non usare il Software.
+
+1. TITOLARE
+Il Software è sviluppato e distribuito con il nome wolmuti da Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italia, P.IVA IT04244390284 («wolmuti», «noi»). Contatti: support@wolmuti.com – sito: wolmuti.com.
+
+2. LICENZA GRATUITA
+wolmuti ti concede una licenza gratuita, non esclusiva, non trasferibile e revocabile per installare e usare il Software, anche per la tua attività professionale o d'impresa. Non puoi vendere, noleggiare o distribuire il Software come prodotto tuo, né rimuovere i riferimenti a wolmuti. Il codice sorgente è pubblicato perché chiunque possa controllare che cosa fa il Software: la pubblicazione non concede altri diritti. Tutti i diritti non concessi espressamente restano di wolmuti.
+
+3. VERSIONE BETA
+Il Software è una versione BETA, cioè una versione di prova ancora in sviluppo. Può contenere errori, funzionare in modo diverso dal previsto, rallentare o bloccare il computer, produrre risultati incompleti o errati e causare la perdita o il danneggiamento di dati. Usalo con prudenza, controlla sempre i risultati e conserva copie di sicurezza (backup) dei tuoi dati anche su un supporto esterno.
+
+4. NESSUNA GARANZIA
+Il Software è fornito gratuitamente "così com'è" e "come disponibile". Nei limiti massimi consentiti dalla legge, wolmuti non fornisce alcuna garanzia, espressa o implicita, tra cui garanzie di funzionamento senza errori o interruzioni, di idoneità a uno scopo particolare, di compatibilità con il tuo computer, con la tua rete, con i dispositivi collegati o con altri programmi, di completezza o esattezza dei risultati delle scansioni.
+
+5. LIMITAZIONE DI RESPONSABILITÀ
+Nei limiti massimi consentiti dalla legge, wolmuti, i suoi titolari, collaboratori e fornitori non sono responsabili per alcun danno, diretto o indiretto, derivante dall'installazione, dall'uso o dall'impossibilità di usare il Software, compresi a titolo di esempio: danni al computer, al sistema operativo o ad altri programmi; malfunzionamenti o blocchi di reti, router, stampanti e altri dispositivi scansionati o raggiunti con gli strumenti integrati; perdita, alterazione o divulgazione di dati, compresi i file trasferiti, modificati o eliminati su dispositivi remoti; dispositivi non rilevati o identificati in modo errato; mancato guadagno, interruzione dell'attività o danni d'immagine. Restano salvi i casi di dolo o colpa grave e ogni altro caso in cui la responsabilità non può essere esclusa o limitata per legge, compresi i diritti inderogabili riconosciuti ai consumatori.
+
+6. RESPONSABILITÀ DELL'UTENTE
+Puoi usare il Software solo su reti e dispositivi tuoi, oppure per i quali hai l'autorizzazione di chi ne è titolare. L'accesso non autorizzato a sistemi informatici altrui può costituire reato (tra gli altri, art. 615-ter del Codice Penale). Sei tu il responsabile delle scansioni che esegui, delle connessioni che apri, dei comandi e dei file che invii ai dispositivi remoti e del rispetto delle leggi, dei contratti e dei regolamenti della tua organizzazione. Prima di accettare l'identità di un server SSH verifica la sua impronta. Sei responsabile anche della sicurezza del tuo computer, delle tue credenziali e dei backup.
+
+7. DATI DELLA TUA RETE
+I risultati delle scansioni, l'elenco dei dispositivi, i nomi e le note restano sul tuo computer. Le password e le chiavi che inserisci per collegarti ai dispositivi servono solo per la connessione e non vengono salvate dal Software. wolmuti non riceve e non conserva questi dati, salvo ciò che tu decidi di inviarci volontariamente con una segnalazione (punto 9).
+
+8. FIRMA DIGITALE DEL PROGRAMMA
+In questa fase beta il programma di installazione e l'eseguibile NON sono ancora firmati digitalmente. Per questo Windows (SmartScreen) e macOS (Gatekeeper) possono mostrare un avviso come "editore sconosciuto": è normale per i programmi non firmati. L'eseguibile verrà firmato digitalmente con l'uscita della versione ufficiale. Scarica il Software solo dal sito wolmuti.com: wolmuti non risponde di copie ottenute da altre fonti o modificate da terzi.
+
+9. STATISTICHE INTERNE E SEGNALAZIONI
+a) Ogni volta che il Software viene installato o aggiornato, al primo avvio invia a wolmuti un messaggio anonimo usato solo per le nostre statistiche interne (quante installazioni e su quali sistemi). Il messaggio contiene: nome e versione del programma, versione precedente in caso di aggiornamento, sistema operativo (Windows, macOS o Linux), architettura del processore e lingua. Il paese è quello indicato nelle impostazioni internazionali del computer: l'indirizzo IP non viene registrato. Non contiene codici identificativi, nomi, email o dati della tua rete. Puoi disattivarlo in Impostazioni > Statistiche.
+b) Le statistiche d'uso giornaliere (con un codice casuale dell'installazione) vengono inviate solo se le attivi tu; puoi disattivarle quando vuoi e chiederne la cancellazione.
+c) Il Software controlla periodicamente sul sito wolmuti.com se è disponibile una nuova versione, senza inviare dati personali.
+d) Se invii una segnalazione dalla sezione "Assistenza", wolmuti riceve il testo che scrivi, il nome e l'email che indichi (facoltativi), versione e sistema operativo e, solo se lo scegli, il registro degli errori (log) del programma. Usiamo questi dati solo per rispondere e migliorare il Software. Per informazioni o per chiederne la cancellazione scrivi a support@wolmuti.com.
+
+10. COMPONENTI DI TERZE PARTI
+Il Software include componenti open source (tra cui noVNC, xterm.js, i caratteri Inter e Montserrat, le librerie del linguaggio Go e il registro pubblico IEEE dei produttori) distribuiti con le rispettive licenze, che restano valide per tali componenti. Nella versione per Windows sono allegati, senza modifiche, PuTTY (licenza MIT) e WinSCP (licenza GNU GPL versione 3): sono programmi separati dei rispettivi autori, con licenza propria nella cartella "strumenti-tools". Le icone dei dispositivi sono lette dai dispositivi stessi o scelte da te: i nomi e i marchi di altri prodotti appartengono ai rispettivi titolari. Wolmuti non è collegata a loro né approvata da loro. L'elenco completo dei componenti è nel programma, in Assistenza > Informazioni.
+
+11. MODIFICHE, AGGIORNAMENTI E FINE DELLA BETA
+wolmuti può modificare, aggiornare, sospendere o interrompere il Software o la versione beta in qualsiasi momento, anche senza preavviso, e può aggiornare queste condizioni: le nuove condizioni ti verranno mostrate nel programma e andranno accettate per continuare a usarlo. Il Software è gratuito: wolmuti non è obbligata a fornire assistenza, correzioni o aggiornamenti.
+
+12. MANLEVA
+Ti impegni a tenere indenne wolmuti da pretese di terzi derivanti da un tuo uso del Software contrario a queste condizioni o alla legge.
+
+13. LEGGE APPLICABILE E FORO
+Queste condizioni sono regolate dalla legge italiana. Per ogni controversia è competente il foro di Padova, salvo che tu sia un consumatore: in tal caso è competente il foro del tuo luogo di residenza o domicilio. Se una clausola risulta invalida, le altre restano valide. Queste condizioni sono disponibili in più lingue: in caso di differenze vale il testo italiano.
+
+14. APPROVAZIONE SPECIFICA
+Ai sensi degli articoli 1341 e 1342 del Codice Civile, l'utente dichiara di approvare specificamente le seguenti clausole: 3 (versione beta), 4 (nessuna garanzia), 5 (limitazione di responsabilità), 6 (responsabilità dell'utente), 8 (firma digitale), 11 (modifiche e fine della beta), 12 (manleva), 13 (legge applicabile e foro).
+
+
+======================================================================
+ENGLISH
+======================================================================
+
+WOLMUTI NETWORK SCAN (BETA)
+END USER LICENCE AND BETA TERMS
+Terms version: 2 - December 2026
+
+By installing, launching or using Wolmuti Network Scan (the "Software") you accept these terms. If you do not accept them, do not install or use the Software.
+
+1. OWNER
+The Software is developed and distributed under the name wolmuti by Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italy, VAT no. IT04244390284 ("wolmuti", "we"). Contact: support@wolmuti.com – website: wolmuti.com.
+
+2. FREE LICENCE
+wolmuti grants you a free, non-exclusive, non-transferable and revocable licence to install and use the Software, including for your professional or business activity. You may not sell, rent or distribute the Software as your own product, nor remove the references to wolmuti. The source code is published so that anyone can check what the Software does: publishing it grants no other rights. All rights not expressly granted remain with wolmuti.
+
+3. BETA VERSION
+The Software is a BETA version, i.e. a test version still under development. It may contain bugs, behave unexpectedly, slow down or freeze your computer, produce incomplete or wrong results and cause loss or corruption of data. Use it with care, always check the results and keep backup copies of your data, including on external storage.
+
+4. NO WARRANTY
+The Software is provided free of charge "as is" and "as available". To the maximum extent permitted by law, wolmuti gives no warranty of any kind, express or implied, including warranties of error-free or uninterrupted operation, fitness for a particular purpose, compatibility with your computer, your network, the connected devices or other software, or completeness or accuracy of the scan results.
+
+5. LIMITATION OF LIABILITY
+To the maximum extent permitted by law, wolmuti, its owners, contributors and suppliers are not liable for any damage, direct or indirect, arising from installing, using or being unable to use the Software, including for example: damage to the computer, operating system or other software; malfunctions or outages of networks, routers, printers and other devices scanned or reached with the built-in tools; loss, alteration or disclosure of data, including files transferred, changed or deleted on remote devices; devices not detected or wrongly identified; loss of profit, business interruption or reputational damage. This does not limit liability for wilful misconduct or gross negligence, or any other liability that cannot be excluded or limited by law, including the mandatory rights of consumers.
+
+6. USER RESPONSIBILITY
+You may use the Software only on networks and devices that you own, or for which you have the authorisation of their owner. Unauthorised access to other people's computer systems may be a criminal offence (among others, article 615-ter of the Italian Criminal Code). You are responsible for the scans you run, the connections you open, the commands and files you send to remote devices, and for complying with laws, contracts and the rules of your organisation. Verify the fingerprint of an SSH server before accepting its identity. You are also responsible for the security of your computer, your credentials and backups.
+
+7. YOUR NETWORK DATA
+Scan results, the device list, names and notes stay on your computer. The passwords and keys you enter to connect to devices are used only for the connection and are not saved by the Software. wolmuti does not receive or store this data, except what you choose to send us in a support report (section 9).
+
+8. CODE SIGNING
+During this beta the installer and executable are NOT yet digitally signed. For this reason Windows (SmartScreen) and macOS (Gatekeeper) may show a warning such as "unknown publisher": this is normal for unsigned programs. The executable will be digitally signed when the official version is released. Download the Software only from wolmuti.com: wolmuti is not responsible for copies obtained elsewhere or modified by third parties.
+
+9. INTERNAL STATISTICS AND REPORTS
+a) Every time the Software is installed or updated, on first launch it sends wolmuti an anonymous message used only for our internal statistics (how many installations and on which systems). The message contains: program name and version, previous version in case of an update, operating system (Windows, macOS or Linux), processor architecture and language. The country is the one set in the computer's regional settings: the IP address is not recorded. It contains no identifiers, names, emails or data about your network. You can turn it off in Settings > Statistics.
+b) Daily usage statistics (with a random installation code) are sent only if you turn them on; you can turn them off at any time and ask for their deletion.
+c) The Software periodically checks wolmuti.com for a new version, without sending personal data.
+d) If you send a report from the "Support" section, wolmuti receives the text you write, the name and email you provide (optional), version and operating system and, only if you choose so, the program's error log. We use this data only to reply and improve the Software. For information or deletion requests write to support@wolmuti.com.
+
+10. THIRD-PARTY COMPONENTS
+The Software includes open source components (including noVNC, xterm.js, the Inter and Montserrat fonts, the Go language libraries and the public IEEE vendor registry) distributed under their own licences, which remain in force for those components. The Windows version comes with unmodified copies of PuTTY (MIT licence) and WinSCP (GNU GPL version 3): they are separate programs by their respective authors, with their own licence in the "strumenti-tools" folder. Device icons are read from the devices themselves or chosen by you: the names and trademarks of other products belong to their respective owners. Wolmuti is neither affiliated with them nor endorsed by them. The complete list of components is in the program, under Support > About.
+
+11. CHANGES, UPDATES AND END OF BETA
+wolmuti may change, update, suspend or discontinue the Software or the beta at any time, even without notice, and may update these terms: the new terms will be shown in the program and must be accepted to keep using it. The Software is free: wolmuti has no obligation to provide support, fixes or updates.
+
+12. INDEMNITY
+You agree to hold wolmuti harmless from third-party claims arising from your use of the Software in breach of these terms or of the law.
+
+13. GOVERNING LAW AND JURISDICTION
+These terms are governed by Italian law. Any dispute falls under the jurisdiction of the court of Padua (Italy), unless you are a consumer: in that case the court of your place of residence or domicile has jurisdiction. If any clause is held invalid, the others remain valid. These terms are available in several languages: in case of differences the Italian text prevails.
+
+14. SPECIFIC APPROVAL
+Pursuant to articles 1341 and 1342 of the Italian Civil Code, the user specifically approves the following clauses: 3 (beta version), 4 (no warranty), 5 (limitation of liability), 6 (user responsibility), 8 (code signing), 11 (changes and end of beta), 12 (indemnity), 13 (governing law and jurisdiction).
+
+
+======================================================================
+FRANÇAIS
+======================================================================
+
+WOLMUTI NETWORK SCAN (BÊTA)
+LICENCE D'UTILISATION ET CONDITIONS DE LA VERSION BÊTA
+Version des conditions : 2 - décembre 2026
+
+En installant, en lançant ou en utilisant Wolmuti Network Scan (le « Logiciel »), tu acceptes ces conditions. Si tu ne les acceptes pas, n'installe pas et n'utilise pas le Logiciel.
+
+1. TITULAIRE
+Le Logiciel est développé et distribué sous le nom wolmuti par Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italie, n° de TVA IT04244390284 (« wolmuti », « nous »). Contact : support@wolmuti.com – site : wolmuti.com.
+
+2. LICENCE GRATUITE
+wolmuti t'accorde une licence gratuite, non exclusive, non transférable et révocable pour installer et utiliser le Logiciel, y compris pour ton activité professionnelle ou ton entreprise. Tu ne peux pas vendre, louer ou distribuer le Logiciel comme ton propre produit, ni retirer les références à wolmuti. Le code source est publié pour que chacun puisse vérifier ce que fait le Logiciel : cette publication n'accorde aucun autre droit. Tous les droits non expressément accordés restent à wolmuti.
+
+3. VERSION BÊTA
+Le Logiciel est une version BÊTA, c'est-à-dire une version d'essai encore en développement. Il peut contenir des erreurs, fonctionner autrement que prévu, ralentir ou bloquer l'ordinateur, produire des résultats incomplets ou erronés et causer la perte ou l'altération de données. Utilise-le avec prudence, vérifie toujours les résultats et conserve des copies de sauvegarde de tes données, également sur un support externe.
+
+4. AUCUNE GARANTIE
+Le Logiciel est fourni gratuitement « tel quel » et « selon disponibilité ». Dans les limites maximales permises par la loi, wolmuti ne donne aucune garantie, expresse ou implicite, notamment de fonctionnement sans erreurs ni interruptions, d'adéquation à un usage particulier, de compatibilité avec ton ordinateur, ton réseau, les appareils connectés ou d'autres programmes, ni d'exhaustivité ou d'exactitude des résultats des analyses.
+
+5. LIMITATION DE RESPONSABILITÉ
+Dans les limites maximales permises par la loi, wolmuti, ses titulaires, collaborateurs et fournisseurs ne sont responsables d'aucun dommage, direct ou indirect, découlant de l'installation, de l'utilisation ou de l'impossibilité d'utiliser le Logiciel, notamment : dommages à l'ordinateur, au système d'exploitation ou à d'autres programmes ; dysfonctionnements ou blocages de réseaux, routeurs, imprimantes et autres appareils analysés ou atteints avec les outils intégrés ; perte, altération ou divulgation de données, y compris les fichiers transférés, modifiés ou supprimés sur des appareils distants ; appareils non détectés ou mal identifiés ; manque à gagner, interruption d'activité ou atteinte à l'image. Sont exclus de cette limitation les cas de dol ou de faute lourde et tout autre cas où la responsabilité ne peut être exclue ou limitée par la loi, y compris les droits impératifs reconnus aux consommateurs.
+
+6. RESPONSABILITÉ DE L'UTILISATEUR
+Tu peux utiliser le Logiciel uniquement sur des réseaux et appareils qui t'appartiennent ou pour lesquels tu as l'autorisation de leur titulaire. L'accès non autorisé aux systèmes informatiques d'autrui peut constituer une infraction pénale (entre autres, art. 615-ter du Code pénal italien). Tu es responsable des analyses que tu exécutes, des connexions que tu ouvres, des commandes et des fichiers que tu envoies aux appareils distants, ainsi que du respect des lois, des contrats et des règlements de ton organisation. Avant d'accepter l'identité d'un serveur SSH, vérifie son empreinte. Tu es également responsable de la sécurité de ton ordinateur, de tes identifiants et de tes sauvegardes.
+
+7. DONNÉES DE TON RÉSEAU
+Les résultats des analyses, la liste des appareils, les noms et les notes restent sur ton ordinateur. Les mots de passe et les clés que tu saisis pour te connecter aux appareils servent uniquement à la connexion et ne sont pas enregistrés par le Logiciel. wolmuti ne reçoit ni ne conserve ces données, sauf ce que tu décides de nous envoyer volontairement avec un signalement (point 9).
+
+8. SIGNATURE NUMÉRIQUE DU PROGRAMME
+Pendant cette phase bêta, le programme d'installation et l'exécutable NE sont PAS encore signés numériquement. C'est pourquoi Windows (SmartScreen) et macOS (Gatekeeper) peuvent afficher un avertissement comme « éditeur inconnu » : c'est normal pour les programmes non signés. L'exécutable sera signé numériquement à la sortie de la version officielle. Télécharge le Logiciel uniquement depuis wolmuti.com : wolmuti ne répond pas des copies obtenues ailleurs ou modifiées par des tiers.
+
+9. STATISTIQUES INTERNES ET SIGNALEMENTS
+a) À chaque installation ou mise à jour du Logiciel, au premier lancement, il envoie à wolmuti un message anonyme utilisé uniquement pour nos statistiques internes (combien d'installations et sur quels systèmes). Le message contient : nom et version du programme, version précédente en cas de mise à jour, système d'exploitation (Windows, macOS ou Linux), architecture du processeur et langue. Le pays est celui indiqué dans les réglages régionaux de l'ordinateur : l'adresse IP n'est pas enregistrée. Il ne contient ni identifiants, ni noms, ni e-mails, ni données de ton réseau. Tu peux le désactiver dans Paramètres > Statistiques.
+b) Les statistiques d'utilisation quotidiennes (avec un code aléatoire de l'installation) ne sont envoyées que si tu les actives ; tu peux les désactiver quand tu veux et en demander la suppression.
+c) Le Logiciel vérifie périodiquement sur wolmuti.com si une nouvelle version est disponible, sans envoyer de données personnelles.
+d) Si tu envoies un signalement depuis la section « Assistance », wolmuti reçoit le texte que tu écris, le nom et l'e-mail que tu indiques (facultatifs), la version et le système d'exploitation et, seulement si tu le choisis, le journal des erreurs (log) du programme. Nous utilisons ces données uniquement pour répondre et améliorer le Logiciel. Pour toute information ou pour en demander la suppression, écris à support@wolmuti.com.
+
+10. COMPOSANTS DE TIERS
+Le Logiciel comprend des composants open source (dont noVNC, xterm.js, les polices Inter et Montserrat, les bibliothèques du langage Go et le registre public IEEE des fabricants) distribués avec leurs propres licences, qui restent valables pour ces composants. La version pour Windows est accompagnée, sans modifications, de PuTTY (licence MIT) et de WinSCP (licence GNU GPL version 3) : ce sont des programmes distincts de leurs auteurs respectifs, avec leur propre licence dans le dossier « strumenti-tools ». Les icônes des appareils sont lues sur les appareils eux-mêmes ou choisies par toi : les noms et marques d'autres produits appartiennent à leurs propriétaires respectifs. Wolmuti n'est ni liée à eux ni approuvée par eux. La liste complète des composants se trouve dans le programme, sous Assistance > Informations.
+
+11. MODIFICATIONS, MISES À JOUR ET FIN DE LA BÊTA
+wolmuti peut modifier, mettre à jour, suspendre ou interrompre le Logiciel ou la version bêta à tout moment, même sans préavis, et peut mettre à jour ces conditions : les nouvelles conditions te seront présentées dans le programme et devront être acceptées pour continuer à l'utiliser. Le Logiciel est gratuit : wolmuti n'est pas tenue de fournir assistance, corrections ou mises à jour.
+
+12. GARANTIE CONTRE LES RÉCLAMATIONS
+Tu t'engages à garantir wolmuti contre les réclamations de tiers découlant d'une utilisation du Logiciel de ta part contraire à ces conditions ou à la loi.
+
+13. LOI APPLICABLE ET TRIBUNAL COMPÉTENT
+Ces conditions sont régies par la loi italienne. Tout litige relève du tribunal de Padoue (Italie), sauf si tu es un consommateur : dans ce cas, le tribunal de ton lieu de résidence ou de domicile est compétent. Si une clause s'avère invalide, les autres restent valables. Ces conditions sont disponibles en plusieurs langues : en cas de différences, le texte italien prévaut.
+
+14. APPROBATION SPÉCIFIQUE
+Conformément aux articles 1341 et 1342 du Code civil italien, l'utilisateur déclare approuver spécifiquement les clauses suivantes : 3 (version bêta), 4 (aucune garantie), 5 (limitation de responsabilité), 6 (responsabilité de l'utilisateur), 8 (signature numérique), 11 (modifications et fin de la bêta), 12 (garantie contre les réclamations), 13 (loi applicable et tribunal compétent).
+
+
+======================================================================
+PORTUGUÊS
+======================================================================
+
+WOLMUTI NETWORK SCAN (BETA)
+LICENÇA DE UTILIZAÇÃO E CONDIÇÕES DA VERSÃO BETA
+Versão das condições: 2 - dezembro de 2026
+
+Ao instalar, abrir ou usar o Wolmuti Network Scan (o «Software») aceitas estas condições. Se não as aceitas, não instales nem uses o Software.
+
+1. TITULAR
+O Software é desenvolvido e distribuído com o nome wolmuti por Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Itália, NIF/IVA IT04244390284 («wolmuti», «nós»). Contactos: support@wolmuti.com – site: wolmuti.com.
+
+2. LICENÇA GRATUITA
+A wolmuti concede-te uma licença gratuita, não exclusiva, não transmissível e revogável para instalar e usar o Software, também na tua atividade profissional ou empresarial. Não podes vender, alugar ou distribuir o Software como produto teu, nem retirar as referências à wolmuti. O código-fonte é publicado para que qualquer pessoa possa verificar o que o Software faz: a publicação não concede outros direitos. Todos os direitos não concedidos expressamente pertencem à wolmuti.
+
+3. VERSÃO BETA
+O Software é uma versão BETA, ou seja, uma versão de teste ainda em desenvolvimento. Pode conter erros, funcionar de modo diferente do previsto, tornar lento ou bloquear o computador, produzir resultados incompletos ou errados e causar a perda ou a danificação de dados. Usa-o com prudência, verifica sempre os resultados e guarda cópias de segurança dos teus dados, também num suporte externo.
+
+4. NENHUMA GARANTIA
+O Software é fornecido gratuitamente «tal como está» e «conforme disponível». Nos limites máximos permitidos por lei, a wolmuti não dá qualquer garantia, expressa ou implícita, incluindo garantias de funcionamento sem erros ou interrupções, de adequação a um fim específico, de compatibilidade com o teu computador, com a tua rede, com os dispositivos ligados ou com outros programas, e de integridade ou exatidão dos resultados das análises.
+
+5. LIMITAÇÃO DE RESPONSABILIDADE
+Nos limites máximos permitidos por lei, a wolmuti, os seus titulares, colaboradores e fornecedores não são responsáveis por qualquer dano, direto ou indireto, resultante da instalação, da utilização ou da impossibilidade de usar o Software, incluindo a título de exemplo: danos no computador, no sistema operativo ou noutros programas; mau funcionamento ou bloqueio de redes, routers, impressoras e outros dispositivos analisados ou alcançados com as ferramentas integradas; perda, alteração ou divulgação de dados, incluindo os ficheiros transferidos, modificados ou eliminados em dispositivos remotos; dispositivos não detetados ou identificados de forma errada; lucros cessantes, interrupção da atividade ou danos de imagem. Excetuam-se os casos de dolo ou culpa grave e qualquer outro caso em que a responsabilidade não possa ser excluída ou limitada por lei, incluindo os direitos imperativos reconhecidos aos consumidores.
+
+6. RESPONSABILIDADE DO UTILIZADOR
+Só podes usar o Software em redes e dispositivos teus ou para os quais tenhas autorização do respetivo titular. O acesso não autorizado a sistemas informáticos alheios pode constituir crime (entre outros, art. 615-ter do Código Penal italiano). És responsável pelas análises que executas, pelas ligações que abres, pelos comandos e ficheiros que envias aos dispositivos remotos e pelo cumprimento das leis, dos contratos e dos regulamentos da tua organização. Antes de aceitares a identidade de um servidor SSH, verifica a sua impressão digital. És também responsável pela segurança do teu computador, das tuas credenciais e das cópias de segurança.
+
+7. DADOS DA TUA REDE
+Os resultados das análises, a lista dos dispositivos, os nomes e as notas ficam no teu computador. As palavras-passe e as chaves que introduzes para te ligares aos dispositivos servem só para a ligação e não são guardadas pelo Software. A wolmuti não recebe nem conserva estes dados, exceto o que decidires enviar-nos voluntariamente numa mensagem (ponto 9).
+
+8. ASSINATURA DIGITAL DO PROGRAMA
+Nesta fase beta, o programa de instalação e o executável ainda NÃO estão assinados digitalmente. Por isso, o Windows (SmartScreen) e o macOS (Gatekeeper) podem mostrar um aviso como «editor desconhecido»: é normal nos programas não assinados. O executável será assinado digitalmente com a saída da versão oficial. Transfere o Software só do site wolmuti.com: a wolmuti não responde por cópias obtidas noutras fontes ou modificadas por terceiros.
+
+9. ESTATÍSTICAS INTERNAS E MENSAGENS
+a) Sempre que o Software é instalado ou atualizado, no primeiro arranque envia à wolmuti uma mensagem anónima usada só para as nossas estatísticas internas (quantas instalações e em que sistemas). A mensagem contém: nome e versão do programa, versão anterior em caso de atualização, sistema operativo (Windows, macOS ou Linux), arquitetura do processador e idioma. O país é o indicado nas definições regionais do computador: o endereço IP não é registado. Não contém códigos de identificação, nomes, e-mails ou dados da tua rede. Podes desativá-la em Definições > Estatísticas.
+b) As estatísticas de utilização diárias (com um código aleatório da instalação) só são enviadas se as ativares; podes desativá-las quando quiseres e pedir a sua eliminação.
+c) O Software verifica periodicamente no site wolmuti.com se há uma nova versão, sem enviar dados pessoais.
+d) Se enviares uma mensagem na secção «Assistência», a wolmuti recebe o texto que escreves, o nome e o e-mail que indicas (facultativos), a versão e o sistema operativo e, só se o escolheres, o registo de erros (log) do programa. Usamos estes dados só para responder e melhorar o Software. Para informações ou para pedir a sua eliminação, escreve para support@wolmuti.com.
+
+10. COMPONENTES DE TERCEIROS
+O Software inclui componentes open source (entre os quais noVNC, xterm.js, os tipos de letra Inter e Montserrat, as bibliotecas da linguagem Go e o registo público IEEE dos fabricantes) distribuídos com as respetivas licenças, que continuam válidas para esses componentes. Na versão para Windows estão incluídos, sem modificações, o PuTTY (licença MIT) e o WinSCP (licença GNU GPL versão 3): são programas separados dos respetivos autores, com licença própria na pasta «strumenti-tools». Os ícones dos dispositivos são lidos dos próprios dispositivos ou escolhidos por ti: os nomes e as marcas de outros produtos pertencem aos respetivos titulares. A Wolmuti não está ligada a eles nem é aprovada por eles. A lista completa dos componentes está no programa, em Assistência > Informações.
+
+11. ALTERAÇÕES, ATUALIZAÇÕES E FIM DA BETA
+A wolmuti pode modificar, atualizar, suspender ou interromper o Software ou a versão beta em qualquer momento, mesmo sem aviso prévio, e pode atualizar estas condições: as novas condições ser-te-ão mostradas no programa e terão de ser aceites para continuares a usá-lo. O Software é gratuito: a wolmuti não é obrigada a prestar assistência, correções ou atualizações.
+
+12. INDEMNIZAÇÃO
+Comprometes-te a manter a wolmuti indemne de pretensões de terceiros resultantes de uma utilização do Software contrária a estas condições ou à lei.
+
+13. LEI APLICÁVEL E FORO
+Estas condições são regidas pela lei italiana. Para qualquer litígio é competente o foro de Pádua (Itália), exceto se fores consumidor: nesse caso é competente o foro do teu local de residência ou domicílio. Se uma cláusula for inválida, as outras continuam válidas. Estas condições estão disponíveis em vários idiomas: em caso de diferenças prevalece o texto italiano.
+
+14. APROVAÇÃO ESPECÍFICA
+Nos termos dos artigos 1341.º e 1342.º do Código Civil italiano, o utilizador declara aprovar especificamente as seguintes cláusulas: 3 (versão beta), 4 (nenhuma garantia), 5 (limitação de responsabilidade), 6 (responsabilidade do utilizador), 8 (assinatura digital), 11 (alterações e fim da beta), 12 (indemnização), 13 (lei aplicável e foro).
+
+
+======================================================================
+ESPAÑOL
+======================================================================
+
+WOLMUTI NETWORK SCAN (BETA)
+LICENCIA DE USO Y CONDICIONES DE LA VERSIÓN BETA
+Versión de las condiciones: 2 - diciembre de 2026
+
+Al instalar, iniciar o usar Wolmuti Network Scan (el «Software») aceptas estas condiciones. Si no las aceptas, no instales ni uses el Software.
+
+1. TITULAR
+El Software es desarrollado y distribuido con el nombre wolmuti por Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italia, NIF-IVA IT04244390284 («wolmuti», «nosotros»). Contacto: support@wolmuti.com – sitio: wolmuti.com.
+
+2. LICENCIA GRATUITA
+wolmuti te concede una licencia gratuita, no exclusiva, intransferible y revocable para instalar y usar el Software, también para tu actividad profesional o empresarial. No puedes vender, alquilar ni distribuir el Software como producto tuyo, ni quitar las referencias a wolmuti. El código fuente se publica para que cualquiera pueda comprobar qué hace el Software: la publicación no concede otros derechos. Todos los derechos no concedidos expresamente quedan reservados a wolmuti.
+
+3. VERSIÓN BETA
+El Software es una versión BETA, es decir, una versión de prueba todavía en desarrollo. Puede contener errores, funcionar de forma distinta a la prevista, ralentizar o bloquear el ordenador, producir resultados incompletos o erróneos y causar la pérdida o el daño de datos. Úsalo con prudencia, comprueba siempre los resultados y conserva copias de seguridad de tus datos, también en un soporte externo.
+
+4. SIN GARANTÍA
+El Software se proporciona gratuitamente «tal cual» y «según disponibilidad». En la medida máxima permitida por la ley, wolmuti no ofrece ninguna garantía, expresa o implícita, incluidas las garantías de funcionamiento sin errores ni interrupciones, de idoneidad para un fin concreto, de compatibilidad con tu ordenador, tu red, los dispositivos conectados u otros programas, y de integridad o exactitud de los resultados de los análisis.
+
+5. LIMITACIÓN DE RESPONSABILIDAD
+En la medida máxima permitida por la ley, wolmuti, sus titulares, colaboradores y proveedores no son responsables de ningún daño, directo o indirecto, derivado de la instalación, del uso o de la imposibilidad de usar el Software, incluidos a título de ejemplo: daños en el ordenador, el sistema operativo u otros programas; fallos o bloqueos de redes, routers, impresoras y otros dispositivos analizados o alcanzados con las herramientas integradas; pérdida, alteración o divulgación de datos, incluidos los archivos transferidos, modificados o eliminados en dispositivos remotos; dispositivos no detectados o identificados de forma errónea; lucro cesante, interrupción de la actividad o daños de imagen. Quedan a salvo los casos de dolo o culpa grave y cualquier otro caso en que la responsabilidad no pueda excluirse o limitarse por ley, incluidos los derechos irrenunciables reconocidos a los consumidores.
+
+6. RESPONSABILIDAD DEL USUARIO
+Puedes usar el Software solo en redes y dispositivos tuyos o para los que tengas la autorización de su titular. El acceso no autorizado a sistemas informáticos ajenos puede constituir delito (entre otros, art. 615-ter del Código Penal italiano). Tú eres responsable de los análisis que ejecutas, de las conexiones que abres, de las órdenes y archivos que envías a los dispositivos remotos y del cumplimiento de las leyes, los contratos y los reglamentos de tu organización. Antes de aceptar la identidad de un servidor SSH, comprueba su huella. También eres responsable de la seguridad de tu ordenador, de tus credenciales y de las copias de seguridad.
+
+7. DATOS DE TU RED
+Los resultados de los análisis, la lista de dispositivos, los nombres y las notas se quedan en tu ordenador. Las contraseñas y claves que introduces para conectarte a los dispositivos sirven solo para la conexión y el Software no las guarda. wolmuti no recibe ni conserva estos datos, salvo lo que decidas enviarnos voluntariamente con un mensaje (punto 9).
+
+8. FIRMA DIGITAL DEL PROGRAMA
+En esta fase beta el programa de instalación y el ejecutable todavía NO están firmados digitalmente. Por eso Windows (SmartScreen) y macOS (Gatekeeper) pueden mostrar un aviso como «editor desconocido»: es normal en los programas sin firmar. El ejecutable se firmará digitalmente con la salida de la versión oficial. Descarga el Software solo del sitio wolmuti.com: wolmuti no responde de copias obtenidas de otras fuentes o modificadas por terceros.
+
+9. ESTADÍSTICAS INTERNAS Y MENSAJES
+a) Cada vez que el Software se instala o se actualiza, en el primer inicio envía a wolmuti un mensaje anónimo usado solo para nuestras estadísticas internas (cuántas instalaciones y en qué sistemas). El mensaje contiene: nombre y versión del programa, versión anterior en caso de actualización, sistema operativo (Windows, macOS o Linux), arquitectura del procesador e idioma. El país es el indicado en la configuración regional del ordenador: la dirección IP no se registra. No contiene códigos identificativos, nombres, correos ni datos de tu red. Puedes desactivarlo en Ajustes > Estadísticas.
+b) Las estadísticas de uso diarias (con un código aleatorio de la instalación) se envían solo si las activas tú; puedes desactivarlas cuando quieras y pedir su eliminación.
+c) El Software comprueba periódicamente en el sitio wolmuti.com si hay una nueva versión, sin enviar datos personales.
+d) Si envías un mensaje desde la sección «Asistencia», wolmuti recibe el texto que escribes, el nombre y el correo que indicas (opcionales), la versión y el sistema operativo y, solo si lo eliges, el registro de errores (log) del programa. Usamos estos datos solo para responder y mejorar el Software. Para información o para pedir su eliminación escribe a support@wolmuti.com.
+
+10. COMPONENTES DE TERCEROS
+El Software incluye componentes de código abierto (entre ellos noVNC, xterm.js, los tipos de letra Inter y Montserrat, las bibliotecas del lenguaje Go y el registro público IEEE de fabricantes) distribuidos con sus propias licencias, que siguen siendo válidas para esos componentes. La versión para Windows incluye, sin modificaciones, PuTTY (licencia MIT) y WinSCP (licencia GNU GPL versión 3): son programas separados de sus respectivos autores, con licencia propia en la carpeta «strumenti-tools». Los iconos de los dispositivos se leen de los propios dispositivos o los eliges tú: los nombres y marcas de otros productos pertenecen a sus respectivos titulares. Wolmuti no está vinculada a ellos ni aprobada por ellos. La lista completa de los componentes está en el programa, en Asistencia > Información.
+
+11. CAMBIOS, ACTUALIZACIONES Y FIN DE LA BETA
+wolmuti puede modificar, actualizar, suspender o interrumpir el Software o la versión beta en cualquier momento, incluso sin previo aviso, y puede actualizar estas condiciones: las nuevas condiciones se te mostrarán en el programa y habrá que aceptarlas para seguir usándolo. El Software es gratuito: wolmuti no está obligada a ofrecer asistencia, correcciones ni actualizaciones.
+
+12. INDEMNIDAD
+Te comprometes a mantener indemne a wolmuti frente a reclamaciones de terceros derivadas de un uso tuyo del Software contrario a estas condiciones o a la ley.
+
+13. LEY APLICABLE Y FUERO
+Estas condiciones se rigen por la ley italiana. Para cualquier controversia es competente el fuero de Padua (Italia), salvo que seas consumidor: en ese caso es competente el fuero de tu lugar de residencia o domicilio. Si una cláusula resulta inválida, las demás siguen siendo válidas. Estas condiciones están disponibles en varios idiomas: en caso de diferencias prevalece el texto italiano.
+
+14. APROBACIÓN ESPECÍFICA
+Conforme a los artículos 1341 y 1342 del Código Civil italiano, el usuario declara aprobar específicamente las siguientes cláusulas: 3 (versión beta), 4 (sin garantía), 5 (limitación de responsabilidad), 6 (responsabilidad del usuario), 8 (firma digital), 11 (cambios y fin de la beta), 12 (indemnidad), 13 (ley aplicable y fuero).

@@ -9,7 +9,7 @@ export const openURL = guard((url) => api('POST', '/api/open', { url }));
 export const launch = guard(async (program, host, port, user = '') => { await api('POST', '/api/launch', { program, host, port: +port, user }); });
 export const wake = guard(async (mac, opt = {}) => {
   const sent = await api('POST', '/api/wake', { mac, ...opt });
-  toast(t('Pacchetto di accensione inviato a ', 'Wake-up packet sent to ') + sent.join(', '));
+  toast(t('actions.wake_up_packet_sent_to') + sent.join(', '));
 });
 const program = (protocol) => app.state.programs.filter((p) => p.protocol === protocol && p.path);
 
@@ -30,24 +30,24 @@ export function portAction(x, p) {
 export async function rdp(x, port = 3389) {
   const p = program('rdp')[0];
   if (p) return launch(p.id, x.ip, port);
-  toast(t('Nessun programma per il desktop remoto trovato. Installalo o indicane il percorso in Impostazioni.', 'No remote desktop program found. Install one or set its path in Settings.'), true);
+  toast(t('actions.no_remote_desktop_program_found_install'), true);
 }
 
 export function shares(x) {
-  return dialog(t('Cartelle condivise di ', 'Shared folders of ') + x.ip, (close) => {
+  return dialog(t('actions.shared_folders_of') + x.ip, (close) => {
     const user = h('input', { autocomplete: 'off' }), pass = h('input', { type: 'password', autocomplete: 'off' }), out = h('div');
     const load = async () => {
-      fill(out, h('p.muted', {}, t('Lettura in corso…', 'Reading…')));
+      fill(out, h('p.muted', {}, t('actions.reading')));
       try {
         const l = await api('POST', '/api/shares', { host: x.ip, user: user.value.trim(), password: pass.value });
-        fill(out, l.length ? h('div', {}, l.map((n) => h('div.row', {}, h('span.tag.mono', {}, n)))) : h('p.muted', {}, t('Nessuna condivisione.', 'No shares.')));
+        fill(out, l.length ? h('div', {}, l.map((n) => h('div.row', {}, h('span.tag.mono', {}, n)))) : h('p.muted', {}, t('actions.no_shares')));
       } catch (e) { fill(out, h('div.note.bad', {}, errText(e))); }
     };
-    return [h('p.muted', {}, t('Lascia vuoto per accedere come ospite.', 'Leave empty to connect as guest.')),
-      h('div.grid', {}, field(t('Utente', 'User'), user), field('Password', pass)), out,
-      h('div.foot', {}, h('button', { type: 'button', onclick: () => close() }, t('Chiudi', 'Close')),
-        h('button', { type: 'button', onclick: () => openURL(`smb://${x.ip}/`) }, t('Apri nel gestore file', 'Open in file manager')),
-        h('button.primary', { onclick: load }, t('Elenca', 'List')))];
+    return [h('p.muted', {}, t('actions.leave_empty_to_connect_as_guest')),
+      h('div.grid', {}, field(t('actions.user'), user), field(t('actions.password'), pass)), out,
+      h('div.foot', {}, h('button', { type: 'button', onclick: () => close() }, t('actions.close')),
+        h('button', { type: 'button', onclick: () => openURL(`smb://${x.ip}/`) }, t('actions.open_in_file_manager')),
+        h('button.primary', { onclick: load }, t('actions.list')))];
   });
 }
 
@@ -58,21 +58,21 @@ export function actionsFor(x, editDevice) {
   const name = displayName(x);
   const ssh = () => connect('ssh', { host: x.ip, port: at('SSH', 22), name });
   return [
-    x.ip && { icon: 'globe', text: t('Apri nel browser', 'Open in browser'), run: () => openURL(web?.url || `http://${x.ip}/`), hot: !!web },
-    x.ip && { icon: 'term', text: t('Terminale SSH', 'SSH terminal'), run: ssh, hot: !!has('SSH') },
-    x.ip && { icon: 'folder', text: t('File SFTP', 'SFTP files'), run: () => connect('sftp', { host: x.ip, port: at('SSH', 22), name }), hot: !!has('SSH') },
-    x.ip && { icon: 'screen', text: t('Schermo VNC', 'VNC screen'), run: () => connect('vnc', { host: x.ip, port: at('VNC', 5900), name }), hot: !!has('VNC') },
-    x.ip && { icon: 'computer', text: t('Desktop remoto RDP', 'RDP remote desktop'), run: () => rdp(x, at('RDP', 3389)), hot: !!has('RDP') },
+    x.ip && { icon: 'globe', text: t('actions.open_in_browser'), run: () => openURL(web?.url || `http://${x.ip}/`), hot: !!web },
+    x.ip && { icon: 'term', text: t('actions.ssh_terminal'), run: ssh, hot: !!has('SSH') },
+    x.ip && { icon: 'folder', text: t('actions.sftp_files'), run: () => connect('sftp', { host: x.ip, port: at('SSH', 22), name }), hot: !!has('SSH') },
+    x.ip && { icon: 'screen', text: t('actions.vnc_screen'), run: () => connect('vnc', { host: x.ip, port: at('VNC', 5900), name }), hot: !!has('VNC') },
+    x.ip && { icon: 'computer', text: t('actions.rdp_remote_desktop'), run: () => rdp(x, at('RDP', 3389)), hot: !!has('RDP') },
     x.ip && { icon: 'term', text: 'Telnet', run: () => connect('telnet', { host: x.ip, port: at('Telnet', 23), name }), hot: !!has('Telnet') },
-    x.ip && { icon: 'folder', text: t('Cartelle condivise', 'Shared folders'), run: () => shares(x), hot: !!has('SMB') },
+    x.ip && { icon: 'folder', text: t('actions.shared_folders'), run: () => shares(x), hot: !!has('SMB') },
     '-',
-    x.mac && { icon: 'wake', text: t('Accendi (WoL)', 'Wake up (WoL)'), run: () => wake(x.mac), hot: true },
+    x.mac && { icon: 'wake', text: t('actions.wake_up_wol'), run: () => wake(x.mac), hot: true },
     x.ip && { icon: 'pulse', text: 'Ping', run: () => app.go('tools', { tool: 'ping', host: x.ip }), hot: true },
     x.ip && { icon: 'route', text: 'Traceroute', run: () => app.go('tools', { tool: 'trace', host: x.ip }), hot: true },
-    x.ip && { icon: 'ports', text: t('Scansione porte', 'Port scan'), run: () => app.go('tools', { tool: 'ports', host: x.ip }), hot: true },
+    x.ip && { icon: 'ports', text: t('actions.port_scan'), run: () => app.go('tools', { tool: 'ports', host: x.ip }), hot: true },
     '-',
-    x.ip && { icon: 'copy', text: t('Copia IP', 'Copy IP'), run: () => copy(x.ip) },
-    x.mac && { icon: 'copy', text: t('Copia MAC', 'Copy MAC'), run: () => copy(x.mac) },
-    editDevice && { icon: 'edit', text: t('Nome, note e tag', 'Name, notes and tags'), run: editDevice },
+    x.ip && { icon: 'copy', text: t('actions.copy_ip'), run: () => copy(x.ip) },
+    x.mac && { icon: 'copy', text: t('actions.copy_mac'), run: () => copy(x.mac) },
+    editDevice && { icon: 'edit', text: t('actions.name_notes_and_tags'), run: editDevice },
   ].filter(Boolean);
 }

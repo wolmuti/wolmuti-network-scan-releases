@@ -1,4 +1,4 @@
-// Universal Network Scan: network scanner with integrated remote tools.
+// Wolmuti Network Scan: network scanner with integrated remote tools.
 package main
 
 import (
@@ -37,20 +37,30 @@ var webFiles embed.FS
 //go:embed docs/pdf
 var manuals embed.FS
 
-//go:embed legal/LICENZA-IT.txt
-var termsIT string
+//go:embed legal/??.txt
+var legal embed.FS
 
-//go:embed legal/LICENSE-EN.txt
-var termsEN string
+//go:embed licenses
+var licenses embed.FS
+
+// termsTexts returns the licence in every language.
+func termsTexts() map[string]string {
+	m := map[string]string{}
+	for _, l := range server.Languages {
+		b, _ := legal.ReadFile("legal/" + l + ".txt")
+		m[l] = string(b)
+	}
+	return m
+}
 
 // version is set at build time with -ldflags "-X main.version=...".
 var version = "0.0.0-dev"
 
-const usage = `Universal Network Scan %s BETA - by wolmuti - support@wolmuti.com
+const usage = `Wolmuti Network Scan %s BETA - support@wolmuti.com
 
   universal-network-scan                    open the application
   universal-network-scan scan RANGE         scan from the command line
-        -profile fast|standard|deep  -format table|csv|json  -lang it|en
+        -profile fast|standard|deep  -format table|csv|json  -lang it|en|fr|pt|es
   universal-network-scan listen             list the devices heard on the network,
                                             also those with another IP class
         -interface NAME  -time SECONDS  -full  -ranges RANGE  -format table|json
@@ -98,12 +108,16 @@ func main() {
 	}
 }
 
-// webRoot merges the interface with the manuals.
-type webRoot struct{ web, docs fs.FS }
+// webRoot merges the interface with the manuals and the licences of the
+// components.
+type webRoot struct{ web, docs, notices fs.FS }
 
 func (r webRoot) Open(name string) (fs.File, error) {
 	if strings.HasPrefix(name, "manuals/") {
 		return r.docs.Open(strings.TrimPrefix(name, "manuals/"))
+	}
+	if strings.HasPrefix(name, "licenses/") {
+		return r.notices.Open(strings.TrimPrefix(name, "licenses/"))
 	}
 	return r.web.Open(name)
 }
@@ -153,10 +167,11 @@ func runApp(args []string) error {
 	selfupdate.Clean(dir)
 	web, _ := fs.Sub(webFiles, "web")
 	docs, _ := fs.Sub(manuals, "docs/pdf")
-	s, err := server.New(server.Config{Version: version, Dir: dir, Web: webRoot{web, docs},
+	notices, _ := fs.Sub(licenses, "licenses")
+	s, err := server.New(server.Config{Version: version, Dir: dir, Web: webRoot{web, docs, notices},
 		Token:    resume.Token,
 		Defaults: server.Settings{Profile: "standard", SNMPCommunity: "public", InstallStats: true},
-		Terms:    map[string]string{"it": termsIT, "en": termsEN}})
+		Terms:    termsTexts()})
 	if err != nil {
 		return err
 	}
@@ -320,7 +335,8 @@ func runScan(args []string) error {
 		e.SetIndent("", "  ")
 		return e.Encode(hosts)
 	case "csv":
-		return server.WriteCSV(os.Stdout, *lang, hosts, nil)
+		web, _ := fs.Sub(webFiles, "web")
+		return server.WriteCSV(os.Stdout, server.ReadTexts(web, *lang), hosts, nil)
 	}
 	fmt.Printf("%-16s %-18s %-24s %-28s %s\n", "IP", "MAC", "NAME", "VENDOR", "PORTS")
 	for _, h := range hosts {

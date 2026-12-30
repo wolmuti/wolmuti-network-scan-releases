@@ -11,6 +11,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"unscan/internal/store"
@@ -22,10 +23,14 @@ const (
 	maxFile    = 1 << 30
 )
 
-// extract writes the files of a .zip or .tar.gz below top into dir.
+// extract writes the files of a .zip or .tar.gz below top into dir. The top
+// *.app stands for the only app in the package, whatever its name is.
 func extract(file, top, dir string) error {
 	write := func(name string, mode fs.FileMode, r io.Reader) error {
-		rel, ok := strings.CutPrefix(name, top+"/")
+		first, rel, ok := strings.Cut(name, "/")
+		if first != top && (top != "*.app" || !strings.HasSuffix(first, ".app")) {
+			return nil
+		}
 		if !ok || rel == "" || strings.HasSuffix(rel, "/") {
 			return nil
 		}
@@ -212,7 +217,9 @@ func Clean(dataDir string) {
 	// Not the whole folder, which may hold other files of the user.
 	old, _ := filepath.Glob(filepath.Join(i.dir, "*"+oldSuffix))
 	tools, _ := filepath.Glob(filepath.Join(i.dir, "strumenti-tools", "*", "*"+oldSuffix))
-	for _, f := range append(old, tools...) {
+	// The manuals up to 0.1.0-beta.5, under the previous name of the program.
+	manuals := []string{filepath.Join(i.dir, "Manuale-Universal-Network-Scan-BETA-ITA.pdf"), filepath.Join(i.dir, "User-Guide-Universal-Network-Scan-BETA-ENG.pdf")}
+	for _, f := range slices.Concat(old, tools, manuals) {
 		os.Remove(f)
 	}
 }

@@ -1,0 +1,20 @@
+[
+ {"name": "Go", "version": "1.27.5", "author": "The Go Authors", "licence": "BSD-3-Clause", "origin": "https://go.dev"},
+ {"name": "golang.org/x/crypto", "version": "0.62.0", "author": "The Go Authors", "licence": "BSD-3-Clause", "origin": "https://pkg.go.dev/golang.org/x/crypto"},
+ {"name": "golang.org/x/net", "version": "0.65.0", "author": "The Go Authors", "licence": "BSD-3-Clause", "origin": "https://pkg.go.dev/golang.org/x/net"},
+ {"name": "golang.org/x/sys", "version": "0.51.0", "author": "The Go Authors", "licence": "BSD-3-Clause", "origin": "https://pkg.go.dev/golang.org/x/sys"},
+ {"name": "github.com/gorilla/websocket", "version": "1.5.3", "author": "The Gorilla WebSocket Authors", "licence": "BSD-2-Clause", "origin": "https://github.com/gorilla/websocket"},
+ {"name": "github.com/hirochachacha/go-smb2", "version": "1.1.0", "author": "Hiroshi Ioka", "licence": "BSD-2-Clause", "origin": "https://github.com/hirochachacha/go-smb2"},
+ {"name": "github.com/geoffgarside/ber", "version": "1.1.0", "author": "The Go Authors, Geoff Garside", "licence": "BSD-3-Clause", "origin": "https://github.com/geoffgarside/ber"},
+ {"name": "github.com/pkg/sftp", "version": "1.13.13", "author": "Dave Cheney", "licence": "BSD-2-Clause", "origin": "https://github.com/pkg/sftp"},
+ {"name": "github.com/kr/fs", "version": "0.1.0", "author": "The Go Authors", "licence": "BSD-3-Clause", "origin": "https://github.com/kr/fs"},
+ {"name": "noVNC", "version": "1.7.0", "author": "The noVNC authors", "licence": "MPL-2.0", "origin": "https://github.com/novnc/noVNC"},
+ {"name": "pako (noVNC)", "version": "1.0.3", "author": "Vitaly Puzrin, Andrei Tuputcyn", "licence": "MIT, Zlib", "origin": "https://github.com/nodeca/pako"},
+ {"name": "xterm.js", "version": "6.0.0", "author": "The xterm.js authors", "licence": "MIT", "origin": "https://github.com/xtermjs/xterm.js"},
+ {"name": "xterm.js fit addon", "version": "0.11.0", "author": "The xterm.js authors", "licence": "MIT", "origin": "https://github.com/xtermjs/xterm.js"},
+ {"name": "oui-data (IEEE)", "version": "2.1.86", "author": "silverwind, IEEE Registration Authority", "licence": "BSD-2-Clause", "origin": "https://github.com/silverwind/oui-data"},
+ {"name": "Inter", "version": "4", "author": "The Inter Project Authors", "licence": "SIL OFL 1.1", "origin": "https://github.com/rsms/inter"},
+ {"name": "Montserrat", "version": "9", "author": "The Montserrat Project Authors", "licence": "SIL OFL 1.1", "origin": "https://github.com/JulietaUla/Montserrat"},
+ {"name": "PuTTY (Windows)", "version": "0.85", "author": "Simon Tatham", "licence": "MIT", "origin": "https://www.chiark.greenend.org.uk/~sgtatham/putty/"},
+ {"name": "WinSCP (Windows)", "version": "6.7.2", "author": "Martin Prikryl", "licence": "GPL-3.0", "origin": "https://winscp.net"}
+]

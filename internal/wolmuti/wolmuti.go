@@ -151,7 +151,7 @@ func BuildReport(f Feedback, version string) (Report, error) {
 	default:
 		return Report{}, errors.New("unknown feedback type")
 	}
-	r := Report{Subject: fmt.Sprintf("[Universal Network Scan %s BETA] %s", version, f.Kind)}
+	r := Report{Subject: fmt.Sprintf("[Wolmuti Network Scan %s BETA] %s", version, f.Kind)}
 	r.Text = fmt.Sprintf("Tipo: %s\nNome: %s\nEmail di risposta: %s\nVersione: %s (beta)\nSistema: %s %s\nLingua: %s\n\n%s\n",
 		f.Kind, f.Name, f.Email, version, osName(), runtime.GOARCH, f.Lang, f.Message)
 	if f.WithLog {

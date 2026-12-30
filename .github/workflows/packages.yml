@@ -1,0 +1,56 @@
+# Prova i pacchetti pubblicati nella cartella v<VERSION> su sistemi veri:
+# installazione, avvio, aggiornamento dalla versione precedente, disinstallazione.
+name: Pacchetti
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["v*/**", ".github/workflows/packages.yml"]
+permissions:
+  contents: read
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, arch: x64 }
+          - { os: windows-2022, arch: x64 }
+          - { os: windows-11-arm, arch: arm64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0, filter: 'blob:none' }
+      - shell: pwsh
+        run: scripts/test-windows.ps1 ${{ matrix.arch }}
+      - name: Controllo antivirus (Microsoft Defender)
+        if: matrix.arch == 'x64'
+        shell: pwsh
+        run: |
+          $v = Get-Content VERSION
+          $mp = (Get-ChildItem "$env:ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe" -ErrorAction SilentlyContinue | Select-Object -Last 1).FullName
+          if (!$mp) { $mp = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" }
+          & $mp -SignatureUpdate
+          & $mp -Scan -ScanType 3 -File "$pwd\v$v" -DisableRemediation
+          if ($LASTEXITCODE) { throw "Defender: $LASTEXITCODE" }
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0, filter: 'blob:none' }
+      - run: scripts/test-macos.sh
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, arch: x64 }
+          - { os: ubuntu-24.04-arm, arch: arm64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0, filter: 'blob:none' }
+      - run: scripts/test-linux.sh ${{ matrix.arch }}

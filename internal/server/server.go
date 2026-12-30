@@ -124,6 +124,7 @@ func (s *Server) Handler(addr net.Addr) http.Handler {
 	mux.HandleFunc("POST /api/scan", s.postScan)
 	mux.HandleFunc("POST /api/scan/stop", func(w http.ResponseWriter, r *http.Request) { s.stopScan(); reply(w, true) })
 	mux.HandleFunc("GET /api/export", s.getExport)
+	mux.HandleFunc("GET /api/export/all", s.exportAll)
 	mux.HandleFunc("PUT /api/settings", s.putSettings)
 	mux.HandleFunc("POST /api/devices", s.postDevice)
 	mux.HandleFunc("PUT /api/devices/{id}", s.putDevice)
@@ -160,12 +161,12 @@ func (s *Server) guard(next http.Handler) http.Handler {
 			// a redirect chain that another program started.
 			h.Set("Content-Type", "text/html; charset=utf-8")
 			h.Set("Refresh", "0; url=/")
-			io.WriteString(w, "<!doctype html><title>Universal Network Scan</title>")
+			io.WriteString(w, "<!doctype html><title>Wolmuti Network Scan</title>")
 			return
 		}
 		c, err := r.Cookie(cookieName)
 		if err != nil || !equal(c.Value, s.token) {
-			http.Error(w, "Open Universal Network Scan from its icon. / Apri Universal Network Scan dalla sua icona.", http.StatusUnauthorized)
+			http.Error(w, "Open Wolmuti Network Scan from its icon. / Apri Wolmuti Network Scan dalla sua icona. / Ouvre Wolmuti Network Scan depuis son icône. / Abre o Wolmuti Network Scan pelo ícone. / Abre Wolmuti Network Scan desde su icono.", http.StatusUnauthorized)
 			return
 		}
 		if o := r.Header.Get("Origin"); o != "" && o != "http://"+r.Host {

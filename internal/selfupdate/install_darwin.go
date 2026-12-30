@@ -8,8 +8,6 @@ import (
 	"strings"
 )
 
-const appName = "Universal Network Scan.app"
-
 func locate() (installation, error) {
 	exe, err := os.Executable()
 	if err != nil {
@@ -33,7 +31,7 @@ func locate() (installation, error) {
 		}
 		defer os.RemoveAll(tmp)
 		next, old := filepath.Join(tmp, "new.app"), filepath.Join(tmp, "old.app")
-		if err := extract(file, appName, next); err != nil {
+		if err := extract(file, "*.app", next); err != nil {
 			return err
 		}
 		if out, err := exec.Command("/usr/bin/codesign", "--verify", "--strict", next).CombinedOutput(); err != nil {

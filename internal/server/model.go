@@ -11,7 +11,7 @@ import (
 
 // Settings are the user preferences.
 type Settings struct {
-	Language      string            `json:"language"` // it, en, "" follows the system
+	Language      string            `json:"language"` // one of Languages, "" follows the system
 	Theme         string            `json:"theme"`    // light, dark, "" follows the system
 	Profile       string            `json:"profile"`
 	Ports         string            `json:"ports"` // extra ports, e.g. "8100,9000-9010"

@@ -1,4 +1,4 @@
-import { t, getLang, errText } from './i18n.js';
+import { t, locale, errText } from './i18n.js';
 
 // h('button.primary', {onclick}, 'Text', child) builds DOM nodes. Strings
 // always become text nodes: names and banners come from the network and must
@@ -27,6 +27,7 @@ const paths = {
   scan: 'M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6M17 3v4h-4M7 21v-4h4', book: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11',
   tool: 'M14.5 6.5a4 4 0 0 1 5-1l-2.6 2.6 1 2 2 1L22 9a4 4 0 0 1-6 4L8 21l-4-4 8-8a4 4 0 0 1 2.500-2.500z', term: 'M4 5h16v14H4zM7.500 9.500l3 2.500-3 2.500M13 15h4',
   chat: 'M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5', gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100',
+  log: 'M4 6h16M4 12h16M4 18h10', video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
   help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.700M12 16.500v.1', power: 'M12 4v8M7 6.500a7 7 0 1 0 10 0',
   star: 'm12 4 2.500 5.200 5.500.700-4 3.900 1 5.600-5-2.700-5 2.700 1-5.600-4-3.900 5.500-.700z', play: 'M7 5v14l12-7z', stop: 'M6 6h12v12H6z', down: 'M12 4v11M7 11l5 5 5-5M5 20h14', up: 'M12 20V8M7 12l5-5 5 5M5 4h14',
   router: 'M4 13h16v6H4zM8 16h.1M12 16h.1M12 13V9M8.500 8a5 5 0 0 1 7 0M6 5.500a8.500 8.500 0 0 1 12 0', printer: 'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z',
@@ -55,7 +56,7 @@ export async function api(method, url, body) {
   const o = { method, headers: { 'X-UNS': '1' } };
   if (body !== undefined) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
   let r;
-  try { r = await fetch(url, o); } catch { throw new Error(t('Il programma non risponde. Riavvialo.', 'The application is not responding. Restart it.')); }
+  try { r = await fetch(url, o); } catch { throw new Error(t('util.the_application_is_not_responding_restart')); }
   const text = await r.text();
   let v; try { v = JSON.parse(text); } catch { v = { error: text || r.statusText }; }
   if (!r.ok) throw Object.assign(new Error(v.error || r.statusText), { status: r.status, data: v });
@@ -86,11 +87,11 @@ export function dialog(title, build) {
 }
 export const confirm = (title, text, action, danger = true) => dialog(title, (close) => [
   h('p', {}, text),
-  h('div.foot', {}, h('button', { type: 'button', onclick: () => close(false) }, t('Annulla', 'Cancel')),
+  h('div.foot', {}, h('button', { type: 'button', onclick: () => close(false) }, t('clients.cancel')),
     h(danger ? 'button.stop' : 'button.primary', { onclick: () => close(true) }, action))]);
 export const prompt = (title, value = '', action = 'OK') => dialog(title, (close) => {
   const i = h('input', { value, autofocus: true, 'aria-label': title });
-  return [i, h('div.foot', {}, h('button', { type: 'button', onclick: () => close() }, t('Annulla', 'Cancel')),
+  return [i, h('div.foot', {}, h('button', { type: 'button', onclick: () => close() }, t('clients.cancel')),
     h('button.primary', { onclick: () => close(i.value.trim()) }, action))];
 });
 
@@ -118,10 +119,10 @@ export function menu(x, y, items) {
 export const field = (label, input, hint) => h('label.field', {}, label, input, hint && h('small', {}, hint));
 export const select = (options, value, onchange, props) => h('select', { onchange: (e) => onchange?.(e.target.value), ...props },
   options.map(([v, l]) => h('option', { value: v, selected: v === value }, l)));
-export const date = (d) => { const x = new Date(d); return x.getFullYear() < 2000 ? '' : x.toLocaleString(getLang() === 'en' ? 'en-GB' : 'it-IT', { dateStyle: 'short', timeStyle: 'short' }); };
-export const size = (n) => { let i = 0; while (n >= 1024 && i < 4) { n /= 1024; i++; } return n.toLocaleString(getLang(), { maximumFractionDigits: i ? 1 : 0 }) + ' ' + ['B', 'KB', 'MB', 'GB', 'TB'][i]; };
-export const num = (n) => n.toLocaleString(getLang());
+export const date = (d) => { const x = new Date(d); return x.getFullYear() < 2000 ? '' : x.toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }); };
+export const size = (n) => { let i = 0; while (n >= 1024 && i < 4) { n /= 1024; i++; } return n.toLocaleString(locale(), { maximumFractionDigits: i ? 1 : 0 }) + ' ' + ['B', 'KB', 'MB', 'GB', 'TB'][i]; };
+export const num = (n) => n.toLocaleString(locale());
 export const ipKey = (ip) => { const p = String(ip).split('.'); return p.length === 4 ? p.reduce((a, b) => a * 256 + +b, 0) : 2 ** 33; };
-export const copy = guard(async (s) => { await navigator.clipboard.writeText(s); toast(t('Copiato: ', 'Copied: ') + s); });
+export const copy = guard(async (s) => { await navigator.clipboard.writeText(s); toast(t('util.copied') + s); });
 export function download(url) { const a = h('a', { href: url, download: '' }); document.body.append(a); a.click(); a.remove(); }
 export const wsURL = (path, q) => `ws://${location.host}${path}?${new URLSearchParams(q || {})}`;

@@ -15,7 +15,7 @@ import (
 
 // TermsVersion grows whenever the licence text changes: every user is then
 // asked to accept it again.
-const TermsVersion = 1
+const TermsVersion = 2
 
 func (s *Server) supportRoutes(mux *http.ServeMux) {
 	// The window calls session at start, with the language it is using.

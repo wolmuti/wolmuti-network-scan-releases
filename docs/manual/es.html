@@ -1,0 +1,191 @@
+<h1>Introducción</h1>
+<div class="box warn"><b>Versión BETA</b> Esta es una versión de prueba gratuita: puede contener errores. El programa se ofrece «tal cual», sin garantías: wolmuti no es responsable de problemas o daños en el ordenador, la red o los datos, dentro de los límites previstos por la ley (ver capítulo 17).</div>
+<p>Wolmuti Network Scan muestra quién está conectado a tu red y te permite llegar a cada dispositivo sin cambiar de programa. Funciona en Windows, macOS y Linux, en italiano, inglés, francés, portugués y español.</p>
+<h2>Qué puedes hacer</h2>
+<ul>
+<li><b>Análisis de la red</b>: dirección IP, dirección MAC, fabricante, nombre, sistema, servicios activos y tiempo de respuesta.</li>
+<li><b>Varios protocolos a la vez</b>: ping (ICMP), ARP, TCP, DNS, NetBIOS, mDNS/Bonjour, LLMNR, UPnP/SSDP, WS-Discovery y SNMP.</li>
+<li><b>Otras clases IP</b>: escucha de la red, para encontrar los dispositivos con una dirección de otra red (capítulo 5).</li>
+<li><b>Herramientas integradas</b>: terminal SSH y Telnet, transferencia de archivos SFTP, pantalla remota VNC.</li>
+<li><b>Programas externos</b>: PuTTY y WinSCP, ya incluidos en la versión Windows, y también FileZilla, VNC Viewer y escritorio remoto si están instalados (capítulo 11).</li>
+<li><b>Icono de cada dispositivo</b>: el que publica el dispositivo o uno elegido por ti.</li>
+<li><b>Encendido a distancia</b> con Wake-on-LAN.</li>
+<li><b>Diagnóstico</b>: ping continuo, traceroute, análisis de puertos, DNS, certificados TLS, SNMP, cálculo de subred, fabricante por MAC.</li>
+<li><b>Clientes y sedes</b>: redes y dispositivos separados para cada cliente, protegidos con contraseña (capítulo 6).</li>
+<li><b>Lista de dispositivos</b> con nombres, notas, etiquetas, favoritos y supervisión.</li>
+<li><b>Exportación</b> en CSV para Excel, informe HTML y JSON, y de todos tus datos en un solo archivo.</li>
+</ul>
+<div class="box"><b>Úsalo solo donde puedas</b> Analiza únicamente redes tuyas o para las que tengas autorización. El acceso no autorizado a sistemas ajenos puede ser delito.</div>
+<p class="small">Los nombres de otros productos se citan solo para indicar la compatibilidad y pertenecen a sus respectivos titulares. Wolmuti no está vinculada a ellos ni aprobada por ellos.</p>
+
+<h1>Instalación</h1>
+<p>Para cada sistema puedes elegir entre la versión <b>instalable</b> y la <b>portátil</b>, que se inicia sin instalar nada, también desde una memoria USB.</p>
+<table><tr><th>Sistema</th><th>Instalable</th><th>Portátil</th></tr>
+<tr><td>Windows 10 y 11 (64 bits)</td><td><code>…_Windows_x64-setup.exe</code><br><code>…_Windows_arm64-setup.exe</code></td><td><code>…_Windows_x64_Portable.zip</code><br><code>…_Windows_arm64_Portable.zip</code></td></tr>
+<tr><td>macOS 13 o posterior</td><td colspan="2"><code>…_macOS_universal.zip</code>: contiene la app para Mac Intel y Apple silicon, para arrastrar a Aplicaciones o iniciar donde está</td></tr>
+<tr><td>Linux</td><td><code>.deb</code> (Ubuntu, Debian, Mint)<br><code>.rpm</code> (Fedora, openSUSE)</td><td><code>…_Linux_x64_Portable.tar.gz</code><br><code>…_Linux_arm64_Portable.tar.gz</code></td></tr></table>
+<p>Elige <b>x64</b> para los ordenadores con procesador Intel o AMD, <b>arm64</b> para los que tienen procesador ARM, como los portátiles Snapdragon o la Raspberry Pi. En Windows lo encuentras en <b>Configuración › Sistema › Información</b>, en «Tipo de sistema».</p>
+<h2>Windows</h2>
+<ol><li>Haz doble clic en el archivo <code>setup.exe</code>, acepta la licencia y sigue los pasos.</li><li>Si aparece «Windows protegió su PC», elige <b>Más información</b> y después <b>Ejecutar de todas formas</b>. El aviso aparece porque el programa aún no está firmado digitalmente: la firma llegará con la versión oficial.</li></ol>
+<p>Para la versión portátil, extrae todo el zip en una carpeta e inicia <code>UniversalNetworkScan.exe</code>. Los datos se quedan en la carpeta <code>dati-data</code> junto al programa: si la borras, los datos van al perfil del usuario.</p>
+<p>El programa se abre en una ventana que usa Microsoft Edge, ya presente en Windows, o Google Chrome.</p>
+<h2>macOS</h2>
+<ol><li>Abre el zip y arrastra <b>Wolmuti Network Scan</b> a Aplicaciones.</li><li>En el primer inicio macOS avisa de que el desarrollador no está verificado. Abre <b>Ajustes del Sistema › Privacidad y seguridad</b> y elige <b>Abrir igualmente</b>.</li><li>Cuando macOS pida acceso a los dispositivos de la red local, elige <b>Permitir</b>: sin este permiso el análisis no encuentra nada.</li></ol>
+<p>Con Chrome, Edge o Brave el programa tiene su propia ventana. Solo con Safari se abre como una pestaña normal.</p>
+<h2>Linux</h2>
+<pre>sudo apt install ./WolmutiNetworkScan_…_Linux_x64.deb      # Ubuntu, Debian, Mint
+sudo dnf install ./WolmutiNetworkScan_…_Linux_x64.rpm      # Fedora
+tar xf WolmutiNetworkScan_…_Linux_x64_Portable.tar.gz   # portátil</pre>
+<p>Para tener su propia ventana hace falta Chrome, Chromium, Edge o Brave; si no, se abre en el navegador predeterminado.</p>
+<h2>Actualizar el programa</h2>
+<p>Cuando sale una nueva versión, al iniciar aparece un aviso arriba. Pulsa <b>Actualizar ahora</b>: el programa descarga la versión de wolmuti.com, la instala y se vuelve a abrir en la misma ventana. Clientes, dispositivos y ajustes se conservan. El mismo botón está en <b>Ajustes › Actualizaciones</b>, junto a <b>Buscar actualizaciones</b>.</p>
+<img src="update">
+<ul><li><b>Windows instalado y paquetes Linux</b>: el sistema pide la autorización de administrador. Si la niegas, o si algo falla, se queda la versión que tienes.</li><li><b>Versiones portátiles</b>: se actualiza la carpeta del programa, sin autorizaciones. La carpeta <code>dati-data</code> no se toca.</li><li><b>macOS</b>: la app debe estar en Aplicaciones o en otra carpeta en la que puedas escribir. Después de la actualización macOS puede volver a pedir acceso a la red local.</li></ul>
+<p>Las sesiones abiertas se cierran y el análisis libre no guardado se pierde: el programa te avisa antes. Solo se instalan los paquetes con la firma electrónica de wolmuti. Las versiones hasta la beta.4 no tienen el botón: descarga la nueva versión de wolmuti.com e instálala encima.</p>
+<p>Hasta la beta.5 el programa se llamaba Universal Network Scan. Después de la actualización cambian el nombre y los iconos, tus datos se quedan donde están.</p>
+<h2>Desinstalar el programa</h2>
+<ul><li><b>Windows</b>: <b>Configuración › Aplicaciones</b>. Se te pregunta si quieres eliminar también tus datos: si eliges No, se conservan para una futura instalación.</li><li><b>macOS</b>: mueve la app a la Papelera.</li><li><b>Linux</b>: <code>sudo apt remove universal-network-scan</code> o <code>sudo dnf remove universal-network-scan</code>.</li><li><b>Portátil</b>: borra la carpeta.</li></ul>
+<p>En macOS y Linux, para eliminar también los datos, borra la carpeta indicada en <b>Ajustes</b>.</p>
+
+<h1>Primer inicio</h1>
+<p>En el primer inicio lee la licencia y las condiciones de la beta, después marca las dos casillas de aceptación. La tercera, sobre las estadísticas diarias, es opcional. La petición vuelve solo si cambian las condiciones.</p>
+<img src="terms">
+<p>El idioma es el del ordenador, si es italiano, inglés, francés, portugués o español; si no, inglés. Puedes cambiarlo ya en esta ventana y después abajo en cada página.</p>
+
+<h1>Análisis de la red</h1>
+<p>A la izquierda está el menú con las funciones. Abajo encuentras la versión, las actualizaciones y el idioma.</p>
+<ol><li>Comprueba el intervalo de arriba. Ya está rellenado con tu red.</li><li>Pulsa <b>Analizar</b>. Los dispositivos aparecen en cuanto se encuentran.</li><li>Haz clic en un dispositivo para ver los detalles a la derecha.</li></ol>
+<img src="scan">
+<h2>Intervalos aceptados</h2>
+<table><tr><th>Ejemplo</th><th>Significado</th></tr><tr><td><code>192.168.1.1-254</code></td><td>Del número 1 al 254 de la misma red</td></tr><tr><td><code>192.168.1.0/24</code></td><td>Toda la red, en formato CIDR</td></tr><tr><td><code>10.0.0.5-10.0.1.20</code></td><td>Entre dos direcciones cualesquiera</td></tr><tr><td><code>192.168.1.10, nas.local</code></td><td>Varios elementos separados por comas, también nombres</td></tr></table>
+<p>El menú <b>Redes de este ordenador</b> inserta el intervalo de otra tarjeta de red. El máximo es de 65 536 direcciones.</p>
+<h2>Profundidad</h2>
+<table><tr><th>Perfil</th><th>Qué hace</th></tr><tr><td>Rápido</td><td>Encuentra los dispositivos y comprueba 5 puertos principales</td></tr><tr><td>Estándar</td><td>Comprueba los puertos más usados, lee nombres, páginas web y SNMP</td></tr><tr><td>A fondo</td><td>Comprueba muchos más puertos y espera más: útil en redes lentas y Wi-Fi</td></tr></table>
+<h2>Leer los resultados</h2>
+<ul><li><b>Punto verde</b>: el dispositivo ha respondido. Gris: es conocido, pero ahora no responde.</li><li><b>nuevo</b>: nunca visto en los análisis anteriores. Comprueba si lo reconoces.</li><li><b>Servicios</b>: los botones de color se abren con un clic. SSH abre el terminal, HTTP el navegador, VNC la pantalla.</li><li><b>MAC privada</b>: los teléfonos y las máquinas virtuales usan a menudo una dirección aleatoria, que no revela el fabricante.</li><li><b>Icono</b>: es el que el dispositivo muestra en su propia página web, como en la pestaña de un navegador. Si no tiene, ves el símbolo del tipo de dispositivo.</li><li><b>Sistema</b>: es una estimación basada en las respuestas recibidas, puede ser errónea.</li></ul>
+<p>Haz clic en el título de una columna para ordenar. El filtro busca en nombre, IP, MAC, fabricante, puertos, notas y etiquetas.</p>
+<h2>Exportar</h2>
+<p><b>Exportar</b> guarda el último análisis en CSV para Excel, en un informe HTML para imprimir o en JSON.</p>
+
+<h1>Otras clases IP y escucha de la red</h1>
+<p>A veces un dispositivo está conectado a tu red, pero tiene una dirección de otra clase: por ejemplo una cámara nueva configurada en <code>192.168.1.108</code> mientras tu red usa <code>10.0.0.x</code>. Un análisis normal no puede alcanzarlo. La <b>escucha de la red</b> lo encuentra por lo que transmite.</p>
+<h2>El aviso durante el análisis</h2>
+<p>Durante los análisis Estándar y A fondo el programa escucha también los anuncios. Si un dispositivo tiene otra clase IP, aparece un aviso sobre la lista: pulsa <b>Mostrar</b>.</p>
+<h2>Buscar las otras clases</h2>
+<ol><li>Pulsa <b>Otras clases IP</b> en la página Análisis, o abre <b>Herramientas › Escucha de red</b>.</li><li>Elige la tarjeta de red y la duración. Una escucha larga encuentra más, porque algunos dispositivos hablan pocas veces.</li><li>Para encontrar también los dispositivos que no se anuncian, marca <b>Captura completa</b>.</li><li>Pulsa <b>Iniciar</b>. Los dispositivos con la indicación <b>otra red</b> tienen otra clase IP.</li></ol>
+<img src="listen">
+<table><tr><th>Modo</th><th>Qué encuentra</th><th>Autorización</th></tr>
+<tr><td>Anuncios</td><td>Quien se presenta a la red: mDNS/Bonjour, UPnP, WS-Discovery, LLMNR, MikroTik, Ubiquiti, Tuya</td><td>Ninguna</td></tr>
+<tr><td>Captura completa</td><td>Lee los paquetes que llegan a la tarjeta. Añade ARP, DHCP, NetBIOS, LLDP y CDP de los switches, VLAN y cualquier otro tráfico IP</td><td>Administrador, se pide en cada inicio</td></tr></table>
+<h2>Diferencias entre los sistemas</h2>
+<table><tr><th>Sistema</th><th>Captura completa</th><th>Pregunta ARP a las redes más usadas</th></tr>
+<tr><td>Windows</td><td>Usa <code>pktmon</code>, presente desde Windows 10 versión 2004. Los resultados llegan cada 6-10 segundos</td><td>No disponible</td></tr>
+<tr><td>macOS</td><td>Usa <code>tcpdump</code>, ya presente. macOS pide la contraseña</td><td>Sí</td></tr>
+<tr><td>Linux</td><td>Integrada. El sistema pide la contraseña con <code>pkexec</code>; si falta, inicia el programa con <code>sudo</code></td><td>Sí</td></tr></table>
+<p>Con la <b>pregunta ARP</b> el programa pregunta quién hay en las redes de la lista, por ejemplo <code>192.168.0.x</code>, <code>192.168.1.x</code> y <code>10.0.0.x</code>: encuentra también los dispositivos silenciosos. Puedes cambiar la lista. La pregunta no asigna direcciones y no modifica la red.</p>
+<h2>Abrir un dispositivo de otra clase</h2>
+<ol><li>Anota la dirección encontrada, por ejemplo <code>192.168.1.108</code>.</li><li>En los ajustes de red del ordenador pon temporalmente una dirección libre de la misma clase, por ejemplo <code>192.168.1.250</code> con máscara <code>255.255.255.0</code>.</li><li>Pulsa el botón <b>Analizar</b> de esa red y abre el dispositivo.</li><li>Dale una dirección de tu red y vuelve a poner el ordenador en automático (DHCP).</li></ol>
+<div class="box"><b>Límites</b> Se encuentran los dispositivos en el mismo cable, switch o Wi-Fi. No se ven los que están detrás de un router o en una VLAN separada. Con un switch, la captura muestra el tráfico dirigido a todos y el de tu ordenador, no el que hay entre otros dos dispositivos. Los paquetes se quedan en el ordenador: el programa solo obtiene de ellos la lista y no los guarda.</div>
+
+<h1>Clientes y sedes</h1>
+<p>Si trabajas en muchas redes, por ejemplo las de distintos clientes, guarda cada cliente con sus sedes. Cada sede tiene sus propias redes, sus dispositivos, las notas y el último análisis. Dos sedes pueden usar las mismas direcciones, como <code>192.168.1.x</code>, sin mezclarse.</p>
+<h2>El análisis libre</h2>
+<p>El programa se abre siempre con un <b>análisis libre</b>, vacío. Sirve para un control rápido: los resultados se quedan solo en memoria y desaparecen cuando cierras el programa. Para conservarlos pulsa <b>Guardar en un cliente</b> y elige una sede, o crea una nueva.</p>
+<h2>Añadir un cliente</h2>
+<ol><li>Abre <b>Clientes y sedes</b> y pulsa <b>Nuevo cliente</b>.</li><li>Escribe el nombre del cliente y de la primera sede, después las redes que analizar. Los botones con <b>+</b> añaden la red a la que está conectado el ordenador.</li><li>Con <b>Añadir sede</b> introduce las otras sedes: oficina, almacén, tienda.</li><li>En <b>Otros datos de la sede</b> puedes indicar la comunidad SNMP, puertos, notas y la dirección que dar al ordenador donde no hay DHCP. Es un recordatorio: el programa no cambia los ajustes del ordenador.</li></ol>
+<img src="client">
+<h2>Trabajar en una sede</h2>
+<p>Pulsa <b>Abrir</b> junto a la sede, o el botón bajo el nombre del programa, que muestra las sedes usadas recientemente. El intervalo ya está rellenado: pulsa <b>Analizar</b>. El nombre del cliente abierto está siempre visible arriba y aparece también en el informe HTML.</p>
+<img src="clients">
+<div class="box"><b>Reconocimiento de la red</b> Después del primer análisis que incluye el router, el programa reconoce la sede por la MAC del router y te propone abrirla. Si está a punto de guardar los dispositivos en el cliente equivocado, te avisa antes.</div>
+<h2>Proteger los datos</h2>
+<p>En <b>Ajustes › Protección de los clientes</b> establece una contraseña: la lista de clientes, los dispositivos, las notas, los análisis y las identidades de los servidores SSH se cifran (AES-256) en este ordenador. La contraseña se pide cuando abres los clientes; el análisis libre funciona también sin ella.</p>
+<div class="box warn"><b>Conserva la contraseña</b> Si la olvidas, los datos no se pueden recuperar. Los archivos que exportas y los iconos de los dispositivos no están cifrados. En un portátil activa también el cifrado del disco: BitLocker, FileVault o LUKS.</div>
+<p>Al eliminar un cliente o una sede se eliminan también sus dispositivos. Las contraseñas de acceso a los equipos nunca se guardan: no las escribas en las notas.</p>
+<h2>Llevarte tus datos</h2>
+<p>En <b>Ajustes › Tus datos</b> pulsa <b>Exportar todos los datos</b>: obtienes un archivo JSON con clientes, sedes, dispositivos, notas y últimos análisis, legible por otros programas. El archivo no está cifrado.</p>
+
+<h1>Acciones sobre un dispositivo</h1>
+<p>Haz clic derecho en un dispositivo, o usa los botones del panel de detalles.</p>
+<img src="menu">
+<p>Con <b>Nombre, notas y etiquetas</b> das al dispositivo un nombre reconocible. El programa lo vuelve a encontrar por su MAC, aunque cambie de dirección IP.</p>
+<img src="edit">
+<h2>Elegir el icono</h2>
+<p>Los cortafuegos, los NAS y muchos routers publican su icono, que ves después del análisis. Algunos equipos, como los puntos de acceso y los switches, no tienen página web: para esos eliges tú la imagen.</p>
+<ol><li>Abre <b>Nombre, notas y etiquetas</b> y pulsa <b>Elegir imagen…</b>.</li><li>Marca <b>Usar el icono en todos los dispositivos</b> para asignarlo a todos los del mismo fabricante.</li><li>Pulsa <b>Guardar</b>. Con <b>Automático</b> vuelves al icono del dispositivo.</li></ol>
+<p>El programa no contiene logotipos de otras empresas: las marcas pertenecen a sus respectivos titulares.</p>
+
+<h1>Terminal SSH y Telnet</h1>
+<ol><li>Elige <b>Terminal SSH</b> e introduce usuario y contraseña, o la clave privada.</li><li>En la primera conexión el programa muestra la <b>huella</b> del servidor: compárala con la del dispositivo y acéptala.</li></ol>
+<img src="connect"><img src="ssh">
+<div class="box warn"><b>Si cambia la identidad del servidor</b> el programa te avisa. Continúa solo si sabes por qué, por ejemplo después de una reinstalación: alguien podría estar interceptando la conexión.</div>
+<p>Copia con <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>C</kbd> y pega con <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>V</kbd>. Las contraseñas nunca se guardan. Para usar PuTTY pulsa <b>Abrir con PuTTY</b> (capítulo 11).</p>
+<p>Telnet funciona igual, pero transmite todo sin cifrar: úsalo solo con equipos que no admiten SSH.</p>
+
+<h1>Archivos SFTP</h1>
+<p>Ves los archivos del dispositivo y los transfieres. Hace falta un acceso SSH.</p>
+<img src="sftp">
+<ul><li><b>Descargar</b>: haz clic en el nombre del archivo.</li><li><b>Subir</b>: usa <b>Subir</b>, o arrastra los archivos a la lista. Si un archivo ya existe, se te pregunta si quieres sustituirlo.</li><li><b>Acciones</b>: cambia el nombre y elimina. Las carpetas se eliminan solo si están vacías.</li></ul>
+<p>Una subida interrumpida no daña el archivo que había antes.</p>
+
+<h1>Pantalla remota</h1>
+<h2>VNC</h2>
+<p>Ves y controlas la pantalla de un ordenador con un servidor VNC activo, por ejemplo TightVNC, RealVNC o Compartir pantalla en Mac.</p>
+<img src="vnc">
+<p><b>Solo ver</b> evita mover el ratón por error. <b>Enviar portapapeles</b> pasa al ordenador remoto el texto que has copiado.</p>
+<h2>Escritorio remoto RDP</h2>
+<p>En Windows abre Conexión a Escritorio remoto. En macOS hace falta la app gratuita <b>Windows App</b> de Microsoft, en Linux Remmina o FreeRDP.</p>
+
+<h1>Programas externos</h1>
+<p>Terminal, archivos y VNC ya están en el programa, en todos los sistemas. Si prefieres un programa externo, aparece <b>Abrir con…</b> en la ventana de conexión.</p>
+<table><tr><th>Programa</th><th>Windows</th><th>Linux</th><th>macOS</th></tr>
+<tr><td>PuTTY (SSH)</td><td>Incluido</td><td>Instalado con el paquete <code>.deb</code> o <code>.rpm</code></td><td>No disponible: se abre Terminal</td></tr>
+<tr><td>WinSCP (archivos)</td><td>Incluido</td><td>No disponible</td><td>No disponible</td></tr>
+<tr><td>FileZilla (archivos)</td><td>Si está instalado</td><td>Si está instalado</td><td>Si está instalado, como Cyberduck</td></tr>
+<tr><td>VNC</td><td>RealVNC, TightVNC, TigerVNC o UltraVNC, si está instalado</td><td>TigerVNC o TightVNC, si está instalado</td><td>Compartir pantalla, ya presente</td></tr>
+<tr><td>Escritorio remoto</td><td>Ya presente</td><td>Remmina o FreeRDP, si está instalado</td><td>Windows App, si está instalada</td></tr></table>
+<ul><li>Si PuTTY o WinSCP ya están instalados, se abre tu copia, con tus ajustes.</li><li>Las copias incluidas son las originales y están en la carpeta <code>strumenti-tools</code>, con sus licencias. Puedes borrarla: SSH y SFTP integrados siguen funcionando.</li><li>FileZilla y RealVNC no están incluidos, para respetar las reglas de sus autores.</li><li>Las contraseñas no se pasan a los programas externos: te las piden ellos.</li></ul>
+
+<h1>Encender un ordenador (Wake-on-LAN)</h1>
+<ol><li>Activa Wake-on-LAN en la BIOS del ordenador que quieras encender y en las propiedades de su tarjeta de red.</li><li>Haz un análisis mientras está encendido: la MAC se guarda.</li><li>Cuando esté apagado, elígelo en <b>Dispositivos</b> y pulsa el botón de encendido.</li></ol>
+<p>En <b>Herramientas › Wake-on-LAN</b> puedes escribir una MAC a mano e indicar dirección de difusión, puerto y contraseña SecureOn.</p>
+<img src="wol">
+
+<h1>Herramientas de red</h1>
+<table><tr><th>Herramienta</th><th>Para qué sirve</th></tr><tr><td>Escucha de red</td><td>Los dispositivos con otra clase IP (capítulo 5)</td></tr><tr><td>Ping</td><td>Tiempo de respuesta y paquetes perdidos a lo largo del tiempo</td></tr><tr><td>Traceroute</td><td>Los routers atravesados hasta una dirección</td></tr><tr><td>Análisis de puertos</td><td>Los puertos TCP abiertos y el servicio que responde</td></tr><tr><td>DNS</td><td>Direcciones, servidores de correo y otros datos de un dominio</td></tr><tr><td>Certificado TLS</td><td>Caducidad y validez de un certificado HTTPS</td></tr><tr><td>SNMP</td><td>Datos de routers, switches, impresoras y NAS</td></tr><tr><td>Cálculo de subred</td><td>Máscara, difusión y direcciones utilizables</td></tr><tr><td>Fabricante por MAC</td><td>Quién ha fabricado una tarjeta de red</td></tr></table>
+<img src="ping"><img src="ports">
+
+<h1>Dispositivos y supervisión</h1>
+<p>Cada análisis actualiza la lista de dispositivos de la sede abierta. En el análisis libre la lista se vacía al cerrar. Con <b>Añadir</b> introduces uno a mano.</p>
+<img src="devices">
+<p><b>Supervisar</b> comprueba los favoritos cada 10 segundos, o todos si no tienes ninguno, y avisa cuando uno deja de responder o vuelve a estar activo. Funciona mientras el programa está abierto.</p>
+
+<h1>Ajustes y estadísticas</h1>
+<img src="settings">
+<ul><li><b>Aspecto e idioma</b>: idioma y tema claro u oscuro.</li><li><b>Puertos adicionales</b>: se comprueban en cada dispositivo en cada análisis.</li><li><b>Iconos</b>: puedes desactivar la lectura de los iconos de los dispositivos.</li><li><b>Programas externos</b>: la ruta de PuTTY, WinSCP y otros, si no se encuentran solos.</li><li><b>Protección de los clientes</b>: la contraseña que cifra los datos de los clientes (capítulo 6).</li><li><b>Actualizaciones</b>: busca e instala la nueva versión (capítulo 2).</li><li><b>Tus datos</b>: exporta todo a un archivo (capítulo 6).</li><li><b>Estadísticas</b>: el mensaje anónimo de instalación y el diario opcional. No contienen datos de tu red y se desactivan aquí.</li></ul>
+
+<h1>Asistencia y mensajes</h1>
+<p>En <b>Asistencia</b>, o con <b>Informar de un problema</b> en la franja de arriba, escribe problemas, opiniones e ideas. Llegan a <b>support@wolmuti.com</b>. Respondemos en cuanto podemos.</p>
+<img src="support">
+<ul><li>El nombre y el correo son opcionales: sin correo no podemos responderte.</li><li>El registro de errores ayuda a entender los problemas y no contiene contraseñas. Se adjunta solo si marcas la casilla.</li><li><b>Ver lo que envío</b> muestra el mensaje completo antes del envío.</li><li>El <b>Registro</b> del menú muestra inicios, actualizaciones y errores del programa.</li><li>Si el envío falla, usa tu programa de correo o guarda el mensaje en un archivo.</li></ul>
+<div class="box"><b>Problemas de seguridad</b> Escribe a support@wolmuti.com con el asunto «Seguridad» y el nombre del programa. Te pedimos que no hagas público el problema hasta que la corrección esté disponible.</div>
+
+<h1>Licencia beta e información</h1>
+<p>El texto completo de la licencia está en <b>Asistencia › Información</b>, junto a la lista de componentes de otros autores, y en el archivo <code>LICENZA-LICENSE.txt</code>. En resumen: el programa es gratuito también para uso profesional, es una beta sin garantías y debe usarse solo en redes propias o autorizadas. En caso de diferencias prevalece el texto italiano.</p>
+<p>Durante la beta el programa no está firmado digitalmente. Descárgalo solo de wolmuti.com. En la página del programa encuentras las huellas SHA-256 para comprobar los archivos.</p>
+<p>© 2026 Fly System di Toto Alex – wolmuti, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italia, NIF-IVA IT04244390284.</p>
+
+<h1>Preguntas frecuentes</h1>
+<h3>El análisis no encuentra algunos dispositivos</h3><p>Prueba el perfil <b>A fondo</b>. Los teléfonos y tabletas en reposo pueden no responder. Algunas redes Wi-Fi para invitados impiden que los dispositivos se vean entre sí. Si el dispositivo tiene otra clase IP, usa <b>Otras clases IP</b> (capítulo 5).</p>
+<h3>La captura completa no se inicia</h3><p>Hace falta un usuario que pueda autorizarla como administrador. Sin autorización el programa continúa solo con los anuncios y escribe el motivo en un aviso.</p>
+<h3>Falta la MAC</h3><p>La MAC solo es visible en la misma red local: no atraviesa un router ni una VPN.</p>
+<h3>En Mac no aparece nada</h3><p>Comprueba <b>Ajustes del Sistema › Privacidad y seguridad › Red local</b> y activa Wolmuti Network Scan.</p>
+<h3>El Firewall de Windows pide una autorización</h3><p>La versión instalada la configura sola para las redes privadas. Con la portátil elige <b>Permitir</b>: sirve para recibir las respuestas de los dispositivos.</p>
+<h3>El Wake-on-LAN no funciona</h3><p>Usa el cable de red, comprueba la BIOS y desactiva el inicio rápido de Windows en el ordenador que quieras encender.</p>
+<h3>La actualización automática falla</h3><p>El mensaje indica el motivo. Siempre puedes descargar la nueva versión de wolmuti.com e instalarla encima: los datos se conservan.</p>
+<h3>¿Dónde están mis datos?</h3><p>La ruta está escrita en <b>Ajustes</b>. En Windows, la desinstalación te pregunta si quieres eliminarlos. Los dispositivos guardados con las versiones hasta la beta.3 están en el cliente «Archivio precedente / Previous archive».</p>
+<h3>Al iniciar ya no veo los dispositivos</h3><p>El programa empieza siempre con un análisis libre vacío. Abre la sede en <b>Clientes y sedes</b>.</p>
+<h3>¿Se puede usar desde la línea de comandos?</h3><p>Sí, con mensajes en inglés. En Windows usa <code>uns-cli.exe</code>, en los demás <code>universal-network-scan</code>:</p>
+<pre>universal-network-scan scan 192.168.1.0/24 -format csv -lang es
+universal-network-scan listen -time 60 -full
+universal-network-scan wake AA:BB:CC:DD:EE:FF</pre>

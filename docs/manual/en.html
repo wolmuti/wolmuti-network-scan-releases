@@ -1,11 +1,11 @@
 <h1>Introduction</h1>
 <div class="box warn"><b>BETA version</b> This is a free test version: it may contain bugs. The program is provided "as is", without warranty: wolmuti is not liable for problems or damage to your computer, network or data, within the limits set by law (see chapter 17).</div>
-<p>Universal Network Scan by wolmuti shows who is connected to your network and lets you reach every device without switching programs. It runs on Windows, macOS and Linux, in Italian and English.</p>
+<p>Wolmuti Network Scan shows who is connected to your network and lets you reach every device without switching programs. It runs on Windows, macOS and Linux, in Italian, English, French, Portuguese and Spanish.</p>
 <h2>What you can do</h2>
 <ul>
 <li><b>Network scan</b>: IP address, MAC address, vendor, name, system, active services and response time.</li>
 <li><b>Several protocols together</b>: ping (ICMP), ARP, TCP, DNS, NetBIOS, mDNS/Bonjour, LLMNR, UPnP/SSDP, WS-Discovery and SNMP.</li>
-<li><b>Other IP classes</b>: network listening, like Wireshark, to find devices whose address belongs to another network (chapter 5).</li>
+<li><b>Other IP classes</b>: network listening, to find devices whose address belongs to another network (chapter 5).</li>
 <li><b>Built-in tools</b>: SSH and Telnet terminal, SFTP file transfer, VNC remote screen.</li>
 <li><b>External programs</b>: PuTTY and WinSCP, already included in the Windows version, plus FileZilla, VNC Viewer and remote desktop when installed (chapter 11).</li>
 <li><b>An icon for each device</b>: the one that the device publishes, or one you choose.</li>
@@ -13,40 +13,47 @@
 <li><b>Diagnostics</b>: continuous ping, traceroute, port scan, DNS, TLS certificates, SNMP, subnet calculator, MAC vendor.</li>
 <li><b>Clients and sites</b>: separate networks and devices for each client, protected by a password (chapter 6).</li>
 <li><b>Device list</b> with names, notes, tags, favourites and monitoring.</li>
-<li><b>Export</b> to CSV for Excel, HTML report and JSON.</li>
+<li><b>Export</b> to CSV for Excel, HTML report and JSON, and of all your data in a single file.</li>
 </ul>
 <div class="box"><b>Use it only where you may</b> Scan only networks that you own or are authorised to test. Unauthorised access to other people's systems may be a criminal offence.</div>
+<p class="small">The names of other products are mentioned only to indicate compatibility and belong to their respective owners. Wolmuti is neither affiliated with them nor endorsed by them.</p>
 
 <h1>Installation</h1>
 <p>For each system you can choose the <b>installable</b> version or the <b>portable</b> one, which starts without installing anything, even from a USB stick.</p>
 <table><tr><th>System</th><th>Installable</th><th>Portable</th></tr>
-<tr><td>Windows 10 and 11 (64-bit)</td><td><code>…_x64-setup.exe</code></td><td><code>…_Windows_Portable.zip</code></td></tr>
-<tr><td>macOS 13 or later</td><td colspan="2"><code>…_macOS.zip</code>: contains the app, to drag to Applications or start where it is</td></tr>
-<tr><td>Linux</td><td><code>.deb</code> (Ubuntu, Debian, Mint)<br><code>.rpm</code> (Fedora, openSUSE)</td><td><code>…_Linux_Portable.tar.gz</code></td></tr></table>
+<tr><td>Windows 10 and 11 (64-bit)</td><td><code>…_Windows_x64-setup.exe</code><br><code>…_Windows_arm64-setup.exe</code></td><td><code>…_Windows_x64_Portable.zip</code><br><code>…_Windows_arm64_Portable.zip</code></td></tr>
+<tr><td>macOS 13 or later</td><td colspan="2"><code>…_macOS_universal.zip</code>: contains the app for Intel and Apple silicon Macs, to drag to Applications or start where it is</td></tr>
+<tr><td>Linux</td><td><code>.deb</code> (Ubuntu, Debian, Mint)<br><code>.rpm</code> (Fedora, openSUSE)</td><td><code>…_Linux_x64_Portable.tar.gz</code><br><code>…_Linux_arm64_Portable.tar.gz</code></td></tr></table>
+<p>Choose <b>x64</b> for computers with an Intel or AMD processor, <b>arm64</b> for those with an ARM processor, such as Snapdragon laptops or the Raspberry Pi. On Windows you find it in <b>Settings › System › About</b>, under "System type".</p>
 <h2>Windows</h2>
-<ol><li>Double-click <code>setup.exe</code>, accept the license and follow the steps.</li><li>If "Windows protected your PC" appears, choose <b>More info</b> and then <b>Run anyway</b>. The warning is there because the program is not digitally signed yet: signing will come with the official release.</li></ol>
+<ol><li>Double-click <code>setup.exe</code>, accept the licence and follow the steps.</li><li>If "Windows protected your PC" appears, choose <b>More info</b> and then <b>Run anyway</b>. The warning is there because the program is not digitally signed yet: signing will come with the official release.</li></ol>
 <p>For the portable version, extract the whole zip to a folder and start <code>UniversalNetworkScan.exe</code>. Data stays in the <code>dati-data</code> folder next to the program: if you delete it, data goes to the user profile.</p>
 <p>The program opens in a window that uses Microsoft Edge, already part of Windows, or Google Chrome.</p>
 <h2>macOS</h2>
-<ol><li>Open the zip and drag <b>Universal Network Scan</b> to Applications.</li><li>On first launch macOS warns that the developer is not verified. Open <b>System Settings › Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</li><li>When macOS asks to access devices on the local network, choose <b>Allow</b>: without it the scan finds nothing.</li></ol>
+<ol><li>Open the zip and drag <b>Wolmuti Network Scan</b> to Applications.</li><li>On first launch macOS warns that the developer is not verified. Open <b>System Settings › Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</li><li>When macOS asks to access devices on the local network, choose <b>Allow</b>: without it the scan finds nothing.</li></ol>
 <p>With Chrome, Edge or Brave the program has its own window. With Safari alone it opens as a normal tab.</p>
 <h2>Linux</h2>
-<pre>sudo apt install ./UniversalNetworkScan_…_amd64.deb      # Ubuntu, Debian, Mint
-sudo dnf install ./UniversalNetworkScan_…_x86_64.rpm     # Fedora
-tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
+<pre>sudo apt install ./WolmutiNetworkScan_…_Linux_x64.deb      # Ubuntu, Debian, Mint
+sudo dnf install ./WolmutiNetworkScan_…_Linux_x64.rpm      # Fedora
+tar xf WolmutiNetworkScan_…_Linux_x64_Portable.tar.gz   # portable</pre>
 <p>Its own window needs Chrome, Chromium, Edge or Brave; otherwise it opens in the default browser.</p>
 <h2>Updating the program</h2>
-<p>When a new version is out, a green bar appears at start. Press <b>Update now</b>: the program downloads the version from wolmuti.com, installs it and opens again in the same window. Clients, devices and settings are kept. The same button is in <b>Settings › Updates</b>, together with <b>Check for updates</b>.</p>
+<p>When a new version is out, a notice appears at the top at start. Press <b>Update now</b>: the program downloads the version from wolmuti.com, installs it and opens again in the same window. Clients, devices and settings are kept. The same button is in <b>Settings › Updates</b>, together with <b>Check for updates</b>.</p>
 <img src="update">
-<ul><li><b>Installed on Windows and Linux packages</b>: the system asks for administrator permission. If you refuse, you keep the version you have.</li><li><b>Portable versions</b>: the program folder is updated, with no permission needed. The <code>dati-data</code> folder is not touched.</li><li><b>macOS</b>: the app must be in Applications or in another folder where you can write. After the update macOS may ask again for access to the local network.</li></ul>
+<ul><li><b>Installed on Windows and Linux packages</b>: the system asks for administrator permission. If you refuse, or if something fails, you keep the version you have.</li><li><b>Portable versions</b>: the program folder is updated, with no permission needed. The <code>dati-data</code> folder is not touched.</li><li><b>macOS</b>: the app must be in Applications or in another folder where you can write. After the update macOS may ask again for access to the local network.</li></ul>
 <p>Open sessions are closed and an unsaved free scan is lost: the program warns you first. Only packages with the electronic signature of wolmuti are installed. Versions up to beta.4 do not have the button: download the new version from wolmuti.com and install it over the old one.</p>
+<p>Up to beta.5 the program was called Universal Network Scan. After the update its name and icons change, your data stays where it is.</p>
+<h2>Uninstalling the program</h2>
+<ul><li><b>Windows</b>: <b>Settings › Apps</b>. You are asked whether to delete your data too: if you choose No it is kept for a future installation.</li><li><b>macOS</b>: move the app to the Bin.</li><li><b>Linux</b>: <code>sudo apt remove universal-network-scan</code> or <code>sudo dnf remove universal-network-scan</code>.</li><li><b>Portable</b>: delete the folder.</li></ul>
+<p>On macOS and Linux, to delete the data too, delete the folder shown in <b>Settings</b>.</p>
 
 <h1>First launch</h1>
-<p>On first launch read the license and the beta terms, then tick the two acceptance boxes. The third one, about daily statistics, is optional. You are asked again only if the terms change.</p>
+<p>On first launch read the licence and the beta terms, then tick the two acceptance boxes. The third one, about daily statistics, is optional. You are asked again only if the terms change.</p>
 <img src="terms">
-<p>The language is automatic: Italian on Italian computers, English elsewhere. Change it in <b>Settings</b>.</p>
+<p>The language is that of the computer, if it is Italian, English, French, Portuguese or Spanish; otherwise English. You can change it in this window, and later at the bottom of every page.</p>
 
 <h1>Scanning the network</h1>
+<p>The menu with the functions is on the left. At the bottom you find the version, the updates and the language.</p>
 <ol><li>Check the range at the top. It is already filled in with your network.</li><li>Press <b>Scan</b>. Devices appear as soon as they are found.</li><li>Click a device to see its details on the right.</li></ol>
 <img src="scan">
 <h2>Accepted ranges</h2>
@@ -69,7 +76,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <img src="listen">
 <table><tr><th>Mode</th><th>What it finds</th><th>Permission</th></tr>
 <tr><td>Announcements</td><td>Devices that introduce themselves: mDNS/Bonjour, UPnP, WS-Discovery, LLMNR, MikroTik, Ubiquiti, Tuya</td><td>None</td></tr>
-<tr><td>Complete capture</td><td>Like Wireshark, it reads the packets that reach the network card. Adds ARP, DHCP, NetBIOS, LLDP and CDP from switches, VLANs and any other IP traffic</td><td>Administrator, asked at every start</td></tr></table>
+<tr><td>Complete capture</td><td>Reads the packets that reach the network card. Adds ARP, DHCP, NetBIOS, LLDP and CDP from switches, VLANs and any other IP traffic</td><td>Administrator, asked at every start</td></tr></table>
 <h2>Differences between systems</h2>
 <table><tr><th>System</th><th>Complete capture</th><th>ARP question to the most used networks</th></tr>
 <tr><td>Windows</td><td>Uses <code>pktmon</code>, included since Windows 10 version 2004. Results arrive every 6-10 seconds</td><td>Not available</td></tr>
@@ -85,16 +92,18 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <h2>The free scan</h2>
 <p>The program always opens with an empty <b>free scan</b>. It is meant for a quick check: results stay in memory only and disappear when you close the program. To keep them press <b>Save to a client</b> and choose a site, or create a new one.</p>
 <h2>Adding a client</h2>
-<ol><li>Open <b>Clients</b> and press <b>New client</b>.</li><li>Type the name of the client and of its first site, then the networks to scan. The buttons with <b>+</b> add the network this computer is connected to.</li><li>With <b>Add site</b> enter the other sites: office, warehouse, shop.</li><li>In <b>More about the site</b> you can set the SNMP community, ports, notes and the address to give this computer where there is no DHCP. It is a reminder: the program does not change the settings of the computer.</li></ol>
+<ol><li>Open <b>Clients and sites</b> and press <b>New client</b>.</li><li>Type the name of the client and of its first site, then the networks to scan. The buttons with <b>+</b> add the network this computer is connected to.</li><li>With <b>Add site</b> enter the other sites: office, warehouse, shop.</li><li>In <b>More about the site</b> you can set the SNMP community, ports, notes and the address to give this computer where there is no DHCP. It is a reminder: the program does not change the settings of the computer.</li></ol>
 <img src="client">
 <h2>Working at a site</h2>
-<p>Press <b>Open</b> next to the site, or the button under the logo, which lists the sites used recently. The range is already filled in: press <b>Scan</b>. The name of the open client is always visible at the top and also appears in the HTML report.</p>
+<p>Press <b>Open</b> next to the site, or the button under the name of the program, which lists the sites used recently. The range is already filled in: press <b>Scan</b>. The name of the open client is always visible at the top and also appears in the HTML report.</p>
 <img src="clients">
 <div class="box"><b>Network recognition</b> After the first scan that includes the router, the program recognises the site by the MAC of the router and offers to open it. If it is about to save devices to the wrong client, it warns you first.</div>
 <h2>Protecting the data</h2>
 <p>In <b>Settings › Client protection</b> set a password: the client list, devices, notes, scans and SSH server identities are encrypted (AES-256) on this computer. The password is asked when you open the clients; the free scan works without it.</p>
 <div class="box warn"><b>Keep the password safe</b> If you forget it the data cannot be recovered. The files you export and the device icons are not encrypted. On a laptop also turn on disk encryption: BitLocker, FileVault or LUKS.</div>
 <p>Deleting a client or a site also deletes its devices. Passwords for the equipment are never saved: do not write them in the notes.</p>
+<h2>Taking your data with you</h2>
+<p>In <b>Settings › Your data</b> press <b>Export all data</b>: you get a JSON file with clients, sites, devices, notes and last scans, which other programs can read. The file is not encrypted.</p>
 
 <h1>Actions on a device</h1>
 <p>Right-click a device, or use the buttons in the detail panel.</p>
@@ -102,7 +111,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <p>With <b>Name, notes and tags</b> you give the device a recognisable name. The program finds it again by its MAC, even if its IP address changes.</p>
 <img src="edit">
 <h2>Choosing the icon</h2>
-<p>pfSense, the UniFi console, NAS units and many routers publish their icon and you see it after the scan. Some equipment, such as UniFi access points and switches, has no web page: choose the image yourself.</p>
+<p>Firewalls, NAS units and many routers publish their icon and you see it after the scan. Some equipment, such as access points and switches, has no web page: choose the image yourself.</p>
 <ol><li>Open <b>Name, notes and tags</b> and press <b>Choose image…</b>.</li><li>Tick <b>Use the icon for all devices by</b> to assign it to all those of the same vendor.</li><li>Press <b>Save</b>. <b>Automatic</b> returns to the icon of the device.</li></ol>
 <p>The program contains no logos of other companies: trademarks belong to their owners.</p>
 
@@ -114,7 +123,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <p>Telnet works the same way but sends everything in clear: use it only for equipment that does not support SSH.</p>
 
 <h1>SFTP files</h1>
-<p>As in WinSCP, you see the files of the device and transfer them. It needs SSH access.</p>
+<p>You see the files of the device and transfer them. It needs SSH access.</p>
 <img src="sftp">
 <ul><li><b>Download</b>: click the file name.</li><li><b>Upload</b>: use <b>Upload</b>, or drop files on the list. If a file already exists, you are asked whether to replace it.</li><li><b>Actions</b>: rename and delete. Folders are deleted only when empty.</li></ul>
 <p>An interrupted upload does not damage the previous file.</p>
@@ -135,7 +144,7 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 <tr><td>FileZilla (files)</td><td>If installed</td><td>If installed</td><td>If installed, like Cyberduck</td></tr>
 <tr><td>VNC</td><td>RealVNC, TightVNC, TigerVNC or UltraVNC, if installed</td><td>TigerVNC or TightVNC, if installed</td><td>Screen Sharing, already present</td></tr>
 <tr><td>Remote desktop</td><td>Already present</td><td>Remmina or FreeRDP, if installed</td><td>Windows App, if installed</td></tr></table>
-<ul><li>If PuTTY or WinSCP is already installed, your own copy opens, with your settings.</li><li>The included copies are the original ones, in the <code>strumenti-tools</code> folder with their licenses. You can delete it: the built-in SSH and SFTP keep working.</li><li>FileZilla and RealVNC are not included, to respect their authors' rules.</li><li>Passwords are not passed to external programs: they ask you for them.</li></ul>
+<ul><li>If PuTTY or WinSCP is already installed, your own copy opens, with your settings.</li><li>The included copies are the original ones, in the <code>strumenti-tools</code> folder with their licences. You can delete it: the built-in SSH and SFTP keep working.</li><li>FileZilla and RealVNC are not included, to respect their authors' rules.</li><li>Passwords are not passed to external programs: they ask you for them.</li></ul>
 
 <h1>Turning on a computer (Wake-on-LAN)</h1>
 <ol><li>Enable Wake-on-LAN in the BIOS of the computer to wake and in the properties of its network card.</li><li>Run a scan while it is on: its MAC is saved.</li><li>When it is off, find it in <b>Devices</b> and press the wake button.</li></ol>
@@ -153,27 +162,29 @@ tar xf UniversalNetworkScan_…_Linux_Portable.tar.gz      # portable</pre>
 
 <h1>Settings and statistics</h1>
 <img src="settings">
-<ul><li><b>Appearance</b>: language and light or dark theme.</li><li><b>Extra ports</b>: checked on every device at every scan.</li><li><b>Icons</b>: you can turn off reading icons from the devices.</li><li><b>External programs</b>: the path of PuTTY, WinSCP and others, if they are not found automatically.</li><li><b>Client protection</b>: the password that encrypts client data (chapter 6).</li><li><b>Updates</b>: check for the new version and install it (chapter 2).</li><li><b>Statistics</b>: the anonymous installation message and the optional daily one. They contain no data about your network and can be turned off here.</li></ul>
+<ul><li><b>Appearance and language</b>: language and light or dark theme.</li><li><b>Extra ports</b>: checked on every device at every scan.</li><li><b>Icons</b>: you can turn off reading icons from the devices.</li><li><b>External programs</b>: the path of PuTTY, WinSCP and others, if they are not found automatically.</li><li><b>Client protection</b>: the password that encrypts client data (chapter 6).</li><li><b>Updates</b>: check for the new version and install it (chapter 2).</li><li><b>Your data</b>: export everything to a file (chapter 6).</li><li><b>Statistics</b>: the anonymous installation message and the optional daily one. They contain no data about your network and can be turned off here.</li></ul>
 
 <h1>Support and reports</h1>
-<p>In <b>Support</b>, or with <b>Report a problem</b> in the yellow bar, write about problems, opinions and ideas. They reach <b>support@wolmuti.com</b>.</p>
+<p>In <b>Support</b>, or with <b>Report a problem</b> in the bar at the top, write about problems, opinions and ideas. They reach <b>support@wolmuti.com</b>. We answer as soon as possible.</p>
 <img src="support">
-<ul><li>Name and email are optional: without an email we cannot reply.</li><li>The error log helps us understand problems and contains no passwords. You can read it before sending.</li><li>If sending fails, use your email program or save the report to a file.</li></ul>
+<ul><li>Name and email are optional: without an email we cannot reply.</li><li>The error log helps us understand problems and contains no passwords. It is attached only if you tick the box.</li><li><b>See what I am sending</b> shows the complete message before you send it.</li><li>The <b>Log</b> in the menu shows starts, updates and errors of the program.</li><li>If sending fails, use your email program or save the report to a file.</li></ul>
+<div class="box"><b>Security problems</b> Write to support@wolmuti.com with the subject "Security" and the name of the program. Please do not make the problem public until the fix is available.</div>
 
-<h1>Beta license and information</h1>
-<p>The full license is in <b>Settings › About</b> and in the file <code>LICENZA-LICENSE.txt</code>. In short: the program is free, also for professional use, it is a beta without warranty, and it must be used only on your own or authorised networks.</p>
-<p>During the beta the program is not digitally signed. Download it only from wolmuti.com.</p>
+<h1>Beta licence and information</h1>
+<p>The full licence is in <b>Support › About</b>, together with the list of components by other authors, and in the file <code>LICENZA-LICENSE.txt</code>. In short: the program is free, also for professional use, it is a beta without warranty, and it must be used only on your own or authorised networks.</p>
+<p>During the beta the program is not digitally signed. Download it only from wolmuti.com. The page of the program shows the SHA-256 fingerprints to check the files.</p>
+<p>© 2026 Fly System di Toto Alex – wolmuti, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italy, VAT no. IT04244390284.</p>
 
 <h1>Frequently asked questions</h1>
 <h3>The scan does not find some devices</h3><p>Try the <b>Deep</b> profile. Phones and tablets in standby may not answer. Some guest Wi-Fi networks stop devices from seeing each other. If the device has another IP class, use <b>Other IP classes</b> (chapter 5).</p>
-<h3>The complete capture does not start</h3><p>It needs a user who can authorise it as administrator. Without permission the program goes on with announcements only and shows the reason in a yellow notice.</p>
+<h3>The complete capture does not start</h3><p>It needs a user who can authorise it as administrator. Without permission the program goes on with announcements only and shows the reason in a notice.</p>
 <h3>The MAC is missing</h3><p>A MAC is visible only inside the same local network: it does not cross routers or VPNs.</p>
-<h3>Nothing shows up on a Mac</h3><p>Check <b>System Settings › Privacy &amp; Security › Local Network</b> and turn on Universal Network Scan.</p>
+<h3>Nothing shows up on a Mac</h3><p>Check <b>System Settings › Privacy &amp; Security › Local Network</b> and turn on Wolmuti Network Scan.</p>
 <h3>Windows Firewall asks for permission</h3><p>The installed version sets it up for private networks. With the portable one choose <b>Allow</b>: it is needed to receive the devices' answers.</p>
 <h3>Wake-on-LAN does not work</h3><p>Use a network cable, check the BIOS and turn off Windows fast startup on the computer to wake.</p>
 <h3>The automatic update fails</h3><p>The message gives the reason. You can always download the new version from wolmuti.com and install it over the old one: your data is kept.</p>
-<h3>Where is my data?</h3><p>The path is shown in <b>Settings</b>. Uninstalling does not delete it. Devices saved with versions up to beta.3 are in the "Previous archive" client.</p>
-<h3>I no longer see the devices at start</h3><p>The program always starts with an empty free scan. Open the site in <b>Clients</b>.</p>
+<h3>Where is my data?</h3><p>The path is shown in <b>Settings</b>. On Windows, uninstalling asks whether to delete it. Devices saved with versions up to beta.3 are in the "Previous archive" client.</p>
+<h3>I no longer see the devices at start</h3><p>The program always starts with an empty free scan. Open the site in <b>Clients and sites</b>.</p>
 <h3>Can it be used from the command line?</h3><p>Yes. On Windows use <code>uns-cli.exe</code>, elsewhere <code>universal-network-scan</code>:</p>
 <pre>universal-network-scan scan 192.168.1.0/24 -format csv -lang en
 universal-network-scan listen -time 60 -full

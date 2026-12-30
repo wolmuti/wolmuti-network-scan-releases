@@ -1,14 +1,14 @@
-UNIVERSAL NETWORK SCAN (BETA) by wolmuti
-END USER LICENSE AND BETA TERMS
-Terms version: 1 - December 2026
+WOLMUTI NETWORK SCAN (BETA)
+END USER LICENCE AND BETA TERMS
+Terms version: 2 - December 2026
 
-By installing, launching or using Universal Network Scan (the "Software") you accept these terms. If you do not accept them, do not install or use the Software.
+By installing, launching or using Wolmuti Network Scan (the "Software") you accept these terms. If you do not accept them, do not install or use the Software.
 
 1. OWNER
-The Software is developed and distributed by wolmuti ("wolmuti", "we"). Contact: support@wolmuti.com - website: wolmuti.com.
+The Software is developed and distributed under the name wolmuti by Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italy, VAT no. IT04244390284 ("wolmuti", "we"). Contact: support@wolmuti.com – website: wolmuti.com.
 
-2. FREE LICENSE
-wolmuti grants you a free, non-exclusive, non-transferable and revocable license to install and use the Software, including for your professional or business activity. You may not sell, rent or distribute the Software as your own product, nor remove the references to wolmuti. All rights not expressly granted remain with wolmuti.
+2. FREE LICENCE
+wolmuti grants you a free, non-exclusive, non-transferable and revocable licence to install and use the Software, including for your professional or business activity. You may not sell, rent or distribute the Software as your own product, nor remove the references to wolmuti. The source code is published so that anyone can check what the Software does: publishing it grants no other rights. All rights not expressly granted remain with wolmuti.
 
 3. BETA VERSION
 The Software is a BETA version, i.e. a test version still under development. It may contain bugs, behave unexpectedly, slow down or freeze your computer, produce incomplete or wrong results and cause loss or corruption of data. Use it with care, always check the results and keep backup copies of your data, including on external storage.
@@ -35,7 +35,7 @@ c) The Software periodically checks wolmuti.com for a new version, without sendi
 d) If you send a report from the "Support" section, wolmuti receives the text you write, the name and email you provide (optional), version and operating system and, only if you choose so, the program's error log. We use this data only to reply and improve the Software. For information or deletion requests write to support@wolmuti.com.
 
 10. THIRD-PARTY COMPONENTS
-The Software includes open source components (including noVNC, xterm.js, the Go language libraries and the public IEEE vendor registry) distributed under their own licenses, which remain in force for those components. The Windows version comes with unmodified copies of PuTTY (MIT license) and WinSCP (GNU GPL version 3): they are separate programs by their respective authors, with their own license in the "strumenti-tools" folder. Device icons are read from the devices themselves or chosen by you: trademarks belong to their owners, with whom wolmuti is not affiliated.
+The Software includes open source components (including noVNC, xterm.js, the Inter and Montserrat fonts, the Go language libraries and the public IEEE vendor registry) distributed under their own licences, which remain in force for those components. The Windows version comes with unmodified copies of PuTTY (MIT licence) and WinSCP (GNU GPL version 3): they are separate programs by their respective authors, with their own licence in the "strumenti-tools" folder. Device icons are read from the devices themselves or chosen by you: the names and trademarks of other products belong to their respective owners. Wolmuti is neither affiliated with them nor endorsed by them. The complete list of components is in the program, under Support > About.
 
 11. CHANGES, UPDATES AND END OF BETA
 wolmuti may change, update, suspend or discontinue the Software or the beta at any time, even without notice, and may update these terms: the new terms will be shown in the program and must be accepted to keep using it. The Software is free: wolmuti has no obligation to provide support, fixes or updates.
@@ -44,7 +44,7 @@ wolmuti may change, update, suspend or discontinue the Software or the beta at a
 You agree to hold wolmuti harmless from third-party claims arising from your use of the Software in breach of these terms or of the law.
 
 13. GOVERNING LAW AND JURISDICTION
-These terms are governed by Italian law. Any dispute falls under the jurisdiction of the court of wolmuti's registered office, unless you are a consumer: in that case the court of your place of residence or domicile has jurisdiction. If any clause is held invalid, the others remain valid.
+These terms are governed by Italian law. Any dispute falls under the jurisdiction of the court of Padua (Italy), unless you are a consumer: in that case the court of your place of residence or domicile has jurisdiction. If any clause is held invalid, the others remain valid. These terms are available in several languages: in case of differences the Italian text prevails.
 
 14. SPECIFIC APPROVAL
 Pursuant to articles 1341 and 1342 of the Italian Civil Code, the user specifically approves the following clauses: 3 (beta version), 4 (no warranty), 5 (limitation of liability), 6 (user responsibility), 8 (code signing), 11 (changes and end of beta), 12 (indemnity), 13 (governing law and jurisdiction).

@@ -8,7 +8,7 @@ vendor: wolmuti
 homepage: https://wolmuti.com
 license: Proprietary (free beta)
 description: |
-  Network scanner with integrated remote tools (BETA)
+  Wolmuti Network Scan: network scanner with integrated remote tools (BETA)
   Finds IP and MAC addresses, names and services of the devices on the network
   and opens SSH, SFTP, VNC, remote desktop and Wake-on-LAN.
 recommends: [xdg-utils, putty, pkexec]

@@ -207,7 +207,7 @@ func TestMergeScan(t *testing.T) {
 
 func TestCSVNeutralisesFormulas(t *testing.T) {
 	var b bytes.Buffer
-	WriteCSV(&b, "en", []scan.Host{{IP: "10.0.0.1", Name: `=HYPERLINK("http://x")`, RTT: -1}}, nil)
+	WriteCSV(&b, Texts{lang: "en"}, []scan.Host{{IP: "10.0.0.1", Name: `=HYPERLINK("http://x")`, RTT: -1}}, nil)
 	if !strings.Contains(b.String(), `'=HYPERLINK`) {
 		t.Error(b.String())
 	}
@@ -224,5 +224,23 @@ func TestDevices(t *testing.T) {
 	}
 	if c, _ := a.call(t, "POST", "/api/devices", `{"mac":"dc:a6:32:0a:0b:60"}`, nil); c != 409 {
 		t.Error("duplicate accepted")
+	}
+}
+
+func TestExportAll(t *testing.T) {
+	a := newApp(t, "1.0.0-dev")
+	if c, _ := a.call(t, "POST", "/api/clients", `{"name":"Cliente di prova","sites":[{"name":"Sede","networks":[{"range":"10.0.0.0/24"}]}]}`, nil); c != 200 {
+		t.Fatal(c)
+	}
+	var out struct {
+		Clients []struct {
+			Name  string
+			Sites []struct{ Name string }
+		}
+		Settings Settings
+	}
+	c, body := a.call(t, "GET", "/api/export/all", "", nil)
+	if json.Unmarshal([]byte(body), &out); c != 200 || len(out.Clients) != 1 || out.Clients[0].Name != "Cliente di prova" || out.Clients[0].Sites[0].Name != "Sede" {
+		t.Errorf("%d %+v", c, out)
 	}
 }

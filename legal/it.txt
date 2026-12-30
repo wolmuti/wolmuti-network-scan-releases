@@ -1,14 +1,14 @@
-UNIVERSAL NETWORK SCAN (BETA) by wolmuti
+WOLMUTI NETWORK SCAN (BETA)
 LICENZA D'USO E CONDIZIONI DELLA VERSIONE BETA
-Versione delle condizioni: 1 - dicembre 2026
+Versione delle condizioni: 2 - dicembre 2026
 
-Installando, avviando o usando Universal Network Scan (il "Software") accetti queste condizioni. Se non le accetti, non installare e non usare il Software.
+Installando, avviando o usando Wolmuti Network Scan (il "Software") accetti queste condizioni. Se non le accetti, non installare e non usare il Software.
 
 1. TITOLARE
-Il Software è sviluppato e distribuito da wolmuti ("wolmuti", "noi"). Contatti: support@wolmuti.com - sito: wolmuti.com.
+Il Software è sviluppato e distribuito con il nome wolmuti da Fly System di Toto Alex, Via Sant'Antonio 26, 35011 Campodarsego (PD), Italia, P.IVA IT04244390284 («wolmuti», «noi»). Contatti: support@wolmuti.com – sito: wolmuti.com.
 
 2. LICENZA GRATUITA
-wolmuti ti concede una licenza gratuita, non esclusiva, non trasferibile e revocabile per installare e usare il Software, anche per la tua attività professionale o d'impresa. Non puoi vendere, noleggiare o distribuire il Software come prodotto tuo, né rimuovere i riferimenti a wolmuti. Tutti i diritti non concessi espressamente restano di wolmuti.
+wolmuti ti concede una licenza gratuita, non esclusiva, non trasferibile e revocabile per installare e usare il Software, anche per la tua attività professionale o d'impresa. Non puoi vendere, noleggiare o distribuire il Software come prodotto tuo, né rimuovere i riferimenti a wolmuti. Il codice sorgente è pubblicato perché chiunque possa controllare che cosa fa il Software: la pubblicazione non concede altri diritti. Tutti i diritti non concessi espressamente restano di wolmuti.
 
 3. VERSIONE BETA
 Il Software è una versione BETA, cioè una versione di prova ancora in sviluppo. Può contenere errori, funzionare in modo diverso dal previsto, rallentare o bloccare il computer, produrre risultati incompleti o errati e causare la perdita o il danneggiamento di dati. Usalo con prudenza, controlla sempre i risultati e conserva copie di sicurezza (backup) dei tuoi dati anche su un supporto esterno.
@@ -35,7 +35,7 @@ c) Il Software controlla periodicamente sul sito wolmuti.com se è disponibile u
 d) Se invii una segnalazione dalla sezione "Assistenza", wolmuti riceve il testo che scrivi, il nome e l'email che indichi (facoltativi), versione e sistema operativo e, solo se lo scegli, il registro degli errori (log) del programma. Usiamo questi dati solo per rispondere e migliorare il Software. Per informazioni o per chiederne la cancellazione scrivi a support@wolmuti.com.
 
 10. COMPONENTI DI TERZE PARTI
-Il Software include componenti open source (tra cui noVNC, xterm.js, le librerie del linguaggio Go e il registro pubblico IEEE dei produttori) distribuiti con le rispettive licenze, che restano valide per tali componenti. Nella versione per Windows sono allegati, senza modifiche, PuTTY (licenza MIT) e WinSCP (licenza GNU GPL versione 3): sono programmi separati dei rispettivi autori, con licenza propria nella cartella "strumenti-tools". Le icone dei dispositivi sono lette dai dispositivi stessi o scelte da te: i marchi appartengono ai rispettivi titolari, con i quali wolmuti non è collegata.
+Il Software include componenti open source (tra cui noVNC, xterm.js, i caratteri Inter e Montserrat, le librerie del linguaggio Go e il registro pubblico IEEE dei produttori) distribuiti con le rispettive licenze, che restano valide per tali componenti. Nella versione per Windows sono allegati, senza modifiche, PuTTY (licenza MIT) e WinSCP (licenza GNU GPL versione 3): sono programmi separati dei rispettivi autori, con licenza propria nella cartella "strumenti-tools". Le icone dei dispositivi sono lette dai dispositivi stessi o scelte da te: i nomi e i marchi di altri prodotti appartengono ai rispettivi titolari. Wolmuti non è collegata a loro né approvata da loro. L'elenco completo dei componenti è nel programma, in Assistenza > Informazioni.
 
 11. MODIFICHE, AGGIORNAMENTI E FINE DELLA BETA
 wolmuti può modificare, aggiornare, sospendere o interrompere il Software o la versione beta in qualsiasi momento, anche senza preavviso, e può aggiornare queste condizioni: le nuove condizioni ti verranno mostrate nel programma e andranno accettate per continuare a usarlo. Il Software è gratuito: wolmuti non è obbligata a fornire assistenza, correzioni o aggiornamenti.
@@ -44,7 +44,7 @@ wolmuti può modificare, aggiornare, sospendere o interrompere il Software o la 
 Ti impegni a tenere indenne wolmuti da pretese di terzi derivanti da un tuo uso del Software contrario a queste condizioni o alla legge.
 
 13. LEGGE APPLICABILE E FORO
-Queste condizioni sono regolate dalla legge italiana. Per ogni controversia è competente il foro della sede di wolmuti, salvo che tu sia un consumatore: in tal caso è competente il foro del tuo luogo di residenza o domicilio. Se una clausola risulta invalida, le altre restano valide.
+Queste condizioni sono regolate dalla legge italiana. Per ogni controversia è competente il foro di Padova, salvo che tu sia un consumatore: in tal caso è competente il foro del tuo luogo di residenza o domicilio. Se una clausola risulta invalida, le altre restano valide. Queste condizioni sono disponibili in più lingue: in caso di differenze vale il testo italiano.
 
 14. APPROVAZIONE SPECIFICA
 Ai sensi degli articoli 1341 e 1342 del Codice Civile, l'utente dichiara di approvare specificamente le seguenti clausole: 3 (versione beta), 4 (nessuna garanzia), 5 (limitazione di responsabilità), 6 (responsabilità dell'utente), 8 (firma digitale), 11 (modifiche e fine della beta), 12 (manleva), 13 (legge applicabile e foro).

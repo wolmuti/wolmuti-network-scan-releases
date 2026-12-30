@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1" # controllo settimanale dei componenti
 permissions:
   contents: read
 jobs:
@@ -10,8 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
@@ -33,3 +37,16 @@ jobs:
           go build -o uns .
           sudo ./uns listen -full -time 15 -format json | tee listen.json
           grep -q '"full": true' listen.json
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Problemi noti nei componenti
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - name: Password e chiavi dimenticate
+        run: |
+          ! git grep -nE -e '-----BEGIN [A-Z ]*PRIVATE KEY-----$|gh[pousr]_[A-Za-z0-9]{30}|github_pat_[A-Za-z0-9_]{30}|AKIA[0-9A-Z]{16}|sk-ant-[A-Za-z0-9-]{20}' $(git rev-list --all) -- ':!*_test.go' ':!.github' ':!web/vendor'

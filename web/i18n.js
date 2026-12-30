@@ -1,61 +1,89 @@
-// Texts are written next to where they are used, as t('italiano', 'english').
-let lang = 'en';
+// The texts are in lang/<language>.json, one key for each: t('scanner.stop').
+// {0}, {1}… are replaced by the other arguments. All the files hold the same
+// keys: TestTranslations checks it, so nothing is published half translated.
+export const languages = { it: 'Italiano', en: 'English', fr: 'Français', pt: 'Português', es: 'Español' };
+const locales = { it: 'it-IT', en: 'en-GB', fr: 'fr-FR', pt: 'pt-PT', es: 'es-ES' };
+
+let lang = 'en', texts = {};
 export const getLang = () => lang;
-export function setLang(l) {
-  lang = l || ((navigator.language || 'en').toLowerCase().startsWith('it') ? 'it' : 'en');
+export const locale = () => locales[lang];
+
+// setLang loads a language; without one it follows the computer, else English.
+export async function setLang(l) {
+  const own = (navigator.language || '').slice(0, 2).toLowerCase();
+  const next = [l, own].find((x) => x in languages) || 'en';
+  texts = await (await fetch(`lang/${next}.json`, { cache: 'no-store' })).json();
+  lang = next;
   document.documentElement.lang = lang;
 }
-export const t = (it, en) => (lang === 'it' ? it : en);
+
+export const t = (key, ...args) => (texts[key] ?? key).replace(/\{(\d)\}/g, (m, i) => args[i] ?? m);
 
 const tables = {
-  type: {
-    router: ['Router', 'Router'], printer: ['Stampante', 'Printer'], camera: ['Telecamera', 'Camera'], nas: ['NAS', 'NAS'],
-    voip: ['Telefono VoIP', 'VoIP phone'], phone: ['Smartphone', 'Smartphone'], media: ['TV e multimedia', 'TV and media'],
-    network: ['Apparato di rete', 'Network device'], iot: ['Dispositivo smart', 'Smart device'], computer: ['Computer', 'Computer'],
-    server: ['Server', 'Server'], unknown: ['Sconosciuto', 'Unknown'],
-  },
-  profile: {
-    fast: ['Veloce', 'Fast'], standard: ['Standard', 'Standard'], deep: ['Approfondita', 'Deep'],
-  },
+  type: ['router', 'printer', 'camera', 'nas', 'voip', 'phone', 'media', 'network', 'iot', 'computer', 'server', 'unknown'],
+  profile: ['fast', 'standard', 'deep'],
 };
-export const label = (table, key) => { const v = tables[table]?.[key]; return v ? t(...v) : key; };
-export const keys = (table) => Object.keys(tables[table]);
+export const keys = (table) => tables[table];
+export const label = (table, key) => (tables[table].includes(key) ? t(`${table}.${key}`) : key);
 
-// Messages of the backend, in English, shown in Italian.
+// Messages of the backend, in English, and the key of their translation.
+// {0} is the part of the message caught by the expression.
 const errors = [
-  [/^administrator permission denied/, 'autorizzazione di amministratore non concessa'],
-  [/^empty range/, 'Scrivi un intervallo da scansionare'],
-  [/^invalid (address|network|range) (.*)/, 'Indirizzo non valido: $2'],
-  [/^invalid address/, 'Indirizzo non valido'],
-  [/range too large \(max (\d+).*/, 'Intervallo troppo grande (massimo $1 indirizzi)'],
-  [/range end precedes start/, 'La fine dell\'intervallo precede l\'inizio'],
-  [/^cannot resolve (.*)/, 'Nome non trovato: $1'], [/^invalid host/, 'Indirizzo o nome non valido'],
-  [/^invalid port.*/, 'Porta non valida'], [/^invalid MAC address/, 'Indirizzo MAC non valido:'],
-  [/^scan already running/, 'Una scansione è già in corso'], [/^device already saved/, 'Dispositivo già salvato'],
-  [/unable to authenticate.*/, 'accesso rifiutato, controlla utente e password'],
-  [/^(dial tcp|ssh: dial|read tcp).*(refused|timeout|no route|unreachable).*/s, 'Il dispositivo non risponde su questa porta'],
-  [/connection refused|actively refused/, 'connessione rifiutata'], [/i\/o timeout/, 'nessuna risposta in tempo'],
-  [/^no SNMP answer/, 'Nessuna risposta SNMP: servizio spento o community errata'],
-  [/no such host/, 'nome non trovato'], [/^session closed/, 'Sessione chiusa'], [/^file already exists/, 'Il file esiste già'],
-  [/permission denied/i, 'permesso negato'], [/is not installed/, 'non è installato'], [/^private key:/, 'Chiave privata:'],
-  [/^cannot reach wolmuti: .*/s, 'Impossibile raggiungere wolmuti'], [/^message too short/, 'Scrivi almeno qualche parola'],
-  [/^invalid mask/, 'Maschera non valida'],
-  [/^invalid IPv4 address/, 'Indirizzo IPv4 non valido'], [/^no active network interface/, 'Nessuna rete attiva'],
-  [/^SecureOn password.*/, 'La password SecureOn è composta da 6 byte esadecimali'], [/^invalid user name/, 'Nome utente non valido'],
-  [/^client name missing/, 'Scrivi il nome del cliente'], [/^site name missing/, 'Scrivi il nome di ogni sede'], [/^a client needs at least one site/, 'Serve almeno una sede'],
-  [/^wrong password/, 'Password errata'], [/^password too short/, 'La password deve avere almeno 8 caratteri'], [/^archive locked/, 'I clienti sono protetti: scrivi prima la password'],
-  [/^site in use/, 'La sede è aperta: chiudila prima di eliminarla'], [/^unknown client/, 'Cliente non trovato'],
-  [/^pkexec is missing: .*/, 'manca pkexec: avvia il programma con sudo'],
-  [/^pktmon is missing: .*/, 'manca pktmon: la cattura completa richiede Windows 10 versione 2004 o successiva'],
-  [/^capture stopped:?/, 'la cattura si è interrotta:'], [/^unsupported capture format/, 'formato della cattura non riconosciuto'],
-  [/^the update is not signed by wolmuti/, 'L\'aggiornamento non è firmato da wolmuti: non è stato installato'], [/^download interrupted:?.*/s, 'Scaricamento interrotto: riprova'],
-  [/^no automatic update for this system/, 'Aggiornamento automatico non disponibile per questa copia'], [/^already up to date/, 'Il programma è già aggiornato'],
-  [/^update already running/, 'Un aggiornamento è già in corso'], [/^the program folder is read-only: /, 'La cartella del programma è in sola lettura: '],
-  [/^move the app to Applications first/, 'Sposta prima l\'app in Applicazioni'], [/^installation failed: /, 'Installazione non riuscita: '], [/^damaged app: /, 'App danneggiata: '],
-  [/The attempted logon is invalid.*/i, 'Accesso rifiutato: utente o password errati'],
+  [/^administrator permission denied/, 'administrator_permission_denied'],
+  [/^empty range/, 'empty_range'],
+  [/^invalid (?:address|network|range) (.*)/, 'invalid_address'],
+  [/^invalid address/, 'invalid_address_only'],
+  [/range too large \(max (\d+).*/, 'range_too_large_max_d'],
+  [/range end precedes start/, 'range_end_precedes_start'],
+  [/^cannot resolve (.*)/, 'cannot_resolve'],
+  [/^invalid host/, 'invalid_host'],
+  [/^invalid port.*/, 'invalid_port'],
+  [/^invalid MAC address/, 'invalid_mac_address'],
+  [/^scan already running/, 'scan_already_running'],
+  [/^device already saved/, 'device_already_saved'],
+  [/unable to authenticate.*/, 'unable_to_authenticate'],
+  [/^(dial tcp|ssh: dial|read tcp).*(refused|timeout|no route|unreachable).*/s, 'dial_tcp_ssh_dial_read'],
+  [/connection refused|actively refused/, 'connection_refused_actively_refused'],
+  [/i\/o timeout/, 'i_o_timeout'],
+  [/^no SNMP answer/, 'no_snmp_answer'],
+  [/no such host/, 'no_such_host'],
+  [/^session closed/, 'session_closed'],
+  [/^file already exists/, 'file_already_exists'],
+  [/permission denied/i, 'permission_denied'],
+  [/is not installed/, 'is_not_installed'],
+  [/^private key:/, 'private_key'],
+  [/^cannot reach wolmuti: .*/s, 'cannot_reach_wolmuti'],
+  [/^message too short/, 'message_too_short'],
+  [/^invalid mask/, 'invalid_mask'],
+  [/^invalid IPv4 address/, 'invalid_ipv4_address'],
+  [/^no active network interface/, 'no_active_network_interface'],
+  [/^SecureOn password.*/, 'secureon_password'],
+  [/^invalid user name/, 'invalid_user_name'],
+  [/^client name missing/, 'client_name_missing'],
+  [/^site name missing/, 'site_name_missing'],
+  [/^a client needs at least one site/, 'a_client_needs_at_least'],
+  [/^wrong password/, 'wrong_password'],
+  [/^password too short/, 'password_too_short'],
+  [/^archive locked/, 'archive_locked'],
+  [/^site in use/, 'site_in_use'],
+  [/^unknown client/, 'unknown_client'],
+  [/^pkexec is missing: .*/, 'pkexec_is_missing'],
+  [/^pktmon is missing: .*/, 'pktmon_is_missing'],
+  [/^capture stopped:?/, 'capture_stopped'],
+  [/^unsupported capture format/, 'unsupported_capture_format'],
+  [/^the update is not signed by wolmuti/, 'the_update_is_not_signed'],
+  [/^download interrupted:?.*/s, 'download_interrupted'],
+  [/^no automatic update for this system/, 'no_automatic_update_for_this'],
+  [/^already up to date/, 'already_up_to_date'],
+  [/^update already running/, 'update_already_running'],
+  [/^the program folder is read-only: /, 'the_program_folder_is_read'],
+  [/^move the app to Applications first/, 'move_the_app_to_applications'],
+  [/^installation failed: /, 'installation_failed'],
+  [/^damaged app: /, 'damaged_app'],
+  [/The attempted logon is invalid.*/i, 'the_attempted_logon_is_invalid'],
 ];
 export function errText(e) {
   let s = String(e?.message ?? e);
-  if (lang === 'it') for (const [re, it] of errors) s = s.replace(re, it);
+  for (const [re, key] of errors) if (texts['error.' + key]) s = s.replace(re, (...m) => t('error.' + key, typeof m[1] === 'string' ? m[1] : ''));
   return s;
 }

@@ -1,0 +1,35 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test ./...
+      # Uses the real network functions of each system.
+      - run: go run . scan 127.0.0.1
+      # Complete capture: the runners allow administrator commands.
+      - if: runner.os == 'Windows'
+        run: |
+          go build -o uns.exe .
+          ./uns.exe listen -full -time 25 -format json | Tee-Object listen.json
+          if (-not (Select-String '"full": true' listen.json)) { exit 1 }
+        shell: pwsh
+      - if: runner.os != 'Windows'
+        run: |
+          go build -o uns .
+          sudo ./uns listen -full -time 15 -format json | tee listen.json
+          grep -q '"full": true' listen.json

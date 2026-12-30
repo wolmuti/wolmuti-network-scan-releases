@@ -1,0 +1,25 @@
+PuTTY @PUTTY@ e/and WinSCP @WINSCP@
+
+ITALIANO
+Questi due programmi sono allegati senza alcuna modifica. Sono programmi separati,
+dei rispettivi autori, che Universal Network Scan si limita ad avviare. wolmuti non
+è collegata agli autori. Se cancelli questa cartella, SSH e SFTP integrati continuano
+a funzionare.
+
+PuTTY: licenza MIT, vedi PuTTY\LICENCE.txt - https://www.chiark.greenend.org.uk/~sgtatham/putty/
+WinSCP: licenza GNU GPL versione 3, vedi WinSCP\license.txt - https://winscp.net/
+Il codice sorgente di WinSCP @WINSCP@ è pubblicato accanto ai pacchetti di Universal
+Network Scan (WinSCP-@WINSCP@-Source.zip) e su
+https://sourceforge.net/projects/winscp/files/WinSCP/@WINSCP@/
+
+ENGLISH
+These two programs are included without any modification. They are separate programs
+by their respective authors, which Universal Network Scan only starts. wolmuti is not
+affiliated with the authors. If you delete this folder, the built-in SSH and SFTP keep
+working.
+
+PuTTY: MIT license, see PuTTY\LICENCE.txt
+WinSCP: GNU GPL version 3, see WinSCP\license.txt
+The source code of WinSCP @WINSCP@ is published next to the Universal Network Scan
+packages (WinSCP-@WINSCP@-Source.zip) and at
+https://sourceforge.net/projects/winscp/files/WinSCP/@WINSCP@/

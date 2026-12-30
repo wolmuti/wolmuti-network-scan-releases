@@ -87,11 +87,12 @@ add_action( 'wp_head', function () {
 }, 101 );
 
 /* 9, 13: gli indirizzi con il vecchio nome portano a quelli nuovi */
-add_action( 'template_redirect', function () {
+add_action( 'init', function () {
 	$p = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
 	if ( preg_match( '~^/(?:(it|en|fr|pt|es)/)?universal-network-scan(?:-(en|fr|pt|es))?/?$~', $p, $m ) ) {
 		$l = ! empty( $m[2] ) ? $m[2] : ( ! empty( $m[1] ) ? $m[1] : 'it' );
-		wp_safe_redirect( home_url( '/' . $l . '/wolmuti-network-scan' . ( 'it' === $l ? '' : '-' . $l ) . '/' ), 301 );
+		$q = (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_QUERY );
+		wp_safe_redirect( home_url( '/' . $l . '/wolmuti-network-scan' . ( 'it' === $l ? '' : '-' . $l ) . '/' ) . ( '' !== $q ? '?' . $q : '' ), 301 );
 		exit;
 	}
 }, 0 );

@@ -27,7 +27,7 @@ threading.Thread(target=site.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{site.server_port}'
 env = dict(os.environ, WOLMUTI_API=base, WOLMUTI_FILES=base + '/scarica')
 data = {'win32': os.path.join(os.environ.get('APPDATA', ''), 'UniversalNetworkScan'),
-        'darwin': os.path.expanduser('~/Library/Application Support/UniversalNetworkScan')}.get(sys.platform, os.path.expanduser('~/.config/UniversalNetworkScan'))
+        'darwin': os.path.expanduser('~/Library/Application Support/UniversalNetworkScan')}.get(sys.platform, os.path.join(os.environ.get('XDG_CONFIG_HOME') or os.path.expanduser('~/.config'), 'UniversalNetworkScan'))
 near = os.path.join(os.path.dirname(os.path.abspath(program[-1] if os.path.isfile(program[-1]) else program[0])), 'dati-data')
 if os.path.isdir(near): data = near
 running = os.path.join(data, 'running')

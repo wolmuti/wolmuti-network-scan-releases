@@ -18,7 +18,7 @@ for OLD in $(cat previous.txt); do
   F=$(ls "$PWD/$OLD"/*.deb | grep -E "$M" | head -1)
   sudo apt-get remove -yq $P >/dev/null 2>&1 || true
   sudo apt-get install -yq "$F" >/dev/null
-  sudo env HOME="$(mktemp -d)" python3 scripts/test-update.py "$D" "$V" $O -no-window
+  sudo env -u XDG_CONFIG_HOME HOME="$(mktemp -d)" python3 scripts/test-update.py "$D" "$V" $O -no-window
   check $P; check $O; ! dpkg -s $O >/dev/null 2>&1
   echo "== update button from $OLD, portable"
   M=x86_64; [ "$1" = arm64 ] && M=aarch64

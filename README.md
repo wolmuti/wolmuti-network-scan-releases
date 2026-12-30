@@ -65,5 +65,5 @@ Le versioni che finiscono con `-dev` non contattano wolmuti.com. Con `WOLMUTI_AP
 1. Aggiorna `VERSION` e `CHANGELOG.md`, rifai immagini (`test/lab/capture.mjs`) e manuali.
 2. `UPDATE_KEY=chiave.pem scripts/build.sh`: la chiave firma l'elenco del pulsante «Aggiorna ora» e non va mai nel repository.
 3. Copia `dist/` nella cartella `v<versione>/` e fai push: **Actions › Pacchetti** prova i file su Windows, macOS e Linux veri, x64 e ARM.
-4. In WordPress, **Bacheca › Software wolmuti › Impostazioni**, aggiorna la voce `universal-network-scan`; `…_update.json`, `…_update.zip` e `…_update.tar.gz` hanno `"os": "aggiornamento"`.
+4. In WordPress, **Bacheca › Software wolmuti › Impostazioni**, aggiorna la voce `universal-network-scan` (modello in `docs/sito/impostazioni.json`); `…_update.json`, `…_update.zip` e `…_update.tar.gz` hanno `"os": "aggiornamento"`.
 5. Novità e testi della pagina: snippet «Wolmuti – Pagina Network Scan», copia in `docs/sito/pagina.php`.

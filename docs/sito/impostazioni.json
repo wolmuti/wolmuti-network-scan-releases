@@ -1,0 +1,164 @@
+{
+ "nome": "Wolmuti Network Scan",
+ "nome_en": "Wolmuti Network Scan",
+ "versione": "0.1.0-beta.7",
+ "data": "2026-12-30",
+ "repo": "wolmuti/wolmuti-network-scan-releases",
+ "tag": "v0.1.0-beta.7",
+ "pagina": "https://wolmuti.com/it/wolmuti-network-scan/",
+ "youtube_it": "",
+ "youtube_en": "",
+ "descrizione_it": "Trova i dispositivi della tua rete e raggiungili da un solo programma. Gratuito, per Windows, macOS e Linux.",
+ "descrizione_en": "Find the devices on your network and reach them from a single program. Free, for Windows, macOS and Linux.",
+ "file": [
+  {
+   "os": "windows",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Windows_x64-setup.exe",
+   "it": "Windows 10/11 (64 bit): installer",
+   "en": "Windows 10/11 (64-bit): installer"
+  },
+  {
+   "os": "windows",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Windows_x64_Portable.zip",
+   "it": "Windows (64 bit): portatile, si avvia senza installare",
+   "en": "Windows (64-bit): portable, runs without installing"
+  },
+  {
+   "os": "windows",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Windows_arm64-setup.exe",
+   "it": "Windows 11 ARM: installer",
+   "en": "Windows 11 ARM: installer"
+  },
+  {
+   "os": "windows",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Windows_arm64_Portable.zip",
+   "it": "Windows 11 ARM: portatile",
+   "en": "Windows 11 ARM: portable"
+  },
+  {
+   "os": "windows",
+   "nome": "WinSCP-6.7.2-Source.zip",
+   "it": "Sorgenti di WinSCP (licenza GPL), per sviluppatori",
+   "en": "WinSCP source code (GPL license), for developers"
+  },
+  {
+   "os": "macos",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_macOS_universal.zip",
+   "it": "macOS 13 o successivo (Apple Silicon e Intel)",
+   "en": "macOS 13 or later (Apple Silicon and Intel)"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Linux_x64.deb",
+   "it": ".deb per Ubuntu, Debian e Mint",
+   "en": ".deb for Ubuntu, Debian and Mint"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Linux_x64.rpm",
+   "it": ".rpm per Fedora e openSUSE",
+   "en": ".rpm for Fedora and openSUSE"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Linux_x64_Portable.tar.gz",
+   "it": "Portatile per tutte le distribuzioni",
+   "en": "Portable for any distribution"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Linux_arm64.deb",
+   "it": "ARM 64 bit: .deb",
+   "en": "ARM 64-bit: .deb"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Linux_arm64.rpm",
+   "it": "ARM 64 bit: .rpm",
+   "en": "ARM 64-bit: .rpm"
+  },
+  {
+   "os": "linux",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Linux_arm64_Portable.tar.gz",
+   "it": "ARM 64 bit: portatile",
+   "en": "ARM 64-bit: portable"
+  },
+  {
+   "os": "manuale",
+   "nome": "Manuale-Wolmuti-Network-Scan-0.1.0-beta.7-ITA.pdf",
+   "it": "Italiano (PDF)",
+   "en": "Italiano (PDF)",
+   "lingua": "it"
+  },
+  {
+   "os": "manuale",
+   "nome": "Manuale-Wolmuti-Network-Scan-0.1.0-beta.7-ENG.pdf",
+   "it": "English (PDF)",
+   "en": "English (PDF)",
+   "lingua": "en"
+  },
+  {
+   "os": "manuale",
+   "nome": "Manuale-Wolmuti-Network-Scan-0.1.0-beta.7-FRA.pdf",
+   "it": "Français (PDF)",
+   "en": "Français (PDF)",
+   "lingua": "fr"
+  },
+  {
+   "os": "manuale",
+   "nome": "Manuale-Wolmuti-Network-Scan-0.1.0-beta.7-POR.pdf",
+   "it": "Português (PDF)",
+   "en": "Português (PDF)",
+   "lingua": "pt"
+  },
+  {
+   "os": "manuale",
+   "nome": "Manuale-Wolmuti-Network-Scan-0.1.0-beta.7-ESP.pdf",
+   "it": "Español (PDF)",
+   "en": "Español (PDF)",
+   "lingua": "es"
+  },
+  {
+   "os": "aggiornamento",
+   "nome": "UniversalNetworkScan_0.1.0-beta.7_update.json",
+   "it": "Elenco firmato per l’aggiornamento automatico",
+   "en": "Signed list for the automatic update"
+  },
+  {
+   "os": "aggiornamento",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_update.json",
+   "it": "Elenco firmato per l’aggiornamento automatico",
+   "en": "Signed list for the automatic update"
+  },
+  {
+   "os": "aggiornamento",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Windows_x64_update.zip",
+   "it": "Aggiornamento automatico della versione portatile",
+   "en": "Automatic update of the portable version"
+  },
+  {
+   "os": "aggiornamento",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Windows_arm64_update.zip",
+   "it": "Aggiornamento automatico della versione portatile",
+   "en": "Automatic update of the portable version"
+  },
+  {
+   "os": "aggiornamento",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Linux_x64_update.tar.gz",
+   "it": "Aggiornamento automatico della versione portatile",
+   "en": "Automatic update of the portable version"
+  },
+  {
+   "os": "aggiornamento",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_Linux_arm64_update.tar.gz",
+   "it": "Aggiornamento automatico della versione portatile",
+   "en": "Automatic update of the portable version"
+  },
+  {
+   "os": "aggiornamento",
+   "nome": "WolmutiNetworkScan_0.1.0-beta.7_macOS_universal_update.zip",
+   "it": "Aggiornamento automatico per macOS",
+   "en": "Automatic update for macOS"
+  }
+ ]
+}

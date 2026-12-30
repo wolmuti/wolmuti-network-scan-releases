@@ -11,7 +11,11 @@ Cambiano solo i nomi dei file, della cartella e dei pacchetti. Valgono i control
 | Prove automatiche del codice (`go test ./...`) | Superate. |
 | Linux x64: aggiornamento da beta.5 e beta.6, .deb e portatile | Superato, con i dati conservati e senza file vecchi rimasti. |
 | Windows x64 simulato (Wine): installazione, disinstallazione, aggiornamento da beta.5 e beta.6, installata e portatile | Superate, con i dati conservati e senza file vecchi rimasti. |
-| Windows, macOS e Linux ARM su macchine vere, controllo antivirus | Partono da soli a ogni pubblicazione, dalla pagina dei risultati qui sotto. |
+| Windows vero (Windows 11 ARM, Server 2022 e più recente x64): installazione, disinstallazione, aggiornamento da beta.5 e beta.6 | Superate. |
+| Linux vero x64 e ARM: .deb, .rpm (Fedora), portatile, aggiornamento da beta.5 e beta.6 | Superate. |
+| Antivirus Microsoft Defender sui pacchetti | Nessuna minaccia. |
+| Vulnerabilità note e chiavi dimenticate | Nessuna. |
+| macOS su un Mac vero | In attesa di una macchina di prova di GitHub. |
 
 ## 0.1.0-beta.6 · 30 dicembre 2026
 
@@ -24,7 +28,7 @@ Cambiano solo i nomi dei file, della cartella e dei pacchetti. Valgono i control
 | Accessibilità WCAG 2.1 A e AA, tema chiaro e scuro, ingrandimento 200%, uso da tastiera | Superata. |
 | Aggiornamento automatico dalla beta.5 | Superato su Linux x64, installato (.deb) e portatile, con i dati conservati. |
 | Windows x64 simulato (Wine) | Superate: installazione, disinstallazione con i dati conservati, aggiornamento dalla beta.5 installata e portatile. |
-| Windows, macOS e Linux ARM su macchine vere, controllo antivirus | Non ancora svolti: le macchine di prova di GitHub non erano disponibili. Partono da soli appena tornano. |
+| Windows vero x64 e ARM, controllo antivirus | Superati, dopo la pubblicazione. |
 | Nome «Wolmuti Network Scan» | Ricerca sul web, su GitHub e nei negozi di app: nessun altro lo usa. Le banche dati ufficiali dei marchi non sono state consultate. |
 
 Non ancora provato: apparati di rete veri di marche diverse e le finestre di autorizzazione del sistema durante l'aggiornamento.

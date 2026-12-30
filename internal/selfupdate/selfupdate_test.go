@@ -61,7 +61,7 @@ func TestFetch(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if r.URL.Path == "/UniversalNetworkScan_2.0.0_update.json" {
+				if r.URL.Path == "/WolmutiNetworkScan_2.0.0_update.json" {
 					w.Write(c.manifest)
 				} else {
 					w.Write(c.pack)
@@ -153,13 +153,47 @@ func TestExtract(t *testing.T) {
 		return p
 	}
 	dir := t.TempDir()
-	if err := extract(pack("Top/a", "Top/b/c", "other"), "Top", dir); err != nil {
+	if err := extract(pack("Top/a", "Top/b/c", "other"), "", dir); err != nil {
 		t.Fatal(err)
 	}
 	if got := content(t, dir); len(got) != 2 || got["b/c"] == "" {
 		t.Fatal(got)
 	}
-	if err := extract(pack("Top/../../evil"), "Top", filepath.Join(dir, "x")); err == nil {
+	if err := extract(pack("Top/../../evil"), "", filepath.Join(dir, "x")); err == nil {
 		t.Fatal("path outside the folder accepted")
+	}
+}
+
+func TestRename(t *testing.T) {
+	names := [2]string{"old", "new"}
+	for name, c := range map[string]struct {
+		files  map[string]string
+		run    string
+		fails  bool
+		moved  bool
+		starts int
+	}{
+		"after an update":   {map[string]string{"old": "2"}, "old", false, true, 1},
+		"present name":      {map[string]string{"new": "2"}, "new", false, false, 0},
+		"both are there":    {map[string]string{"old": "1", "new": "2"}, "old", false, false, 0},
+		"does not start":    {map[string]string{"old": "2"}, "old", true, false, 1},
+		"named by the user": {map[string]string{"scan": "2"}, "scan", false, false, 0},
+	} {
+		dir, starts := t.TempDir(), 0
+		put(t, dir, c.files)
+		got := rename(filepath.Join(dir, c.run), names, func(to string) error {
+			starts++
+			if c.fails {
+				return errors.New("no")
+			}
+			return nil
+		})
+		want := c.files
+		if c.moved {
+			want = map[string]string{"new": c.files["old"]}
+		}
+		if got != c.moved || starts != c.starts || !equal(content(t, dir), want) {
+			t.Errorf("%s: %v, %d starts, %v", name, got, starts, content(t, dir))
+		}
 	}
 }

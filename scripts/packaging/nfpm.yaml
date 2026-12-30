@@ -1,4 +1,4 @@
-name: universal-network-scan
+name: wolmuti-network-scan
 arch: ${ARCH}
 version: ${VERSION}
 section: net
@@ -11,10 +11,16 @@ description: |
   Wolmuti Network Scan: network scanner with integrated remote tools (BETA)
   Finds IP and MAC addresses, names and services of the devices on the network
   and opens SSH, SFTP, VNC, remote desktop and Wake-on-LAN.
+# The package had this name up to 0.1.0-beta.6: the new one takes its place.
+replaces: [universal-network-scan]
+conflicts: [universal-network-scan]
+provides: [universal-network-scan]
 recommends: [xdg-utils, putty, pkexec]
 suggests: [filezilla, remmina]
 contents:
-  - {expand: true, src: "${WORK}/linux-${ARCH}/universal-network-scan", dst: /usr/bin/universal-network-scan, file_info: {mode: 0755}}
-  - {src: scripts/packaging/universal-network-scan.desktop, dst: /usr/share/applications/universal-network-scan.desktop}
-  - {src: assets/icon.png, dst: /usr/share/icons/hicolor/512x512/apps/universal-network-scan.png}
-  - {expand: true, src: "${WORK}/common/*", dst: /usr/share/doc/universal-network-scan/}
+  - {expand: true, src: "${WORK}/linux-${ARCH}/wolmuti-network-scan", dst: /usr/bin/wolmuti-network-scan, file_info: {mode: 0755}}
+  # The update button of those versions starts the program by its old name.
+  - {src: /usr/bin/wolmuti-network-scan, dst: /usr/bin/universal-network-scan, type: symlink}
+  - {src: scripts/packaging/wolmuti-network-scan.desktop, dst: /usr/share/applications/wolmuti-network-scan.desktop}
+  - {src: assets/icon.png, dst: /usr/share/icons/hicolor/512x512/apps/wolmuti-network-scan.png}
+  - {expand: true, src: "${WORK}/common/*", dst: /usr/share/doc/wolmuti-network-scan/}

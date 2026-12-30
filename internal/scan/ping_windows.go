@@ -52,7 +52,7 @@ func EchoTTL(ip netip.Addr, ttl uint8, timeout time.Duration) (PingResult, error
 		return PingResult{}, err
 	}
 	defer procIcmpClose.Call(h)
-	data := []byte("universal-network-scan-echo-data")
+	data := []byte("wolmuti-network-scan-echo-data")
 	opt := ipOptions{TTL: ttl}
 	buf := make([]uint64, 256) // uint64 keeps the reply structure aligned
 	b := ip.As4()

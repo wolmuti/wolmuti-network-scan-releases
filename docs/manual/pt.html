@@ -27,7 +27,7 @@
 <p>Escolhe <b>x64</b> para os computadores com processador Intel ou AMD, <b>arm64</b> para os que têm processador ARM, como os portáteis Snapdragon ou o Raspberry Pi. No Windows encontras isso em <b>Definições › Sistema › Acerca de</b>, em «Tipo de sistema».</p>
 <h2>Windows</h2>
 <ol><li>Faz duplo clique no ficheiro <code>setup.exe</code>, aceita a licença e segue os passos.</li><li>Se aparecer «O Windows protegeu o seu PC», escolhe <b>Mais informações</b> e depois <b>Executar mesmo assim</b>. O aviso aparece porque o programa ainda não está assinado digitalmente: a assinatura chegará com a versão oficial.</li></ol>
-<p>Na versão portátil, extrai todo o zip para uma pasta e abre <code>UniversalNetworkScan.exe</code>. Os dados ficam na pasta <code>dati-data</code> ao lado do programa: se a eliminares, os dados vão para o perfil do utilizador.</p>
+<p>Na versão portátil, extrai todo o zip para uma pasta e abre <code>WolmutiNetworkScan.exe</code>. Os dados ficam na pasta <code>dati-data</code> ao lado do programa: se a eliminares, os dados vão para o perfil do utilizador.</p>
 <p>O programa abre numa janela que usa o Microsoft Edge, já presente no Windows, ou o Google Chrome.</p>
 <h2>macOS</h2>
 <ol><li>Abre o zip e arrasta <b>Wolmuti Network Scan</b> para Aplicações.</li><li>No primeiro arranque o macOS avisa que o programador não está verificado. Abre <b>Definições do Sistema › Privacidade e segurança</b> e escolhe <b>Abrir na mesma</b>.</li><li>Quando o macOS pedir acesso aos dispositivos da rede local, escolhe <b>Permitir</b>: sem esta permissão a análise não encontra nada.</li></ol>
@@ -42,9 +42,9 @@ tar xf WolmutiNetworkScan_…_Linux_x64_Portable.tar.gz   # portátil</pre>
 <img src="update">
 <ul><li><b>Windows instalado e pacotes Linux</b>: o sistema pede a autorização de administrador. Se a recusares, ou se algo falhar, ficas com a versão que tens.</li><li><b>Versões portáteis</b>: atualiza-se a pasta do programa, sem autorizações. A pasta <code>dati-data</code> não é tocada.</li><li><b>macOS</b>: a app tem de estar em Aplicações ou noutra pasta onde possas escrever. Depois da atualização o macOS pode voltar a pedir acesso à rede local.</li></ul>
 <p>As sessões abertas são fechadas e a análise livre não guardada perde-se: o programa avisa-te antes. Só são instalados os pacotes com a assinatura eletrónica da wolmuti. As versões até à beta.4 não têm o botão: transfere a nova versão de wolmuti.com e instala-a por cima.</p>
-<p>Até à beta.5 o programa chamava-se Universal Network Scan. Depois da atualização mudam o nome e os ícones, os teus dados ficam onde estão.</p>
+<p>As primeiras versões chamavam-se Universal Network Scan. Depois da atualização mudam o nome, os ícones e os ficheiros do programa; os teus dados ficam onde estão. Se tinhas criado um atalho para o ficheiro antigo, cria-o de novo.</p>
 <h2>Desinstalar o programa</h2>
-<ul><li><b>Windows</b>: <b>Definições › Aplicações</b>. É-te perguntado se queres eliminar também os teus dados: se escolheres Não, ficam para uma futura instalação.</li><li><b>macOS</b>: move a app para o Lixo.</li><li><b>Linux</b>: <code>sudo apt remove universal-network-scan</code> ou <code>sudo dnf remove universal-network-scan</code>.</li><li><b>Portátil</b>: elimina a pasta.</li></ul>
+<ul><li><b>Windows</b>: <b>Definições › Aplicações</b>. É-te perguntado se queres eliminar também os teus dados: se escolheres Não, ficam para uma futura instalação.</li><li><b>macOS</b>: move a app para o Lixo.</li><li><b>Linux</b>: <code>sudo apt remove wolmuti-network-scan</code> ou <code>sudo dnf remove wolmuti-network-scan</code>.</li><li><b>Portátil</b>: elimina a pasta.</li></ul>
 <p>Em macOS e Linux, para eliminar também os dados, apaga a pasta indicada em <b>Definições</b>.</p>
 
 <h1>Primeiro arranque</h1>
@@ -185,7 +185,7 @@ tar xf WolmutiNetworkScan_…_Linux_x64_Portable.tar.gz   # portátil</pre>
 <h3>A atualização automática falha</h3><p>A mensagem indica o motivo. Podes sempre transferir a nova versão de wolmuti.com e instalá-la por cima: os dados mantêm-se.</p>
 <h3>Onde estão os meus dados?</h3><p>O caminho está escrito em <b>Definições</b>. No Windows, a desinstalação pergunta-te se os queres eliminar. Os dispositivos guardados com as versões até à beta.3 estão no cliente «Archivio precedente / Previous archive».</p>
 <h3>No arranque já não vejo os dispositivos</h3><p>O programa arranca sempre com uma análise livre vazia. Abre o local em <b>Clientes e locais</b>.</p>
-<h3>Pode usar-se na linha de comandos?</h3><p>Sim, com mensagens em inglês. No Windows usa <code>uns-cli.exe</code>, nos outros <code>universal-network-scan</code>:</p>
-<pre>universal-network-scan scan 192.168.1.0/24 -format csv -lang pt
-universal-network-scan listen -time 60 -full
-universal-network-scan wake AA:BB:CC:DD:EE:FF</pre>
+<h3>Pode usar-se na linha de comandos?</h3><p>Sim, com mensagens em inglês. No Windows usa <code>wns-cli.exe</code>, nos outros <code>wolmuti-network-scan</code>:</p>
+<pre>wolmuti-network-scan scan 192.168.1.0/24 -format csv -lang pt
+wolmuti-network-scan listen -time 60 -full
+wolmuti-network-scan wake AA:BB:CC:DD:EE:FF</pre>

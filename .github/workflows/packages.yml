@@ -22,6 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0, filter: 'blob:none' }
+      - name: Il sito vero resta fuori dalle prove
+        shell: pwsh
+        run: Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`n127.0.0.1 wolmuti.com"
       - shell: pwsh
         run: scripts/test-windows.ps1 ${{ matrix.arch }}
       - name: Controllo antivirus (Microsoft Defender)
@@ -40,6 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0, filter: 'blob:none' }
+      - run: echo "127.0.0.1 wolmuti.com" | sudo tee -a /etc/hosts # il sito vero resta fuori dalle prove
       - run: scripts/test-macos.sh
   linux:
     strategy:
@@ -53,4 +57,5 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0, filter: 'blob:none' }
+      - run: echo "127.0.0.1 wolmuti.com" | sudo tee -a /etc/hosts # il sito vero resta fuori dalle prove
       - run: scripts/test-linux.sh ${{ matrix.arch }}

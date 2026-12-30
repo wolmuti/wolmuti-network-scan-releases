@@ -139,7 +139,7 @@ func httpBanner(ctx context.Context, u string) (string, []string, bool) {
 	if err != nil {
 		return "", nil, false
 	}
-	req.Header.Set("User-Agent", "UniversalNetworkScan")
+	req.Header.Set("User-Agent", "WolmutiNetworkScan")
 	res, err := probeClient.Do(req)
 	if err != nil {
 		return "", nil, false

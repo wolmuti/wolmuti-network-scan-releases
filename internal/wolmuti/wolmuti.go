@@ -22,12 +22,12 @@ import (
 )
 
 const (
-	// AppID identifies this program on the website.
+	// AppID identifies this program on the website, since its first version.
 	AppID = "universal-network-scan"
 	// SupportEmail receives the reports.
 	SupportEmail = "support@wolmuti.com"
 
-	logName  = "universal-network-scan.log"
+	logName  = "wolmuti-network-scan.log"
 	logLimit = 1 << 20
 	logTail  = 60 << 10
 )
@@ -66,7 +66,7 @@ func send(ctx context.Context, method, path, version string, in, out any) error 
 		return err
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "UniversalNetworkScan/"+version)
+	req.Header.Set("User-Agent", "WolmutiNetworkScan/"+version)
 	res, err := client.Do(req)
 	if err != nil {
 		return err
@@ -178,6 +178,9 @@ var logPath string
 // set aside as .1 at start-up.
 func OpenLog(dir string) error {
 	logPath = filepath.Join(dir, logName)
+	if _, err := os.Stat(logPath); err != nil { // its name up to 0.1.0-beta.6
+		os.Rename(filepath.Join(dir, "universal-network-scan.log"), logPath)
+	}
 	if st, err := os.Stat(logPath); err == nil && st.Size() > logLimit {
 		os.Rename(logPath, logPath+".1")
 	}

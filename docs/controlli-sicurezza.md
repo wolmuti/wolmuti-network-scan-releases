@@ -2,6 +2,17 @@
 
 Nota datata dei controlli prima di ogni pubblicazione. Per segnalare un problema: [SECURITY.md](../SECURITY.md).
 
+## 0.1.0-beta.7 · 31 dicembre 2026
+
+Cambiano solo i nomi dei file, della cartella e dei pacchetti. Valgono i controlli della beta.6, ripetuti dove il cambio conta:
+
+| Controllo | Esito |
+|---|---|
+| Prove automatiche del codice (`go test ./...`) | Superate. |
+| Linux x64: aggiornamento da beta.5 e beta.6, .deb e portatile | Superato, con i dati conservati e senza file vecchi rimasti. |
+| Windows x64 simulato (Wine): installazione, disinstallazione, aggiornamento da beta.5 e beta.6, installata e portatile | Superate, con i dati conservati e senza file vecchi rimasti. |
+| Windows, macOS e Linux ARM su macchine vere, controllo antivirus | Partono da soli a ogni pubblicazione, dalla pagina dei risultati qui sotto. |
+
 ## 0.1.0-beta.6 · 30 dicembre 2026
 
 | Controllo | Esito |

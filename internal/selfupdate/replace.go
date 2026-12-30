@@ -23,12 +23,12 @@ const (
 	maxFile    = 1 << 30
 )
 
-// extract writes the files of a .zip or .tar.gz below top into dir. The top
-// *.app stands for the only app in the package, whatever its name is.
+// extract writes into dir the files below the only folder of a .zip or
+// .tar.gz, whatever its name is. The top *.app takes only an app.
 func extract(file, top, dir string) error {
 	write := func(name string, mode fs.FileMode, r io.Reader) error {
 		first, rel, ok := strings.Cut(name, "/")
-		if first != top && (top != "*.app" || !strings.HasSuffix(first, ".app")) {
+		if top == "*.app" && !strings.HasSuffix(first, ".app") {
 			return nil
 		}
 		if !ok || rel == "" || strings.HasSuffix(rel, "/") {
@@ -176,13 +176,13 @@ func same(a, b string) bool {
 }
 
 // unpackOver updates a portable folder.
-func unpackOver(file, top, dir string) error {
+func unpackOver(file, dir string) error {
 	tmp, err := os.MkdirTemp(dir, tempPrefix) // same disk, so files can be moved
 	if err != nil {
 		return err
 	}
 	defer os.RemoveAll(tmp)
-	if err := extract(file, top, tmp); err != nil {
+	if err := extract(file, "", tmp); err != nil {
 		return err
 	}
 	return replace(tmp, dir)
@@ -217,10 +217,12 @@ func Clean(dataDir string) {
 	// Not the whole folder, which may hold other files of the user.
 	old, _ := filepath.Glob(filepath.Join(i.dir, "*"+oldSuffix))
 	tools, _ := filepath.Glob(filepath.Join(i.dir, "strumenti-tools", "*", "*"+oldSuffix))
-	// The manuals up to 0.1.0-beta.5, under the previous name of the program.
-	manuals := []string{filepath.Join(i.dir, "Manuale-Universal-Network-Scan-BETA-ITA.pdf"), filepath.Join(i.dir, "User-Guide-Universal-Network-Scan-BETA-ENG.pdf")}
-	for _, f := range slices.Concat(old, tools, manuals) {
+	for _, f := range slices.Concat(old, tools) {
 		os.Remove(f)
+	}
+	// Files that had the previous name of the program, up to 0.1.0-beta.6.
+	for _, f := range []string{"uns-cli.exe", "Manuale-Universal-Network-Scan-BETA-ITA.pdf", "User-Guide-Universal-Network-Scan-BETA-ENG.pdf"} {
+		os.Remove(filepath.Join(i.dir, f))
 	}
 }
 

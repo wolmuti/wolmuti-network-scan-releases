@@ -37,7 +37,7 @@ func locate() (installation, error) {
 	}
 	dir := filepath.Dir(exe)
 	return installation{kind: "linux-portable-" + runtime.GOARCH, dir: dir, start: start, check: func() error { return writable(dir) },
-		install: func(file string) error { return unpackOver(file, "UniversalNetworkScan", dir) }}, nil
+		install: func(file string) error { return unpackOver(file, dir) }}, nil
 }
 
 func asRoot(command ...string) error {

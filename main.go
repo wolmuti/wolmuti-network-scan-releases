@@ -58,14 +58,14 @@ var version = "0.0.0-dev"
 
 const usage = `Wolmuti Network Scan %s BETA - support@wolmuti.com
 
-  universal-network-scan                    open the application
-  universal-network-scan scan RANGE         scan from the command line
+  wolmuti-network-scan                    open the application
+  wolmuti-network-scan scan RANGE         scan from the command line
         -profile fast|standard|deep  -format table|csv|json  -lang it|en|fr|pt|es
-  universal-network-scan listen             list the devices heard on the network,
+  wolmuti-network-scan listen             list the devices heard on the network,
                                             also those with another IP class
         -interface NAME  -time SECONDS  -full  -ranges RANGE  -format table|json
-  universal-network-scan wake MAC           send a Wake-on-LAN packet
-  universal-network-scan version
+  wolmuti-network-scan wake MAC           send a Wake-on-LAN packet
+  wolmuti-network-scan version
 
 Options of the application:
   -no-window     do not open a window, only print the address
@@ -134,6 +134,9 @@ func runApp(args []string) error {
 	port := f.Int("port", 0, "")
 	if err := f.Parse(args); err != nil {
 		return err
+	}
+	if selfupdate.Rename(args) {
+		return nil
 	}
 	dir := store.Dir()
 	if err := os.MkdirAll(dir, 0o700); err != nil {

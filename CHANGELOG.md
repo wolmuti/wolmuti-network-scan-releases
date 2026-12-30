@@ -2,6 +2,12 @@
 
 ## Italiano
 
+### 0.1.0-beta.7
+
+**Modificato**
+- Il programma si chiama WolmutiNetworkScan.exe su Windows e wolmuti-network-scan su Linux. Cambiano anche la cartella e i pacchetti.
+- Se aggiorni dal programma, i file vecchi vengono sostituiti e i tuoi dati restano dove sono.
+
 ### 0.1.0-beta.6
 
 **Aggiunto**
@@ -37,6 +43,12 @@
 - Prima versione di prova.
 
 ## English
+
+### 0.1.0-beta.7
+
+**Changed**
+- The program is called WolmutiNetworkScan.exe on Windows and wolmuti-network-scan on Linux. The folder and the packages change too.
+- If you update from the program, the old files are replaced and your data stays where it is.
 
 ### 0.1.0-beta.6
 
@@ -74,6 +86,12 @@
 
 ## Français
 
+### 0.1.0-beta.7
+
+**Modifié**
+- Le programme s'appelle WolmutiNetworkScan.exe sur Windows et wolmuti-network-scan sur Linux. Le dossier et les paquets changent aussi.
+- Si tu mets à jour depuis le programme, les anciens fichiers sont remplacés et tes données restent où elles sont.
+
 ### 0.1.0-beta.6
 
 **Ajouté**
@@ -110,6 +128,12 @@
 
 ## Português
 
+### 0.1.0-beta.7
+
+**Alterado**
+- O programa chama-se WolmutiNetworkScan.exe no Windows e wolmuti-network-scan no Linux. Mudam também a pasta e os pacotes.
+- Se atualizares a partir do programa, os ficheiros antigos são substituídos e os teus dados ficam onde estão.
+
 ### 0.1.0-beta.6
 
 **Adicionado**
@@ -145,6 +169,12 @@
 - Primeira versão de teste.
 
 ## Español
+
+### 0.1.0-beta.7
+
+**Modificado**
+- El programa se llama WolmutiNetworkScan.exe en Windows y wolmuti-network-scan en Linux. También cambian la carpeta y los paquetes.
+- Si actualizas desde el programa, los archivos antiguos se sustituyen y tus datos se quedan donde están.
 
 ### 0.1.0-beta.6
 

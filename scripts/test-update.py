@@ -32,6 +32,8 @@ near = os.path.join(os.path.dirname(os.path.abspath(program[-1] if os.path.isfil
 if os.path.isdir(near): data = near
 running = os.path.join(data, 'running')
 if os.path.exists(running): os.remove(running)
+if sys.platform == 'darwin': # what opens an app does not pass on the environment
+    for k in ('WOLMUTI_API', 'WOLMUTI_FILES'): subprocess.run(['launchctl', 'setenv', k, env[k]], check=True)
 subprocess.Popen(program, env=env)
 
 def link():

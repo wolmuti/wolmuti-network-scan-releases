@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Takes the previous version from the history of the repository, to try the
+# Takes the previous versions from the history of the repository, to try the
 # update button: only the current version stays in the main branch.
 set -euo pipefail
-OLD=v0.1.0-beta.5 COMMIT=b8a0c7b
-FULL=$(git rev-parse "$COMMIT^{commit}" 2>/dev/null) || { echo "fetch the whole history first"; exit 1; }
-[ -d "$OLD" ] || git archive "$FULL" "$OLD" | tar x
-echo "$OLD"
+for x in v0.1.0-beta.5:b8a0c7b v0.1.0-beta.6:de7d71b; do
+  OLD=${x%:*}; FULL=$(git rev-parse "${x#*:}^{commit}" 2>/dev/null) || { echo "fetch the whole history first" >&2; exit 1; }
+  [ -d "$OLD" ] || git archive "$FULL" "$OLD" | tar x
+  echo "$OLD"
+done

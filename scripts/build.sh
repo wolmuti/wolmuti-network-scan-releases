@@ -10,9 +10,11 @@ cd "$(dirname "$0")/.."
 export VERSION="${1:-$(cat VERSION)}"
 SHORT="${VERSION%%-*}"
 BASE="WolmutiNetworkScan_${VERSION}"
-# Inside the packages the folder and the programs keep the name used up to
-# 0.1.0-beta.5: the update button of those versions looks for it.
-TOP=UniversalNetworkScan
+TOP=WolmutiNetworkScan
+# The folder and the program had this name up to 0.1.0-beta.6. The update button
+# of those versions looks for it, so the portable packages also exist as
+# "_update": the program takes its present name when it starts.
+OLDTOP=UniversalNetworkScan
 export WORK=dist/work
 rm -rf dist; mkdir -p "$WORK/common" dist
 [ "$(ls docs/pdf/Manual-{it,en,fr,pt,es}.pdf | wc -l)" = 5 ] || { echo "manuals missing in docs/pdf"; exit 1; }
@@ -31,13 +33,13 @@ readme() { python3 scripts/readme.py "$VERSION" "$2" > "$1/LEGGIMI-README.txt"; 
 
 # ---- Windows
 go-winres simply --arch amd64,arm64 --icon assets/icon.ico --manifest gui --product-version "$SHORT.0" --file-version "$SHORT.0" \
-  --product-name "Wolmuti Network Scan" --file-description "Wolmuti Network Scan BETA" --copyright "© 2026 Fly System di Toto Alex – wolmuti" --original-filename UniversalNetworkScan.exe
+  --product-name "Wolmuti Network Scan" --file-description "Wolmuti Network Scan BETA" --copyright "© 2026 Fly System di Toto Alex – wolmuti" --original-filename WolmutiNetworkScan.exe
 trap 'rm -f rsrc_windows_*.syso' EXIT
 for a in amd64 arm64; do
   W="$WORK/windows-$a"; mkdir -p "$W" "$WORK/linux-$a"; cp "$WORK"/common/* "$W/"
-  gobuild windows $a "$W/UniversalNetworkScan.exe" "-H windowsgui" &
-  gobuild windows $a "$W/uns-cli.exe" &
-  gobuild linux $a "$WORK/linux-$a/universal-network-scan" &
+  gobuild windows $a "$W/WolmutiNetworkScan.exe" "-H windowsgui" &
+  gobuild windows $a "$W/wns-cli.exe" &
+  gobuild linux $a "$WORK/linux-$a/wolmuti-network-scan" &
   gobuild darwin $a "$WORK/darwin-$a" &
 done
 for p in $(jobs -p); do wait "$p"; done
@@ -68,6 +70,9 @@ for a in amd64 arm64; do
   P="$WORK/portable-$a/$TOP"; mkdir -p "$P/dati-data"; cp -r "$W"/* "$P/"; readme "$P" windows
   echo "Wolmuti Network Scan" > "$P/dati-data/LEGGIMI-README.txt"
   (cd "$WORK/portable-$a" && zip -q -r "../../${BASE}_Windows_${A}_Portable.zip" .)
+  U="$WORK/oldportable-$a/$OLDTOP"; mkdir -p "$U" # without the other programs, which have not changed
+  cp "$P"/*.txt "$P/wns-cli.exe" "$U/"; cp "$P/WolmutiNetworkScan.exe" "$U/UniversalNetworkScan.exe"
+  (cd "$WORK/oldportable-$a" && zip -q -r "../../${BASE}_Windows_${A}_update.zip" .)
 done
 
 # ---- Linux
@@ -75,15 +80,17 @@ for ARCH in amd64 arm64; do
   export ARCH; A=x64; [ $ARCH = arm64 ] && A=arm64
   for f in deb rpm; do nfpm package -f scripts/packaging/nfpm.yaml -p $f -t "dist/${BASE}_Linux_$A.$f" >/dev/null; done
   D="$WORK/tar-$ARCH/$TOP"; mkdir -p "$D/dati-data"
-  cp "$WORK/linux-$ARCH/universal-network-scan" "$WORK"/common/* "$D/"
+  cp "$WORK/linux-$ARCH/wolmuti-network-scan" "$WORK"/common/* "$D/"
   readme "$D" linux
   tar -C "$WORK/tar-$ARCH" --owner=0 --group=0 -czf "dist/${BASE}_Linux_${A}_Portable.tar.gz" $TOP
+  U="$WORK/oldtar-$ARCH/$OLDTOP"; mkdir -p "$U"; cp "$D"/*.txt "$U/"; cp "$D/wolmuti-network-scan" "$U/universal-network-scan"
+  tar -C "$WORK/oldtar-$ARCH" --owner=0 --group=0 -czf "dist/${BASE}_Linux_${A}_update.tar.gz" $OLDTOP
 done
 
 # ---- macOS (universal: Intel and Apple silicon)
 A="$WORK/mac/Wolmuti Network Scan.app"; mkdir -p "$A/Contents/MacOS" "$A/Contents/Resources"
-makefat "$A/Contents/MacOS/universal-network-scan" "$WORK/darwin-amd64" "$WORK/darwin-arm64"
-chmod 755 "$A/Contents/MacOS/universal-network-scan"
+makefat "$A/Contents/MacOS/wolmuti-network-scan" "$WORK/darwin-amd64" "$WORK/darwin-arm64"
+chmod 755 "$A/Contents/MacOS/wolmuti-network-scan"
 sed "s/@SHORT@/$SHORT/" scripts/packaging/Info.plist > "$A/Contents/Info.plist"
 cp assets/icon.icns "$A/Contents/Resources/icon.icns"
 rcodesign sign "$A" >/dev/null # ad hoc: no certificate during the beta
@@ -99,13 +106,17 @@ rm -rf "$WORK"
 
 # ---- Signed list of the packages for the update button
 if [ -n "${UPDATE_KEY:-}" ]; then
-  python3 - "$VERSION" "$BASE" dist > "$CACHE/payload" <<'PY'
+  for name in WolmutiNetworkScan UniversalNetworkScan; do # the second for the versions up to 0.1.0-beta.6
+  python3 - "$VERSION" "$BASE" dist $name > "$CACHE/payload" <<'PY'
 import hashlib, json, os, sys
-version, base, dist = sys.argv[1:]
+version, base, dist, asked = sys.argv[1:]
 kinds = {"windows-setup": "Windows_x64-setup.exe", "windows-setup-arm64": "Windows_arm64-setup.exe",
-         "windows-portable": "Windows_x64_Portable.zip", "windows-portable-arm64": "Windows_arm64_Portable.zip", "macos": "macOS_universal_update.zip",
+         "windows-portable": "Windows_x64_Portable.zip", "windows-portable-arm64": "Windows_arm64_Portable.zip", "macos": "macOS_universal.zip",
          "linux-deb-amd64": "Linux_x64.deb", "linux-deb-arm64": "Linux_arm64.deb", "linux-rpm-amd64": "Linux_x64.rpm", "linux-rpm-arm64": "Linux_arm64.rpm",
          "linux-portable-amd64": "Linux_x64_Portable.tar.gz", "linux-portable-arm64": "Linux_arm64_Portable.tar.gz"}
+if asked == "UniversalNetworkScan":
+    kinds |= {"macos": "macOS_universal_update.zip", "windows-portable": "Windows_x64_update.zip", "windows-portable-arm64": "Windows_arm64_update.zip",
+              "linux-portable-amd64": "Linux_x64_update.tar.gz", "linux-portable-arm64": "Linux_arm64_update.tar.gz"}
 files = {}
 for kind, end in kinds.items():
     name = f"{base}_{end}"
@@ -116,7 +127,8 @@ print(json.dumps({"version": version, "files": files}), end="")
 PY
   openssl pkeyutl -sign -rawin -inkey "$UPDATE_KEY" -in "$CACHE/payload" -out "$CACHE/signature"
   python3 -c 'import base64,json,sys; print(json.dumps({"payload": open(sys.argv[1]).read(), "signature": base64.b64encode(open(sys.argv[2],"rb").read()).decode()}))' \
-    "$CACHE/payload" "$CACHE/signature" > "dist/UniversalNetworkScan_${VERSION}_update.json" # the name that every version asks for
+    "$CACHE/payload" "$CACHE/signature" > "dist/${name}_${VERSION}_update.json"
+  done
   rm -f "$CACHE/payload" "$CACHE/signature"
 else
   echo "UPDATE_KEY not set: no signed list, the update button will not offer this version"

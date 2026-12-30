@@ -10,8 +10,8 @@ function Setup($file, $options) {
 }
 function Uninstall($at) {
   Start-Process "$at\uninstall.exe" -ArgumentList '/S' -Wait
-  for ($i = 0; (Test-Path "$at\UniversalNetworkScan.exe") -and $i -lt 40; $i++) { Start-Sleep -Milliseconds 500 }
-  if (Test-Path "$at\UniversalNetworkScan.exe") { throw 'not removed' }
+  for ($i = 0; (Test-Path "$at\WolmutiNetworkScan.exe") -and $i -lt 40; $i++) { Start-Sleep -Milliseconds 500 }
+  if (Test-Path "$at\WolmutiNetworkScan.exe") { throw 'not removed' }
   Start-Sleep 2
 }
 function Check($exe) {
@@ -23,16 +23,16 @@ Write-Host "`n== clean installation"
 Setup "$base-setup.exe" '/S'
 $at = (Get-ItemProperty $key).InstallLocation
 if ($at -ne "$env:ProgramFiles\Wolmuti Network Scan") { throw "installed in $at" }
-Check "$at\uns-cli.exe"
+Check "$at\wns-cli.exe"
 foreach ($f in 'PuTTY\putty.exe', 'WinSCP\WinSCP.exe') { if (!(Test-Path "$at\strumenti-tools\$f")) { throw $f } }
 Get-NetFirewallRule -DisplayName 'Wolmuti Network Scan' | Out-Null
 if (!(Test-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Wolmuti Network Scan.lnk")) { throw 'shortcut' }
 
 Write-Host "`n== installation again while the program is open: refused, nothing changes"
-$p = Start-Process "$at\UniversalNetworkScan.exe" -ArgumentList '-no-window' -PassThru; Start-Sleep 3
+$p = Start-Process "$at\WolmutiNetworkScan.exe" -ArgumentList '-no-window' -PassThru; Start-Sleep 3
 $s = Start-Process (Get-Item "$base-setup.exe") -ArgumentList '/S' -Wait -PassThru
 if ($s.ExitCode -ne 2) { throw "expected 2, got $($s.ExitCode)" }
-Check "$at\uns-cli.exe"
+Check "$at\wns-cli.exe"
 Stop-Process $p; Start-Sleep 1
 
 Write-Host "`n== uninstallation keeps the data"
@@ -42,28 +42,33 @@ if (!(Test-Path "$data\prova.txt")) { throw 'data deleted without asking' }
 if (Test-Path $key) { throw 'registry key left' }
 Remove-Item -Recurse -Force $data
 
-$name = (bash scripts/previous.sh | Select-Object -Last 1).Trim(); $old = Get-Item $name
-if ($old) {
+foreach ($name in (bash scripts/previous.sh)) {
+  $old = Get-Item $name.Trim()
   Write-Host "`n== update button, installed, from $($old.Name)"
   $file = Get-ChildItem $old.FullName -Filter '*x64-setup.exe' | Select-Object -First 1
   Setup $file.FullName '/S'
-  $at = (Get-ItemProperty $key).InstallLocation
-  python scripts/test-update.py $dir $v "$at\UniversalNetworkScan.exe" -no-window
+  $was = (Get-ItemProperty $key).InstallLocation
+  python scripts/test-update.py $dir $v "$was\UniversalNetworkScan.exe" -no-window
   if ($LASTEXITCODE) { Get-Content "$data\*.log" -ErrorAction SilentlyContinue; throw 'update' }
-  Check "$at\uns-cli.exe"
+  $at = (Get-ItemProperty $key).InstallLocation
+  if ($at -ne "$env:ProgramFiles\Wolmuti Network Scan") { throw "installed in $at" }
+  if ((Test-Path "$at\UniversalNetworkScan.exe") -or (Test-Path "$at\uns-cli.exe") -or (Test-Path "$env:ProgramFiles\Universal Network Scan")) { throw 'old files left' }
+  Check "$at\wns-cli.exe"
   if ((Get-ItemProperty $key).DisplayName -ne 'Wolmuti Network Scan BETA') { throw 'name' }
-  Get-Process UniversalNetworkScan -ErrorAction SilentlyContinue | Stop-Process; Start-Sleep 1
+  Get-Process WolmutiNetworkScan -ErrorAction SilentlyContinue | Stop-Process; Start-Sleep 1
   Uninstall $at
 
-  Write-Host "`n== update button, portable"
+  Write-Host "`n== update button, portable, from $($old.Name)"
   $zip = Get-ChildItem $old.FullName -Filter '*Windows*Portable.zip' | Where-Object Name -notmatch arm64 | Select-Object -First 1
+  if (Test-Path old) { Remove-Item -Recurse -Force old }
   Expand-Archive $zip.FullName old
   python scripts/test-update.py $dir $v "$pwd\old\UniversalNetworkScan\UniversalNetworkScan.exe" -no-window
   if ($LASTEXITCODE) { throw 'portable update' }
-  Check old\UniversalNetworkScan\uns-cli.exe
-  Get-Process UniversalNetworkScan -ErrorAction SilentlyContinue | Stop-Process
+  Check old\UniversalNetworkScan\wns-cli.exe
+  if ((Test-Path old\UniversalNetworkScan\UniversalNetworkScan.exe) -or (Test-Path old\UniversalNetworkScan\uns-cli.exe)) { throw 'old files left' }
+  Get-Process WolmutiNetworkScan -ErrorAction SilentlyContinue | Stop-Process; Start-Sleep 1
 }
 Write-Host "`n== portable"
 Expand-Archive "${base}_Portable.zip" new
-Check new\UniversalNetworkScan\uns-cli.exe
+Check new\WolmutiNetworkScan\wns-cli.exe
 Write-Host "`nok $Arch"

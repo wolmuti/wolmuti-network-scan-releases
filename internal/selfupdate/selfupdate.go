@@ -150,11 +150,11 @@ func system() string {
 
 // fetch downloads the package of version for this installation into dir.
 func fetch(ctx context.Context, dir, current, version, kind string, progress func(done, total int64)) (string, error) {
-	agent := fmt.Sprintf("UniversalNetworkScan/%s (%s; %s)", current, system(), runtime.GOARCH)
+	agent := fmt.Sprintf("WolmutiNetworkScan/%s (%s; %s)", current, system(), runtime.GOARCH)
 	short, cancel := context.WithTimeout(ctx, 90*time.Second)
 	defer cancel()
 	// The website does not count requests of a "bot" as downloads.
-	res, err := get(short, "UniversalNetworkScan_"+version+"_update.json", agent+" update-bot")
+	res, err := get(short, "WolmutiNetworkScan_"+version+"_update.json", agent+" update-bot")
 	if err != nil {
 		return "", err
 	}

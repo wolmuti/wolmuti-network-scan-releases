@@ -4,7 +4,7 @@
 <key>CFBundleName</key><string>Wolmuti Network Scan</string>
 <key>CFBundleDisplayName</key><string>Wolmuti Network Scan</string>
 <key>CFBundleIdentifier</key><string>com.wolmuti.universal-network-scan</string>
-<key>CFBundleExecutable</key><string>universal-network-scan</string>
+<key>CFBundleExecutable</key><string>wolmuti-network-scan</string>
 <key>CFBundleLocalizations</key><array><string>it</string><string>en</string><string>fr</string><string>pt-PT</string><string>es</string></array>
 <key>CFBundleIconFile</key><string>icon</string>
 <key>CFBundlePackageType</key><string>APPL</string>

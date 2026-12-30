@@ -7,4 +7,6 @@ Regole di prodotto: Policy Wolmuti (31 policy). In breve, per ogni modifica:
 - nei test mai contattare wolmuti.com: usare `test/lab/mockapi.py`
 - la chiave privata degli aggiornamenti non entra mai nel repository
 
-Nomi interni da non cambiare, perché li cerca il pulsante «Aggiorna ora» delle versioni fino alla beta.5: codice app, cartella dati e pacchetto `universal-network-scan`, `UniversalNetworkScan.exe`, `UniversalNetworkScan_<versione>_update.json`, cartella `UniversalNetworkScan` nei pacchetti portatili, `…_macOS_universal_update.zip`.
+Nomi interni da non cambiare: codice app `universal-network-scan` (sito), cartella dati `UniversalNetworkScan` e chiave di disinstallazione di Windows, dove stanno i dati e le installazioni di chi ha già il programma.
+
+Fino alla beta.6 anche i file avevano quel nome. Finché qualcuno usa quelle versioni, il loro pulsante «Aggiorna ora» ha bisogno di: `UniversalNetworkScan_<versione>_update.json`, i pacchetti `…_update.zip` e `…_update.tar.gz`, `internal/selfupdate/rename.go`, il collegamento `/usr/bin/universal-network-scan`.

@@ -9,8 +9,7 @@ import (
 	"unscan/internal/admin"
 )
 
-// The packages for ARM have their own names; the others keep those that the
-// first versions look for.
+// The packages for ARM have their own names in the list.
 func suffix() string {
 	if runtime.GOARCH == "arm64" {
 		return "-arm64"
@@ -30,6 +29,6 @@ func locate() (installation, error) {
 			install: func(file string) error { _, err := admin.Elevate(file, []string{"/S", "/UPDATE"}); return err }}, nil
 	}
 	return installation{kind: "windows-portable" + suffix(), dir: dir, check: func() error { return writable(dir) },
-		install: func(file string) error { return unpackOver(file, "UniversalNetworkScan", dir) },
+		install: func(file string) error { return unpackOver(file, dir) },
 		start:   func() error { return exec.Command(exe).Start() }}, nil
 }

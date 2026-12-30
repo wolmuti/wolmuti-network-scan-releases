@@ -27,7 +27,7 @@
 <p>Choose <b>x64</b> for computers with an Intel or AMD processor, <b>arm64</b> for those with an ARM processor, such as Snapdragon laptops or the Raspberry Pi. On Windows you find it in <b>Settings › System › About</b>, under "System type".</p>
 <h2>Windows</h2>
 <ol><li>Double-click <code>setup.exe</code>, accept the licence and follow the steps.</li><li>If "Windows protected your PC" appears, choose <b>More info</b> and then <b>Run anyway</b>. The warning is there because the program is not digitally signed yet: signing will come with the official release.</li></ol>
-<p>For the portable version, extract the whole zip to a folder and start <code>UniversalNetworkScan.exe</code>. Data stays in the <code>dati-data</code> folder next to the program: if you delete it, data goes to the user profile.</p>
+<p>For the portable version, extract the whole zip to a folder and start <code>WolmutiNetworkScan.exe</code>. Data stays in the <code>dati-data</code> folder next to the program: if you delete it, data goes to the user profile.</p>
 <p>The program opens in a window that uses Microsoft Edge, already part of Windows, or Google Chrome.</p>
 <h2>macOS</h2>
 <ol><li>Open the zip and drag <b>Wolmuti Network Scan</b> to Applications.</li><li>On first launch macOS warns that the developer is not verified. Open <b>System Settings › Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</li><li>When macOS asks to access devices on the local network, choose <b>Allow</b>: without it the scan finds nothing.</li></ol>
@@ -42,9 +42,9 @@ tar xf WolmutiNetworkScan_…_Linux_x64_Portable.tar.gz   # portable</pre>
 <img src="update">
 <ul><li><b>Installed on Windows and Linux packages</b>: the system asks for administrator permission. If you refuse, or if something fails, you keep the version you have.</li><li><b>Portable versions</b>: the program folder is updated, with no permission needed. The <code>dati-data</code> folder is not touched.</li><li><b>macOS</b>: the app must be in Applications or in another folder where you can write. After the update macOS may ask again for access to the local network.</li></ul>
 <p>Open sessions are closed and an unsaved free scan is lost: the program warns you first. Only packages with the electronic signature of wolmuti are installed. Versions up to beta.4 do not have the button: download the new version from wolmuti.com and install it over the old one.</p>
-<p>Up to beta.5 the program was called Universal Network Scan. After the update its name and icons change, your data stays where it is.</p>
+<p>The first versions were called Universal Network Scan. After the update the name, the icons and the program files change; your data stays where it is. If you had made your own shortcut to the old file, make it again.</p>
 <h2>Uninstalling the program</h2>
-<ul><li><b>Windows</b>: <b>Settings › Apps</b>. You are asked whether to delete your data too: if you choose No it is kept for a future installation.</li><li><b>macOS</b>: move the app to the Bin.</li><li><b>Linux</b>: <code>sudo apt remove universal-network-scan</code> or <code>sudo dnf remove universal-network-scan</code>.</li><li><b>Portable</b>: delete the folder.</li></ul>
+<ul><li><b>Windows</b>: <b>Settings › Apps</b>. You are asked whether to delete your data too: if you choose No it is kept for a future installation.</li><li><b>macOS</b>: move the app to the Bin.</li><li><b>Linux</b>: <code>sudo apt remove wolmuti-network-scan</code> or <code>sudo dnf remove wolmuti-network-scan</code>.</li><li><b>Portable</b>: delete the folder.</li></ul>
 <p>On macOS and Linux, to delete the data too, delete the folder shown in <b>Settings</b>.</p>
 
 <h1>First launch</h1>
@@ -185,7 +185,7 @@ tar xf WolmutiNetworkScan_…_Linux_x64_Portable.tar.gz   # portable</pre>
 <h3>The automatic update fails</h3><p>The message gives the reason. You can always download the new version from wolmuti.com and install it over the old one: your data is kept.</p>
 <h3>Where is my data?</h3><p>The path is shown in <b>Settings</b>. On Windows, uninstalling asks whether to delete it. Devices saved with versions up to beta.3 are in the "Previous archive" client.</p>
 <h3>I no longer see the devices at start</h3><p>The program always starts with an empty free scan. Open the site in <b>Clients and sites</b>.</p>
-<h3>Can it be used from the command line?</h3><p>Yes. On Windows use <code>uns-cli.exe</code>, elsewhere <code>universal-network-scan</code>:</p>
-<pre>universal-network-scan scan 192.168.1.0/24 -format csv -lang en
-universal-network-scan listen -time 60 -full
-universal-network-scan wake AA:BB:CC:DD:EE:FF</pre>
+<h3>Can it be used from the command line?</h3><p>Yes. On Windows use <code>wns-cli.exe</code>, elsewhere <code>wolmuti-network-scan</code>:</p>
+<pre>wolmuti-network-scan scan 192.168.1.0/24 -format csv -lang en
+wolmuti-network-scan listen -time 60 -full
+wolmuti-network-scan wake AA:BB:CC:DD:EE:FF</pre>

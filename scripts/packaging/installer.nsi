@@ -10,7 +10,10 @@ SetCompressor /SOLID lzma
 
 !define APP "Wolmuti Network Scan"
 !define OLDAPP "Universal Network Scan" ; name up to 0.1.0-beta.5
-!define EXE "UniversalNetworkScan.exe"
+!define EXE "WolmutiNetworkScan.exe"
+!define CLI "wns-cli.exe"
+!define OLDEXE "UniversalNetworkScan.exe" ; names up to 0.1.0-beta.6
+!define OLDCLI "uns-cli.exe"
 !define UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\UniversalNetworkScan"
 
 Name "${APP} BETA"
@@ -86,31 +89,52 @@ LangString deldata ${LANG_SPANISH} "¿Quieres eliminar también tus datos (clien
 ; With /UPDATE the program itself has started this setup: wait for its end and
 ; start it again, whatever happens.
 Var update
+Var old  ; folder of the version already installed
 Var done ; the new files are all in place
 
 ; A running program cannot be replaced or removed.
+!macro INUSE file
+  ${If} ${FileExists} "${file}"
+    ClearErrors
+    FileOpen $0 "${file}" a
+    ${If} ${Errors}
+      StrCpy $2 1
+    ${Else}
+      FileClose $0
+    ${EndIf}
+  ${EndIf}
+!macroend
 !macro CLOSED un
+; Through Explorer, so that the program does not inherit administrator rights.
+Function ${un}launch
+  ${If} ${FileExists} "$INSTDIR\${EXE}"
+    Exec '"$WINDIR\explorer.exe" "$INSTDIR\${EXE}"'
+  ${ElseIf} ${FileExists} "$old\${EXE}"
+    Exec '"$WINDIR\explorer.exe" "$old\${EXE}"'
+  ${ElseIf} ${FileExists} "$old\${OLDEXE}"
+    Exec '"$WINDIR\explorer.exe" "$old\${OLDEXE}"'
+  ${EndIf}
+FunctionEnd
 Function ${un}closed
   StrCpy $1 0
   again:
-  ${If} ${FileExists} "$INSTDIR\${EXE}"
-    ClearErrors
-    FileOpen $0 "$INSTDIR\${EXE}" a
-    ${If} ${Errors}
-      IntOp $1 $1 + 1
-      ${If} $update == 1
-      ${AndIf} $1 < 120
-        Sleep 500
-        Goto again
-      ${EndIf}
-      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(running)" /SD IDCANCEL IDRETRY again
-      SetErrorLevel 2
-      ${If} $update == 1
-        Exec '"$WINDIR\explorer.exe" "$INSTDIR\${EXE}"'
-      ${EndIf}
-      Quit
+  StrCpy $2 0
+  !insertmacro INUSE "$INSTDIR\${EXE}"
+  !insertmacro INUSE "$old\${EXE}"
+  !insertmacro INUSE "$old\${OLDEXE}"
+  ${If} $2 == 1
+    IntOp $1 $1 + 1
+    ${If} $update == 1
+    ${AndIf} $1 < 120
+      Sleep 500
+      Goto again
     ${EndIf}
-    FileClose $0
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(running)" /SD IDCANCEL IDRETRY again
+    SetErrorLevel 2
+    ${If} $update == 1
+      Call ${un}launch
+    ${EndIf}
+    Quit
   ${EndIf}
 FunctionEnd
 !macroend
@@ -145,18 +169,17 @@ Function .onInit
   SetRegView 64
   ReadRegStr $0 HKLM "${UNINST}" InstallLocation ; updates stay where they are
   ${If} $0 != ""
-    StrCpy $INSTDIR $0
+    StrCpy $old $0
+    ${If} $0 != "$PROGRAMFILES64\${OLDAPP}" ; only that folder takes the new name
+      StrCpy $INSTDIR $0
+    ${EndIf}
   ${EndIf}
 FunctionEnd
 
 Function un.onInit
   SetRegView 64
   !insertmacro MUI_UNGETLANGUAGE
-FunctionEnd
-
-; Through Explorer, so that the program does not inherit administrator rights.
-Function launch
-  Exec '"$WINDIR\explorer.exe" "$INSTDIR\${EXE}"'
+  StrCpy $old $INSTDIR
 FunctionEnd
 
 ; Programs that may be open can be renamed, not overwritten.
@@ -184,8 +207,12 @@ FunctionEnd
 ; The previous version goes back to work when the new one cannot be installed.
 Function restore
   ${If} $done != 1
+    ${If} ${FileExists} "$old\${OLDEXE}"
+      Delete "$INSTDIR\${EXE}"
+      Delete "$INSTDIR\${CLI}"
+    ${EndIf}
     !insertmacro BACK "${EXE}"
-    !insertmacro BACK "uns-cli.exe"
+    !insertmacro BACK "${CLI}"
     !insertmacro BACK "strumenti-tools\PuTTY\putty.exe"
     !insertmacro BACK "strumenti-tools\WinSCP\WinSCP.exe"
   ${EndIf}
@@ -199,7 +226,7 @@ FunctionEnd
 Section
   Call closed
   !insertmacro ASIDE "${EXE}"
-  !insertmacro ASIDE "uns-cli.exe"
+  !insertmacro ASIDE "${CLI}"
   !insertmacro ASIDE "strumenti-tools\PuTTY\putty.exe"
   !insertmacro ASIDE "strumenti-tools\WinSCP\WinSCP.exe"
   SetShellVarContext all
@@ -211,12 +238,27 @@ Section
   ${EndIf}
   StrCpy $done 1
   Delete "$INSTDIR\${EXE}.uns-old"
-  Delete "$INSTDIR\uns-cli.exe.uns-old"
+  Delete "$INSTDIR\${CLI}.uns-old"
   Delete "$INSTDIR\strumenti-tools\PuTTY\putty.exe.uns-old"
   Delete "$INSTDIR\strumenti-tools\WinSCP\WinSCP.exe.uns-old"
   WriteUninstaller "$INSTDIR\uninstall.exe"
-  Delete "$INSTDIR\Manuale-Universal-Network-Scan-BETA-ITA.pdf"
-  Delete "$INSTDIR\User-Guide-Universal-Network-Scan-BETA-ENG.pdf"
+  ; What the previous version leaves under other names or in another folder.
+  ${If} $old == ""
+    StrCpy $old $INSTDIR
+  ${EndIf}
+  Delete "$old\${OLDEXE}"
+  Delete "$old\${OLDCLI}"
+  Delete "$old\Manuale-Universal-Network-Scan-BETA-ITA.pdf"
+  Delete "$old\User-Guide-Universal-Network-Scan-BETA-ENG.pdf"
+  ${If} $old != $INSTDIR
+    Delete "$old\${EXE}"
+    Delete "$old\${CLI}"
+    Delete "$old\LICENZA-LICENSE.txt"
+    Delete "$old\THIRD-PARTY.txt"
+    Delete "$old\uninstall.exe"
+    RMDir /r "$old\strumenti-tools" ; PuTTY and WinSCP
+    RMDir "$old"
+  ${EndIf}
   Delete "$SMPROGRAMS\${OLDAPP}.lnk"
   ; Only who still has the icon on the desktop gets the new one.
   StrCpy $2 1
@@ -260,7 +302,7 @@ Section Uninstall
   Delete "$SMPROGRAMS\${APP}.lnk"
   Delete "$DESKTOP\${APP}.lnk"
   Delete "$INSTDIR\${EXE}"
-  Delete "$INSTDIR\uns-cli.exe"
+  Delete "$INSTDIR\${CLI}"
   Delete "$INSTDIR\*.uns-old"
   Delete "$INSTDIR\LICENZA-LICENSE.txt"
   Delete "$INSTDIR\THIRD-PARTY.txt"

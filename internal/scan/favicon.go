@@ -71,7 +71,7 @@ func fetchIcon(ctx context.Context, links []string) []byte {
 		if err != nil {
 			continue
 		}
-		req.Header.Set("User-Agent", "UniversalNetworkScan")
+		req.Header.Set("User-Agent", "WolmutiNetworkScan")
 		res, err := probeClient.Do(req)
 		if err != nil {
 			continue

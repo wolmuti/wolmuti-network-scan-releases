@@ -15,7 +15,7 @@ Cambiano solo i nomi dei file, della cartella e dei pacchetti. Valgono i control
 | Linux vero x64 e ARM: .deb, .rpm (Fedora), portatile, aggiornamento da beta.5 e beta.6 | Superate. |
 | Antivirus Microsoft Defender sui pacchetti | Nessuna minaccia. |
 | Vulnerabilità note e chiavi dimenticate | Nessuna. |
-| macOS su un Mac vero | In attesa di una macchina di prova di GitHub. |
+| macOS su un Mac vero (Apple Silicon): avvio, firma locale dell'app, aggiornamento da beta.5 e beta.6 | Superate. |
 
 ## 0.1.0-beta.6 · 30 dicembre 2026
 
